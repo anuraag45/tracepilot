@@ -1,11 +1,11 @@
 # TracePilot status
 
-**Phase:** P2 method and ablations
-**State:** Blocked on live evaluation
+**Phase:** P6 offline audit with P2 live work pending
+**State:** Offline deliverables built. Held-out Gemini study blocked on project configuration.
 
 ## Blocker
 
-The supplied Gemini key authenticated a model metadata lookup. Google returned 404 for `gemini-3.8-flash-lite` and 200 for the speech model `gemini-3.8-flash-lite-tts` and the structured-text alternative `gemini-3.5-flash-lite`. No generation request was made and the key was not written to a project file. A usable text model and private configuration are required before development evaluation. Store a replacement key in the ignored `.env` or process environment, with a configured budget or known free-tier project.
+Gemini 3.5 Flash-Lite is the configured model. Its metadata was reachable during the earlier provider check. This run did not find a private `.env` or a process credential for a confirmed unbilled Gemini project. It performed zero generation calls. Before resuming, configure a private key for the verified Free Tier project, preserve the zero-paid default, and run the guarded structured-output smoke command. Keep Gemini disabled for offline use.
 
 ## Checklist
 
@@ -19,16 +19,19 @@ The supplied Gemini key authenticated a model metadata lookup. Google returned 4
 - [x] Implement the timeout-isolated dev harness and download dev logs and traces.
 - [x] Complete the dev baseline run and select B0. The report records full and partial outcomes, unavailable upstream implementations, and timeouts. The pre-correction attempt is retained.
 - [x] Implement and test offline evidence packaging, evidence-citation validation, and rule-based fusion. Replay one dev case using its archived B0 ranking and all available telemetry.
-- [ ] Wire the provider client, cache and budget guard. Run the development ablation and freeze the experiment configuration.
+- [x] Implement and verify Gemini routing, zero-paid gating, local quota persistence, interactive caching, and independent benchmark repetitions with provider fixtures.
+- [x] Measure deterministic development performance and paired intervals. Record Candidate Recall@5 and conditional ranking accuracy.
+- [ ] Complete the live structured-output smoke, development ablation and experiment freeze.
 - [ ] Run the held-out experiment with repeated calls, comparisons, subgroup analyses and failure taxonomy.
-- [ ] P3 application and demo.
-- [ ] P4 hardening.
-- [ ] P5 academic deliverables.
-- [ ] P6 clean-checkout rehearsal and release.
+- [x] P3 application and offline replays verified in Compose and Playwright.
+- [x] P4 local lint, type-check, container builds, Python tests, coverage, and production npm dependency audit. GitHub Actions workflow configured.
+- [x] P5 render the academic package with measured reproduction and development values, pending live sections clearly labeled.
+- [ ] P6 complete the isolated checkout rehearsal and publish an audit record.
+- [ ] Create the release tag only after the held-out evaluation and final academic results clear their gates.
 
 ## Gates
 
-G0 passed. The BARO service-level scores match the paper's rounded values in `results/g0_reproduction.json`. G1 passed. `results/dev_baselines.json` selects BARO as B0 because it was the only method with full dev coverage under the time budget. Ruff, unit tests and the offline evidence replay passed locally. G2–G5 are pending. The app, clean-checkout rehearsal, and release tag are pending.
+G0 and G1 remain passed. G2 is pending live evidence. G3 passed with the offline app and report flow. G4 checks passed locally, with hosted CI still unverified. G5 rendered and verified against available results. Final held-out findings are pending. The release tag is withheld.
 
-**Last command:** `git status --short --branch`.
-**Resume:** Read this file and `docs/SPEC.md`. Validate the configured Gemini text model without displaying its key, then continue P2 before initiating P3. The workspace-local upstream clone and Python environments live under the chat workspace's `work/`.
+**Last command:** `python -m scripts.consistency_check` returned green, and Playwright passed the offline replay scenarios.
+**Resume:** Read this file and `docs/SPEC.md`. For live work, configure the verified Free Tier project privately, run `make gemini-smoke`, and resume the protected dev and held-out workflow documented in README. Research and engineering workspaces under `work/` are local helpers. The repository is self-contained for the offline demo.

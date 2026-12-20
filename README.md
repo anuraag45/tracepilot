@@ -1,28 +1,56 @@
 # TracePilot: Evaluating Evidence-Grounded LLM Re-Ranking for Microservice Root Cause Analysis
 
-TracePilot investigates whether evidence-grounded re-ranking improves service-level root cause analysis on RCAEval. The [specification](docs/SPEC.md) defines the experimental protocol, and [STATUS.md](STATUS.md) records which gates have been verified.
+TracePilot tests whether a Gemini re-ranker can improve service-level RCA using evidence from metrics, logs, and traces. The available application runs offline development replays and RCAEval-format uploads, exposes evidence for each ranked service, and exports incident reports.
 
-## Reproduce the BARO check
+**Planned release** v1.0.0. See [STATUS.md](STATUS.md) for the verified gates.
 
-From a shell with GNU Make, Git, uv, and Python 3.14 available, run:
-
-```sh
-uv venv --python 3.14.11 .venv
-make PYTHON=.venv/bin/python setup reproduce
-```
-
-Use `.venv/Scripts/python.exe` as the Python path on Windows. The command downloads the public data needed for the reserved RE2-TT CPU stratum. The [JSON report](results/g0_reproduction.json) records the measured scores and published comparison.
-
-## Run the dev baselines
-
-With GNU Make and uv on Windows, provision the two pinned upstream runtimes:
+## Quick start
 
 ```sh
-uv venv --python 3.12.16 .venv-dev
-uv venv --python 3.8.20 .venv-rcd
-make PYTHON=.venv-dev/Scripts/python.exe setup-extended-windows
-make RCD_PYTHON=.venv-rcd/Scripts/python.exe setup-rcd
-make PYTHON=.venv-dev/Scripts/python.exe RCD_PYTHON=.venv-rcd/Scripts/python.exe bench
+cp .env.example .env
+make up
 ```
 
-The dev runner fetches only the frozen dev split, stores method outcomes in `results/dev_baselines.json`, and retains individual run reports in `results/baseline_runs/`. Trace-only methods are applicable to cases with traces. The B0 comparison uses the full dev split. For licensing, see [NOTICE.md](NOTICE.md).
+Open [TracePilot](http://localhost:3000), choose **Online Boutique**, and select **Investigate**. View the timeline, switch between ranked services, and download the Markdown report. On PowerShell, use `Copy-Item .env.example .env` and `docker compose up -d --build --wait` if GNU Make is unavailable. The default Compose configuration runs without model calls.
+
+![TracePilot investigation with measured replay telemetry](docs/screenshots/investigation.png)
+
+## Architecture
+
+```mermaid
+flowchart LR
+    Web[Next.js investigation workspace] --> Api[FastAPI]
+    Api --> Pg[(PostgreSQL)]
+    Api --> Queue[(Redis and RQ)]
+    Queue --> Work[Investigation worker]
+    Work --> Pg
+    Work --> Evidence[BARO shortlist and evidence]
+    Evidence --> Fusion[Deterministic fusion]
+    Evidence --> Gemini[Optional Gemini]
+    Api --> Data[Measured benchmark JSON]
+```
+
+## Measured results
+
+The reserved RE2-TT CPU stratum reproduced the paper's rounded BARO scores on 15 cases. Measured Top-1 was 46.67%, Top-3 was 80.00%, and Avg@5 was 72.00%. Published values and differences are in [G0 JSON](results/g0_reproduction.json).
+
+| Development method | Top-1 | Top-3 | Avg@5 | Candidate Recall@5 | Conditional Top-1 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| BARO (B0) | 31.17% | 93.51% | 79.48% | 94.81% | 32.88% |
+| Rule-based fusion (B1) | 32.47% | 90.91% | 78.18% | 94.81% | 34.25% |
+
+On 77 dev cases, B1 changed Top-1 by +1.30 percentage points (paired bootstrap interval [-6.49, +9.09] percentage points) and Top-3 by -2.60 percentage points. This is a deterministic development result. BARO was selected from the methods that completed with full dev coverage. The [baseline report](results/dev_baselines.json) includes alternative outcomes and the [run archive](results/baseline_runs/) preserves the first attempt and targeted retries.
+
+The held-out Gemini evaluation is pending. H1 remains untested.
+
+## Reproduce
+
+- Create a Python virtual environment and pass its interpreter path as `PYTHON` to Make. Use `make setup-test`, then `make reproduce` for the paper comparison. The application and the portable replay assets use the pinned upstream package.
+- Use `make setup-extended-windows` and `make setup-rcd` with the pinned modern and legacy Python interpreters for the baseline inventory, then `make bench`. See [runtime details](docs/REPRODUCTION.md).
+- Use `make bench-offline` for the deterministic development table and `make figures` for charts. Use a fresh named checkpoint when the experiment code changes.
+- Use `make gemini-smoke`, then `make bench-gemini`, after confirming Free Tier. Resume interrupted runs with the same run ID. After a complete dev run and freeze, `make bench-final FINAL=--final` starts the held-out workflow.
+- Use `make test`, `make render`, and `make check` for tests, documents, and consistency checks. Use `npm --prefix app/web run smoke` while the Compose stack is running for browser verification.
+
+## Limitations
+
+The real results above apply to injected RCAEval incidents and a frozen dev split. Sock Shop lacks traces for this benchmark. Paired intervals reflect case variation within the dev split. The scholarly results, source provenance, threat boundaries, and UI evidence are in [PORTFOLIO_CONTEXT.md](PORTFOLIO_CONTEXT.md) and [SECURITY.md](SECURITY.md).

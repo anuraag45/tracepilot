@@ -1,0 +1,15 @@
+{
+  "title": "TracePilot: Evaluating Evidence-Grounded LLM Re-Ranking for Microservice Root Cause Analysis",
+  "version": "v1.0.0",
+  "schedule": {
+    "pre_project": "9 January 2027",
+    "problem": "19–22 January 2027",
+    "progress_1": "13 February 2027",
+    "progress_2": "27 February 2027",
+    "initial": "13 March 2027",
+    "ese": "First week of May 2027"
+  },
+  "env_names": "`LLM_PROVIDER`, `LLM_MODEL`, `LLM_API_KEY`, `LLM_BUDGET_USD`, `GEMINI_FREE_TIER_ONLY`, `GEMINI_REQUESTS_PER_MINUTE`, `GEMINI_REQUESTS_PER_DAY`, `WEB_PORT`, `API_PORT`, `POSTGRES_PASSWORD`, `TRACEPILOT_DEMO`, `TRACEPILOT_UPLOAD_MB`",
+  "evaluation_state": "The held-out Gemini evaluation is pending. H1 remains untested.",
+  "test_summary": "Held-out metrics are pending."
+}

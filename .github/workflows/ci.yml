@@ -5,13 +5,26 @@ permissions:
   contents: read
 
 jobs:
-  reproduction:
+  verification:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.14.11'
-      - run: python -m pip install uv==0.10.4
-      - run: make setup lint test reproduce
+      - run: python -m pip install uv==0.14.0
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - run: make setup-test lint test reproduce
       - run: git diff --exit-code -- results/g0_reproduction.json
+      - run: python scripts/fetch_metrics.py --dev
+      - run: make render check
+      - run: git diff --exit-code -- README.md PORTFOLIO_CONTEXT.md results/document_data.json
+      - run: npm --prefix app/web ci
+      - run: npm --prefix app/web run typecheck && npm --prefix app/web run lint && npm --prefix app/web run build
+      - run: npm exec --prefix app/web -- playwright install --with-deps chromium
+      - run: cp .env.example .env && make up
+      - run: make smoke
+      - if: always()
+        run: make down
