@@ -85,7 +85,9 @@ def context():
     current = values.get("test_ablations")
     canonical["evaluation_state"] = ("The frozen held-out Gemini experiment is complete."
                                      if current and current.get("complete") else
-                                     "Held-out evaluation: In progress. The run has not started. H1 remains untested.")
+                                     "Held-out evaluation is incomplete. H1 remains untested."
+                                     if current else
+                                     "Held-out evaluation has not started. H1 remains untested.")
     canonical["test_summary"] = "Held-out metrics are pending."
     if current and current.get("complete"):
         rows = []

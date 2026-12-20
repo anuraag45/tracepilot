@@ -43,7 +43,7 @@ Earlier run outcomes with recorded errors or unavailability:
 
 The dev checkpoint contains 401 of 1,155 planned responses. HTTP 503 affected 48 requests (10.69%, n=449 dev attempts). Retries recovered 48 failed attempts across all error types. This is a request-level snapshot. Failed requests do not count as incorrect rankings.
 
-Held-out evaluation: In progress. The run has not started. H1 remains untested. No live conclusions about cost, latency, citation validity, or evidence ablations follow from the deterministic results.
+Held-out evaluation has not started. H1 remains untested. No live conclusions about cost, latency, citation validity, or evidence ablations follow from the deterministic results.
 
 ## Screenshots
 
