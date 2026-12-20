@@ -63,3 +63,8 @@ G0 and G1 remain passed. G2 is open: the structured generation smoke passed, but
 ## Approval gate supersedes earlier resume commands
 After dev completion, write results/freeze_proposal.md with the model, exact prompt, parameters and selection rule. Justify each against preregistration and saved dev results. Pause the heartbeat and STOP until the user replies "approved". Do not generate the frozen config, tag, run held-out or render final docs before approval.
 After approval commit "freeze: final config before held-out", tag frozen-config, run held-out once, then compute statistics, regenerate docs, repeat the clean audit and decide on v1.0.0 under the original gates.
+
+## Credential rotation gate
+User reports “key rotated, same project, same model”. Local verification pending. The ignored TracePilot .env still matches the previous smoke binding. Do not use that credential for new calls. After the Pacific reset, run `../../work/rca-env/Scripts/python.exe -m scripts.rotation_gate` before any dev resumption. A missing rotation or failed smoke blocks all LLM work. Keep the same SQLite ledger, run ID, schedule and approval gate. Only results/rotation_smoke.json with a verified successful rotation permits continuation. No final rendering until approval.
+
+History was backed up outside the repository. All original commit trees matched after the metadata rewrite. Local Git identity uses the authenticated GitHub noreply address.

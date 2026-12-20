@@ -21,3 +21,4 @@
 | Correct the local Free Tier pacing to 12 RPM, 200000 TPM and 450 RPD, with reset at midnight Pacific. | The user clarified the project dashboard's limits and usage. The published provider documentation confirms the Pacific reset. Preserve all earlier attempts and responses, and change only transport scheduling. |
 Preserve completed case-first responses and drain pending work by repetition | User requested breadth-first resumption without replay. Infer historical retry attribution by serial order and verify token alignment because ledger lacks case IDs.
 Pause after the dev freeze proposal | User requires explicit approval before freezing or evaluating held-out.
+Use the verified GitHub account ID and login for noreply metadata | The supplied address was a placeholder. Preserve all historical trees.
