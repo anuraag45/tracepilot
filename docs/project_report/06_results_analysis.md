@@ -13,6 +13,8 @@ On the reserved reproduction subset of {{res.g0_reproduction.count}} cases, BARO
 
 {{res.document_data.baseline_inventory}}
 
+{{res.document_data.transport}}
+
 {{res.document_data.evaluation_state}}
 
 {{res.document_data.test_summary}}

@@ -2,6 +2,8 @@
 
 TracePilot is a B.Tech project that combines a reproducible RCAEval experiment with a local incident investigation workspace. The project uses a fixed service shortlist to measure whether adding telemetry evidence helps a re-ranker.
 
+[Open the static replay](https://tracepilot-replay.vercel.app) to inspect recorded dev rankings without sending data to a server or invoking Gemini.
+
 ## Implementation
 
 The Next.js workspace calls FastAPI through a same-origin proxy. FastAPI validates uploaded incident ZIPs and enqueues jobs through Redis and RQ. PostgreSQL stores cases, investigations, rankings, evidence, reports, and model call summaries. Alembic initializes the schema on startup. Reports link ranked services to stable evidence IDs. The worker uses a deterministic evidence fusion mode offline, with optional structured Gemini generation for explicitly enabled uploaded cases. Live experiments use a separate SQLite checkpoint with independent repetitions.
@@ -18,6 +20,8 @@ The held-out split stays frozen. The published reproduction uses a reserved RE2-
 {{res.document_data.dev_interpretation}} Candidate Recall@5 measures whether re-ranking can reach the annotated service. Conditional Top-1 evaluates the subset with that service present.
 
 {{res.document_data.baseline_inventory}}
+
+{{res.document_data.transport}}
 
 {{res.document_data.evaluation_state}} No live conclusions about cost, latency, citation validity, or evidence ablations follow from the deterministic results.
 

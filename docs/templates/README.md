@@ -1,19 +1,19 @@
 # {{res.document_data.title}}
 
-TracePilot tests whether a Gemini re-ranker can improve service-level RCA using evidence from metrics, logs, and traces. The available application runs offline development replays and RCAEval-format uploads, exposes evidence for each ranked service, and exports incident reports.
+TracePilot turns microservice telemetry into a ranked shortlist of suspect services with evidence you can inspect.
 
-**Planned release** {{res.document_data.version}}. See [STATUS.md](STATUS.md) for the verified gates.
+- **Problem.** A slow request can leave symptoms in several services. Which service should an investigator examine first?
+- **Approach.** BARO proposes candidates. A deterministic rule or an evidence-constrained Gemini prompt reorders the same shortlist.
+- **Status.** Rule-based fusion showed no measurable benefit on dev (n={{res.dev_effects.n}}). {{res.document_data.evaluation_state}}
 
-## Quick start
+## [Explore the incident replay](https://tracepilot-replay.vercel.app)
 
-```sh
-cp .env.example .env
-make up
-```
+Choose a recorded development case, compare BARO positions with the rule-based ranking, then select a service to inspect the evidence IDs. The public page bundles the recorded data. It has no upload endpoint, backend connection or live model calls.
 
-Open [TracePilot](http://localhost:3000), choose **Online Boutique**, and select **Investigate**. View the timeline, switch between ranked services, and download the Markdown report. On PowerShell, use `Copy-Item .env.example .env` and `docker compose up -d --build --wait` if GNU Make is unavailable. The default Compose configuration runs without model calls.
+The screenshots below show the full local workspace.
 
-![TracePilot investigation with measured replay telemetry](docs/screenshots/investigation.png)
+![Service rankings and the incident timeline](docs/screenshots/investigation.png)
+![Development benchmark comparison](docs/screenshots/benchmark.png)
 
 ## Architecture
 
@@ -30,6 +30,16 @@ flowchart LR
     Api --> Data[Measured benchmark JSON]
 ```
 
+- **Next.js and TypeScript** display cases, evidence, dependencies and reports.
+- **FastAPI** validates local uploads and exposes investigation and benchmark endpoints.
+- **Redis and RQ** queue investigations for the Python worker.
+- **PostgreSQL and Alembic** persist cases, evidence, rankings and reports.
+- **Python and SQLite** run the benchmark and checkpoint each response independently of the web app.
+
+## Research design
+
+The [split](data/splits.json) is fixed. Configuration selection uses development data only. The [registered protocol](research/protocol.json) varies metrics, logs, traces and prompt wording across independent seeds. Score fusion reuses the corresponding saved ranking without another request. A proposed configuration requires approval before freezing. The plan is one held-out evaluation with paired bootstrap intervals for Top-1, Top-3 and Avg@5 and an exact McNemar test for Top-1 against BARO.
+
 ## Measured results
 
 The reserved RE2-TT CPU stratum reproduced the paper's rounded BARO scores on {{res.g0_reproduction.count}} cases. Measured Top-1 was {{res.g0_reproduction.measured.top1|pct}}, Top-3 was {{res.g0_reproduction.measured.top3|pct}}, and Avg@5 was {{res.g0_reproduction.measured.avg5|pct}}. Published values and differences are in [G0 JSON](results/g0_reproduction.json).
@@ -41,18 +51,37 @@ The reserved RE2-TT CPU stratum reproduced the paper's rounded BARO scores on {{
 
 {{res.document_data.dev_interpretation}}
 
+Candidate Recall@5 counts cases where the true service is available to the re-ranker. Conditional Top-1 uses just those cases. [Per-case rankings](results/dev_deterministic_rows.json) · [Paired effects](results/dev_effects.json)
+
 BARO was selected because it was the only method to finish scoring the entire dev split within the recorded per-method time budget. The [baseline report](results/dev_baselines.json) and [run archive](results/baseline_runs/) retain the first attempt and targeted retries.
 
 {{res.document_data.baseline_inventory}}
 
-{{res.document_data.evaluation_state}}
+## Engineering checks
+
+The [offline clean-checkout audit](results/clean_checkout_audit.json) recorded {{res.clean_checkout_audit.python_tests}} Python tests and {{res.clean_checkout_audit.browser_tests}} browser tests, including the ZIP-to-report flow. These counts describe the audited revision.
+
+The free-tier runner reserves quota before each attempt, including retries. It resets the daily counter at Pacific midnight, backs off on transient failures and persists completed work by run, case, configuration and repetition.
+
+{{res.document_data.transport}} [Failure ledger](results/failure_analysis.json)
+
+## Quick start
+
+```sh
+cp .env.example .env
+make up
+```
+
+Open [TracePilot](http://localhost:3000), choose **Online Boutique**, and select **Investigate**. View the timeline, switch between ranked services, and download the Markdown report. On PowerShell, use `Copy-Item .env.example .env` and `docker compose up -d --build --wait` if GNU Make is unavailable. The default Compose configuration runs without model calls.
+
+Leave credentials blank for offline use. With the test environment installed, run `make test`. Build the standalone replay with `make static-replay` and open `dist/tracepilot-replay/index.html`.
 
 ## Reproduce
 
 - Create a Python virtual environment and pass its interpreter path as `PYTHON` to Make. Use `make setup-test`, then `make reproduce` for the paper comparison. The application and the portable replay assets use the pinned upstream package.
 - Use `make setup-extended-windows` and `make setup-rcd` with the pinned modern and legacy Python interpreters for the baseline inventory, then `make bench`. See [runtime details](docs/REPRODUCTION.md).
 - Use `make bench-offline` for the deterministic development table and `make figures` for charts. Use a fresh named checkpoint when the experiment code changes.
-- Use `make gemini-smoke`, then `make bench-gemini`, after confirming Free Tier and active project quotas. Resume interrupted runs with the same run ID. Commit the generated `research/frozen_config.json` after dev completes, then use `make bench-final FINAL=--final` for the single held-out run.
+- The [live evaluation procedure](docs/REPRODUCTION.md) is separate from offline reproduction and requires an approved free-tier project.
 - Use `make test`, `make render`, and `make check` for tests, documents, and consistency checks. Use `npm --prefix app/web run smoke` while the Compose stack is running for browser verification.
 
 The [clean-checkout audit](results/clean_checkout_audit.json) records the verified offline commands.

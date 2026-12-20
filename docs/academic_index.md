@@ -2,6 +2,8 @@
 
 ## Academic package
 
+{{res.document_data.transport}}
+
 {{res.document_data.evaluation_state}}
 
 ### CIE milestones

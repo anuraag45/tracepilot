@@ -2,6 +2,8 @@
 
 TracePilot is a B.Tech project that combines a reproducible RCAEval experiment with a local incident investigation workspace. The project uses a fixed service shortlist to measure whether adding telemetry evidence helps a re-ranker.
 
+[Open the static replay](https://tracepilot-replay.vercel.app) to inspect recorded dev rankings without sending data to a server or invoking Gemini.
+
 ## Implementation
 
 The Next.js workspace calls FastAPI through a same-origin proxy. FastAPI validates uploaded incident ZIPs and enqueues jobs through Redis and RQ. PostgreSQL stores cases, investigations, rankings, evidence, reports, and model call summaries. Alembic initializes the schema on startup. Reports link ranked services to stable evidence IDs. The worker uses a deterministic evidence fusion mode offline, with optional structured Gemini generation for explicitly enabled uploaded cases. Live experiments use a separate SQLite checkpoint with independent repetitions.
@@ -15,7 +17,7 @@ The held-out split stays frozen. The published reproduction uses a reserved RE2-
 | BARO (B0) | 31.17% (n=77) | 93.51% (n=77) | 79.48% (n=77) | 94.81% (n=77) | 32.88% (n=73) |
 | Rule-based fusion (B1) | 32.47% (n=77) | 90.91% (n=77) | 78.18% (n=77) | 94.81% (n=77) | 34.25% (n=73) |
 
-On 77 dev cases, rule-based fusion showed no measurable benefit. Top-1 changed by +1 case and +1.30 percentage points (95% paired interval [-6.49, +9.09] percentage points). Top-3 changed by -2 cases and -2.60 percentage points (95% paired interval [-6.49, +0.00] percentage points). Candidate Recall@5 changed by 0 cases. Avg@5 changed by -1.30 percentage points (95% paired interval [-3.90, +1.04] percentage points). Candidate Recall@5 measures whether re-ranking can reach the annotated service. Conditional Top-1 evaluates the subset with that service present.
+On 77 dev cases, rule-based fusion showed no measurable benefit. Top-1 changed by +1 case and +1.30 percentage points (95% paired interval, n=77, [-6.49, +9.09] percentage points). Top-3 changed by -2 cases and -2.60 percentage points (95% paired interval, n=77, [-6.49, +0.00] percentage points). Candidate Recall@5 changed by 0 cases. Avg@5 changed by -1.30 percentage points (95% paired interval, n=77, [-3.90, +1.04] percentage points). Candidate Recall@5 measures whether re-ranking can reach the annotated service. Conditional Top-1 evaluates the subset with that service present.
 
 | Method | Run outcome | Scored / dev cases | Other recorded outcomes |
 | --- | --- | ---: | --- |
@@ -39,7 +41,9 @@ Earlier run outcomes with recorded errors or unavailability:
 - Run `20261220T132058503640Z`: rcd: error (77), pdiagnose: unavailable (1), mmbaro: error (8), mmcirca: error (11), mmrcd: error (21).
 - Run `20261220T132648255548Z`: pdiagnose: unavailable (1).
 
-The held-out Gemini evaluation is pending. H1 remains untested. No live conclusions about cost, latency, citation validity, or evidence ablations follow from the deterministic results.
+The dev checkpoint contains 401 of 1,155 planned responses. HTTP 503 affected 48 requests (10.69%, n=449 dev attempts). Retries recovered 48 failed attempts across all error types. This is a request-level snapshot. Failed requests do not count as incorrect rankings.
+
+Held-out evaluation: In progress. The run has not started. H1 remains untested. No live conclusions about cost, latency, citation validity, or evidence ablations follow from the deterministic results.
 
 ## Screenshots
 

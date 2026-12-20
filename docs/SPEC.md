@@ -10,11 +10,11 @@
 **Method under test (the "improvement").** Take the strongest classical baseline from the RCAEval suite, take its top-k candidate services (k=5), build a compact evidence package per candidate from metrics, logs and traces, and have an LLM **re-rank only among those k candidates**, citing evidence IDs. Output validity is enforced; invalid output falls back to the baseline order.
 
 **Research questions.**
-- RQ1: Does evidence-grounded LLM re-ranking improve Top-1/Top-3 service-level accuracy over the best classical baseline?
+- RQ1: Does evidence-grounded LLM re-ranking improve Top-1/Top-3 service-level accuracy over the selected baseline?
 - RQ2: Which evidence types (metrics, logs, traces/topology) contribute, and for which fault types?
 - RQ3: What are the cost, latency, invalid-output rate, and citation-validity rate?
 
-**Hypothesis H1.** Re-ranking improves Top-1 over the best baseline on the held-out test split. State it, test it, report either outcome.
+**Hypothesis H1.** Re-ranking improves Top-1 over the selected baseline on the held-out test split. State it, test it, report either outcome.
 
 **In scope:** offline benchmark harness on RCAEval; re-ranker; ablations; stats; a deployable web app (**TracePilot**) that runs investigations on benchmark cases or uploaded RCAEval-format cases and produces ranked causes, evidence, dependency view, and an incident report; full docs and academic deliverables.
 **Out of scope (document as future work, do NOT build):** live OpenTelemetry ingestion, auto-remediation, OpenRCA (needs 80GB disk, 32GB RAM, heavy API cost; cite as related work only), training new ML models.
@@ -37,7 +37,7 @@ Paper baseline inventory: BARO, CausalRCA, CIRCA, EasyRCA, ε-Diagnosis, MicroCa
 
 - Stratify dev/test by system and fault type with a 30% dev and 70% test allocation and seed 42. Commit the split before P2 and freeze it.
 - Select B0 on dev after running the available RCAEval baselines with per-method limits and recording failures. B1 adds rule-based multi-source fusion. M1 uses metrics, M2 adds logs, and M3 adds traces and topology. M4 is optional subject to remaining budget.
-- The dev protocol in `research/protocol.json` pre-registers three prompt variants, three distinct seeds per live configuration, evidence ablations, and BARO score fusion. Select the final configuration using dev mean Top-1, Top-3, Avg@5, then identifier order. Commit the generated `research/frozen_config.json` before held-out access. Keep every final-run entry in `results/test_run_log.jsonl`.
+- The dev protocol in `research/protocol.json` pre-registers three prompt variants, three distinct seeds per live configuration, evidence ablations, and BARO score fusion. Select the final configuration using dev mean Top-1, Top-3, Avg@5, then identifier order. After explicit approval of the dev proposal, commit the generated `research/frozen_config.json` before held-out access. Keep every final-run entry in `results/test_run_log.jsonl`.
 - Use service-level Top-1, Top-3 and Avg@5. Report independent dev repetitions with mean and standard deviation. Run the selected frozen configuration and B0/B1 once per held-out case. Report paired 95% bootstrap confidence intervals with 10,000 resamples for each metric, exact paired McNemar for Top-1, effect sizes, and results by system and fault type. Also report cost per case, latency, invalid-output rate and citation-validity rate.
 - Sample 30 failures by strata for taxonomy review, with any sample-size limitation stated. Label the taxonomy “agent-proposed, human review pending”.
 
@@ -65,7 +65,7 @@ Gemini 3.5 Flash-Lite generation requires a verified Free Tier project with zero
 - **Candidate** means a service in the baseline shortlist.
 - **Evidence ID** means the stable identifier `E-<service>-<n>` for a packaged observation.
 - **Fallback** means the original baseline order, used when re-ranking is unavailable or invalid.
-- **Production-ready** refers only to the engineering checklist in the master build prompt.
+- The engineering checklist assesses deployment and testing separately from ranking accuracy.
 
 ## CIE schedule and exhibition
 
