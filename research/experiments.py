@@ -194,7 +194,12 @@ def freeze_dev(report_path, report, digest):
     selected = max(candidates, key=lambda name: tuple(
         report["methods"][name]["aggregate"][metric]["mean"] for metric in ("top1", "top3", "avg5")
     ))
+    variant = PROTOCOL["configurations"][selected.removesuffix("_fusion")]
     frozen = {"source": digest, "model": MODEL, "method": selected,
+              "prompt": SYSTEM_PROMPT + " " + PROTOCOL["prompts"][variant["prompt"]],
+              "configuration": variant, "selection": PROTOCOL["selection"],
+              "temperature": 0, "maxOutputTokens": 1024,
+              "fusion": PROTOCOL["score_fusion"] if selected.endswith("_fusion") else None,
               "seed": PROTOCOL["heldout_seed"], "dev_report_sha256": hashlib.sha256(
                   report_path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()}
     if FROZEN_PATH.exists():
@@ -334,10 +339,13 @@ def execute_experiment(args, root, run_id, db):
     live_variants = [freeze["method"].removesuffix("_fusion")] if args.final else ABLATIONS
     live_methods = [freeze["method"]] if args.final else LIVE_METHODS
     pause = None
-    for case_id, row in index.loc[splits[split]].iterrows():
+    # Drain each repetition across the full split before starting another.
+    schedule = ((rep, case_id, row) for rep in range(1, len(seeds) + 1 if reuse_dev else 2)
+                for case_id, row in index.loc[splits[split]].iterrows())
+    for rep, case_id, row in schedule:
         methods = [] if reuse_dev else [("B0", 1), ("B1", 1)]
         if budgeted:
-            methods += [(variant, rep) for rep in range(1, len(seeds) + 1) for variant in live_variants]
+            methods += [(variant, rep) for variant in live_variants]
         pending = [(method, rep) for method, rep in methods if (method, rep, case_id) not in known]
         if not pending:
             continue
