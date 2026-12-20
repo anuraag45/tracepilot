@@ -1,4 +1,4 @@
-.PHONY: setup setup-extended-windows setup-rcd fetch-g0 reproduce split fetch-dev bench lint
+.PHONY: setup setup-extended-windows setup-rcd fetch-g0 reproduce split fetch-dev bench lint test
 
 PYTHON ?= python
 UV ?= uv
@@ -33,4 +33,7 @@ bench: fetch-dev
 	"$(PYTHON)" -m research.bench --jobs $(BASELINE_JOBS) --timeout $(BASELINE_TIMEOUT) --rcd-python "$(RCD_PYTHON)"
 
 lint:
-	"$(PYTHON)" -m ruff check research scripts
+	"$(PYTHON)" -m ruff check research scripts tests
+
+test:
+	"$(PYTHON)" -m pytest -q

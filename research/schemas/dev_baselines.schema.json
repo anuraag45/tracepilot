@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TracePilot development baseline results",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "split",
+    "count",
+    "run_id",
+    "upstream_commit",
+    "timeout_seconds",
+    "selection",
+    "methods",
+    "b0"
+  ],
+  "properties": {
+    "split": {
+      "const": "dev"
+    },
+    "count": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^[0-9]{8}T[0-9]{12}Z$"
+    },
+    "upstream_commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "timeout_seconds": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "selection": {
+      "type": "string",
+      "minLength": 1
+    },
+    "b0": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "methods": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "$ref": "#/$defs/method"
+      }
+    }
+  },
+  "$defs": {
+    "rate": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "method": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "process",
+        "seconds",
+        "coverage",
+        "eligible",
+        "outcomes",
+        "scores",
+        "diagnostics"
+      ],
+      "properties": {
+        "process": {
+          "enum": [
+            "completed",
+            "failed",
+            "timeout"
+          ]
+        },
+        "seconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "coverage": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "eligible": {
+          "type": "boolean"
+        },
+        "outcomes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "diagnostics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 4
+        },
+        "scores": {
+          "type": "object",
+          "required": [
+            "top1",
+            "top3",
+            "avg5",
+            "retrieval_at5"
+          ],
+          "additionalProperties": {
+            "$ref": "#/$defs/rate"
+          }
+        }
+      }
+    }
+  }
+}
