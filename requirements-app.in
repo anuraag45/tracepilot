@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+sqlalchemy
+alembic
+psycopg[binary]
+redis
+rq
+pandas==2.3.3
+numpy==2.4.1
+scipy==1.17.0
+scikit-learn==1.8.0
+pyarrow==23.0.1
+networkx==3.6.1
+requests==2.32.5
+tqdm==4.67.3

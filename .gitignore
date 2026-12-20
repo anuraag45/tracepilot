@@ -7,3 +7,10 @@
 /.venv/
 /.venv-*/
 __pycache__/
+/app/web/node_modules/
+/app/web/.next/
+/app/web/next-env.d.ts
+/app/web/tsconfig.tsbuildinfo
+/app/web/playwright-report/
+/app/web/test-results/
+/.coverage

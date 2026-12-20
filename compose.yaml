@@ -1,0 +1,87 @@
+name: tracepilot
+x-backend: &backend
+  build:
+    context: .
+    dockerfile: infra/Dockerfile.backend
+  environment: &backend-env
+    DATABASE_URL: postgresql+psycopg://tracepilot:${POSTGRES_PASSWORD:-tracepilot_local}@db:5432/tracepilot
+    REDIS_URL: redis://redis:6379/0
+    TRACEPILOT_STORAGE: /var/lib/tracepilot
+    TRACEPILOT_ORIGIN: http://localhost:${WEB_PORT:-3000}
+    TRACEPILOT_DEMO: ${TRACEPILOT_DEMO:-true}
+    TRACEPILOT_UPLOAD_MB: ${TRACEPILOT_UPLOAD_MB:-25}
+  volumes: [state:/var/lib/tracepilot]
+  restart: unless-stopped
+services:
+  db:
+    image: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+    environment:
+      POSTGRES_USER: tracepilot
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-tracepilot_local}
+      POSTGRES_DB: tracepilot
+    volumes: [postgres:/var/lib/postgresql/data]
+    healthcheck:
+      test: [CMD, pg_isready, -U, tracepilot, -d, tracepilot]
+      interval: 4s
+      timeout: 3s
+      retries: 15
+    restart: unless-stopped
+  redis:
+    image: redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+    command: [redis-server, --appendonly, "yes"]
+    volumes: [redis:/data]
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 4s
+      timeout: 3s
+      retries: 15
+    restart: unless-stopped
+  api:
+    <<: *backend
+    command: [sh, -c, "alembic -c app/api/alembic.ini upgrade head && python -m app.api.seed && uvicorn app.api.main:app --host 0.0.0.0 --port 8000 --no-access-log"]
+    ports: ["127.0.0.1:${API_PORT:-8000}:8000"]
+    depends_on:
+      db: {condition: service_healthy}
+      redis: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, python, -c, "from urllib.request import urlopen; urlopen('http://localhost:8000/health',timeout=3).read()"]
+      interval: 5s
+      timeout: 4s
+      retries: 18
+  worker:
+    <<: *backend
+    environment:
+      <<: *backend-env
+      LLM_PROVIDER: ${LLM_PROVIDER:-none}
+      LLM_MODEL: ${LLM_MODEL:-gemini-3.5-flash-lite}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_BUDGET_USD: ${LLM_BUDGET_USD:-0}
+      GEMINI_FREE_TIER_ONLY: ${GEMINI_FREE_TIER_ONLY:-false}
+      GEMINI_REQUESTS_PER_MINUTE: ${GEMINI_REQUESTS_PER_MINUTE:-3}
+      GEMINI_REQUESTS_PER_DAY: ${GEMINI_REQUESTS_PER_DAY:-20}
+    command: [python, -m, app.worker.main]
+    depends_on:
+      api: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, python, -m, app.worker.main, --health]
+      interval: 8s
+      timeout: 4s
+      retries: 10
+  web:
+    build: ./app/web
+    environment:
+      TRACEPILOT_API_INTERNAL: http://api:8000
+      TRACEPILOT_UPLOAD_MB: ${TRACEPILOT_UPLOAD_MB:-25}
+    ports: ["127.0.0.1:${WEB_PORT:-3000}:3000"]
+    depends_on:
+      api: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://localhost:3000').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 8s
+      timeout: 5s
+      retries: 12
+    restart: unless-stopped
+volumes:
+  postgres:
+  redis:
+  state:

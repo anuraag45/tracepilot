@@ -1,0 +1,16 @@
+FROM python:3.14-slim@sha256:f184ac0582d6fbb935f7398493e0e2dc0a378afb0ee0ce9fe9cf42529e419f76
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+WORKDIR /srv/tracepilot
+COPY requirements-app.txt ./
+RUN pip install --no-cache-dir -r requirements-app.txt \
+    && pip install --no-cache-dir --no-deps https://codeload.github.com/phamquiluan/RCAEval/tar.gz/3c3e25f3f50a511beb777117b63ead4acb8fdf5a
+COPY research research
+COPY scripts/fetch_metrics.py scripts/fetch_metrics.py
+COPY app/__init__.py app/__init__.py
+COPY app/api app/api
+COPY app/worker app/worker
+COPY app/demo app/demo
+COPY results results
+RUN mkdir -p /var/lib/tracepilot && chown 10001:10001 /var/lib/tracepilot
+USER 10001:10001
