@@ -1,7 +1,7 @@
 # TracePilot status
 
-**Phase:** P6 repeat offline audit with P2 live work pending
-**State:** Smoke preflight blocked. Offline protocol and documentation updated.
+**Phase:** P6 repeat offline audit completed with P2 live work pending
+**State:** Offline audit clean. Live smoke preflight blocked.
 
 ## Blocker
 
@@ -28,12 +28,12 @@ Gemini 3.5 Flash-Lite remains the configured target. The current smoke preflight
 - [x] P3 application and offline replays verified in Compose and Playwright.
 - [x] P4 local lint, type-check, container builds, Python tests, coverage, and production npm dependency audit. GitHub Actions workflow configured.
 - [x] P5 render the academic package with measured reproduction and development values, pending live sections clearly labeled.
-- [ ] Repeat the isolated-checkout audit after the latest protocol and document changes. The previous offline audit is preserved.
+- [x] Repeat the isolated-checkout audit after the latest protocol and document changes. Setup, Compose startup, baseline reproduction, tests, figures, rendering, consistency, browser smokes and real ZIP upload to report passed. The previous offline audit is preserved under `results/audit_history/`.
 - [ ] Create the release tag only after the held-out evaluation and final academic results clear their gates.
 
 ## Gates
 
-G0 and G1 remain passed. G2 is pending live evidence. G3 passed with the offline app and report flow. G4 checks passed locally, with hosted CI still unverified. G5 rendered and verified against available results. The clean-checkout offline rehearsal passed. Final held-out findings and the release tag are pending.
+G0 and G1 remain passed. G2 is open: `missing_private_key`, Free Tier unconfirmed, and no actual structured generation or completed dev ablations/freeze/held-out run. G3 passed with the offline app and report flow. G4 checks passed locally, with hosted CI still unverified. G5 rendered and verified against available results; live findings and human inputs remain pending. The repeated clean-checkout offline rehearsal passed. The release tag is withheld.
 
 **Last command:** `git status --short --branch` after recording the clean-checkout audit.
 **Resume:** Read this file and `docs/SPEC.md`. For live work, configure the verified Free Tier project privately, run `make gemini-smoke`, and resume the protected dev and held-out workflow documented in README. Research and engineering workspaces under `work/` are local helpers. The repository is self-contained for the offline demo.

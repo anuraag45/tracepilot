@@ -1,0 +1,24 @@
+{
+  "checkout_commit": "0979b40d15a620351698e95103e73d5380b1aa94",
+  "environment": "Windows with isolated Docker Compose project and GNU Make",
+  "scope": "offline production build, development replays and reproducibility only",
+  "llm_provider": "none",
+  "steps": {
+    "clone": "passed",
+    "isolated-python": "passed",
+    "make setup-test": "passed",
+    "make up": "passed",
+    "make reproduce": "passed",
+    "frozen dev metric fetch": "passed",
+    "make lint test": "passed",
+    "make render": "passed",
+    "make check": "passed",
+    "frontend locked install": "passed",
+    "frontend typecheck and lint": "passed",
+    "make smoke": "passed",
+    "tracked files unchanged": "passed",
+    "real ZIP upload and report": "passed"
+  },
+  "python_tests": 19,
+  "browser_tests": 2
+}
