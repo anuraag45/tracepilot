@@ -1,0 +1,4052 @@
+[
+  {
+    "at": 1797778187.8266408,
+    "run_id": "smoke",
+    "status": "ok",
+    "reserved_tokens": 1060,
+    "input_tokens": 92,
+    "output_tokens": 53,
+    "total_tokens": 145
+  },
+  {
+    "at": 1797778207.8279016,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4273,
+    "input_tokens": 1366,
+    "output_tokens": 452,
+    "total_tokens": 1818
+  },
+  {
+    "at": 1797778227.8301938,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4784,
+    "input_tokens": 1536,
+    "output_tokens": 351,
+    "total_tokens": 1887
+  },
+  {
+    "at": 1797778247.8331702,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5220,
+    "input_tokens": 1669,
+    "output_tokens": 414,
+    "total_tokens": 2083
+  },
+  {
+    "at": 1797778267.8369007,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5350,
+    "input_tokens": 1686,
+    "output_tokens": 459,
+    "total_tokens": 2145
+  },
+  {
+    "at": 1797778287.8387892,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5374,
+    "input_tokens": 1691,
+    "output_tokens": 572,
+    "total_tokens": 2263
+  },
+  {
+    "at": 1797778307.841715,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4274,
+    "input_tokens": 1366,
+    "output_tokens": 437,
+    "total_tokens": 1803
+  },
+  {
+    "at": 1797778327.843763,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4785,
+    "input_tokens": 1536,
+    "output_tokens": 363,
+    "total_tokens": 1899
+  },
+  {
+    "at": 1797778347.846031,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5221,
+    "input_tokens": 1669,
+    "output_tokens": 405,
+    "total_tokens": 2074
+  },
+  {
+    "at": 1797778367.8482957,
+    "run_id": "dev-gemini",
+    "status": "gemini_http_503",
+    "reserved_tokens": 5351,
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  {
+    "at": 1797778387.8508148,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5351,
+    "input_tokens": 1686,
+    "output_tokens": 473,
+    "total_tokens": 2159
+  },
+  {
+    "at": 1797778407.8544269,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5375,
+    "input_tokens": 1691,
+    "output_tokens": 416,
+    "total_tokens": 2107
+  },
+  {
+    "at": 1797778427.8570688,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4275,
+    "input_tokens": 1366,
+    "output_tokens": 451,
+    "total_tokens": 1817
+  },
+  {
+    "at": 1797778447.8588607,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4786,
+    "input_tokens": 1536,
+    "output_tokens": 262,
+    "total_tokens": 1798
+  },
+  {
+    "at": 1797778467.8615222,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5222,
+    "input_tokens": 1669,
+    "output_tokens": 262,
+    "total_tokens": 1931
+  },
+  {
+    "at": 1797778487.863911,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5352,
+    "input_tokens": 1686,
+    "output_tokens": 386,
+    "total_tokens": 2072
+  },
+  {
+    "at": 1797778507.866507,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5376,
+    "input_tokens": 1691,
+    "output_tokens": 430,
+    "total_tokens": 2121
+  },
+  {
+    "at": 1797778527.8687224,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4273,
+    "input_tokens": 1365,
+    "output_tokens": 448,
+    "total_tokens": 1813
+  },
+  {
+    "at": 1797778547.8714516,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4783,
+    "input_tokens": 1534,
+    "output_tokens": 341,
+    "total_tokens": 1875
+  },
+  {
+    "at": 1797778567.8737047,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5396,
+    "input_tokens": 1724,
+    "output_tokens": 403,
+    "total_tokens": 2127
+  },
+  {
+    "at": 1797779304.7331445,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5526,
+    "input_tokens": 1741,
+    "output_tokens": 449,
+    "total_tokens": 2190
+  },
+  {
+    "at": 1797779309.7364254,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5550,
+    "input_tokens": 1746,
+    "output_tokens": 566,
+    "total_tokens": 2312
+  },
+  {
+    "at": 1797779314.7387898,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4274,
+    "input_tokens": 1365,
+    "output_tokens": 382,
+    "total_tokens": 1747
+  },
+  {
+    "at": 1797779319.7413507,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4784,
+    "input_tokens": 1534,
+    "output_tokens": 381,
+    "total_tokens": 1915
+  },
+  {
+    "at": 1797779324.7432773,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5397,
+    "input_tokens": 1724,
+    "output_tokens": 314,
+    "total_tokens": 2038
+  },
+  {
+    "at": 1797779329.745376,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5527,
+    "input_tokens": 1741,
+    "output_tokens": 307,
+    "total_tokens": 2048
+  },
+  {
+    "at": 1797779334.7478056,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5551,
+    "input_tokens": 1746,
+    "output_tokens": 549,
+    "total_tokens": 2295
+  },
+  {
+    "at": 1797779339.7501156,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4275,
+    "input_tokens": 1365,
+    "output_tokens": 298,
+    "total_tokens": 1663
+  },
+  {
+    "at": 1797779344.7535336,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4785,
+    "input_tokens": 1534,
+    "output_tokens": 364,
+    "total_tokens": 1898
+  },
+  {
+    "at": 1797779349.7557151,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5398,
+    "input_tokens": 1724,
+    "output_tokens": 371,
+    "total_tokens": 2095
+  },
+  {
+    "at": 1797779354.7582722,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5528,
+    "input_tokens": 1741,
+    "output_tokens": 325,
+    "total_tokens": 2066
+  },
+  {
+    "at": 1797779359.7612364,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5552,
+    "input_tokens": 1746,
+    "output_tokens": 482,
+    "total_tokens": 2228
+  },
+  {
+    "at": 1797779364.763981,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4342,
+    "input_tokens": 1392,
+    "output_tokens": 497,
+    "total_tokens": 1889
+  },
+  {
+    "at": 1797779369.7659822,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4746,
+    "input_tokens": 1526,
+    "output_tokens": 411,
+    "total_tokens": 1937
+  },
+  {
+    "at": 1797779375.381093,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5410,
+    "input_tokens": 1725,
+    "output_tokens": 361,
+    "total_tokens": 2086
+  },
+  {
+    "at": 1797779380.3837132,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5540,
+    "input_tokens": 1742,
+    "output_tokens": 471,
+    "total_tokens": 2213
+  },
+  {
+    "at": 1797779385.3862853,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5564,
+    "input_tokens": 1747,
+    "output_tokens": 326,
+    "total_tokens": 2073
+  },
+  {
+    "at": 1797779390.3880634,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4343,
+    "input_tokens": 1392,
+    "output_tokens": 388,
+    "total_tokens": 1780
+  },
+  {
+    "at": 1797779395.3898823,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4747,
+    "input_tokens": 1526,
+    "output_tokens": 414,
+    "total_tokens": 1940
+  },
+  {
+    "at": 1797779400.3925505,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5411,
+    "input_tokens": 1725,
+    "output_tokens": 383,
+    "total_tokens": 2108
+  },
+  {
+    "at": 1797779405.3956666,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5541,
+    "input_tokens": 1742,
+    "output_tokens": 502,
+    "total_tokens": 2244
+  },
+  {
+    "at": 1797779410.3978806,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5565,
+    "input_tokens": 1747,
+    "output_tokens": 505,
+    "total_tokens": 2252
+  },
+  {
+    "at": 1797779415.4008627,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4344,
+    "input_tokens": 1392,
+    "output_tokens": 445,
+    "total_tokens": 1837
+  },
+  {
+    "at": 1797779420.4029362,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4748,
+    "input_tokens": 1526,
+    "output_tokens": 377,
+    "total_tokens": 1903
+  },
+  {
+    "at": 1797779425.406235,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5412,
+    "input_tokens": 1725,
+    "output_tokens": 241,
+    "total_tokens": 1966
+  },
+  {
+    "at": 1797779430.4083164,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5542,
+    "input_tokens": 1742,
+    "output_tokens": 391,
+    "total_tokens": 2133
+  },
+  {
+    "at": 1797779435.4103265,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5566,
+    "input_tokens": 1747,
+    "output_tokens": 282,
+    "total_tokens": 2029
+  },
+  {
+    "at": 1797779440.4128137,
+    "run_id": "dev-gemini",
+    "status": "gemini_http_503",
+    "reserved_tokens": 4360,
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  {
+    "at": 1797779445.4154198,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4360,
+    "input_tokens": 1368,
+    "output_tokens": 456,
+    "total_tokens": 1824
+  },
+  {
+    "at": 1797779450.4172087,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4880,
+    "input_tokens": 1539,
+    "output_tokens": 325,
+    "total_tokens": 1864
+  },
+  {
+    "at": 1797779456.3728204,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5349,
+    "input_tokens": 1678,
+    "output_tokens": 248,
+    "total_tokens": 1926
+  },
+  {
+    "at": 1797779461.3752744,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5479,
+    "input_tokens": 1695,
+    "output_tokens": 422,
+    "total_tokens": 2117
+  },
+  {
+    "at": 1797779466.6049972,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5503,
+    "input_tokens": 1700,
+    "output_tokens": 249,
+    "total_tokens": 1949
+  },
+  {
+    "at": 1797779471.607174,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4361,
+    "input_tokens": 1368,
+    "output_tokens": 451,
+    "total_tokens": 1819
+  },
+  {
+    "at": 1797779476.6097836,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4881,
+    "input_tokens": 1539,
+    "output_tokens": 363,
+    "total_tokens": 1902
+  },
+  {
+    "at": 1797779481.6132772,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5350,
+    "input_tokens": 1678,
+    "output_tokens": 257,
+    "total_tokens": 1935
+  },
+  {
+    "at": 1797779486.6153648,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5480,
+    "input_tokens": 1695,
+    "output_tokens": 460,
+    "total_tokens": 2155
+  },
+  {
+    "at": 1797779491.6186862,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5504,
+    "input_tokens": 1700,
+    "output_tokens": 373,
+    "total_tokens": 2073
+  },
+  {
+    "at": 1797779496.6213865,
+    "run_id": "dev-gemini",
+    "status": "gemini_http_503",
+    "reserved_tokens": 4362,
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  {
+    "at": 1797779501.6252298,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4362,
+    "input_tokens": 1368,
+    "output_tokens": 342,
+    "total_tokens": 1710
+  },
+  {
+    "at": 1797779506.6273627,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4882,
+    "input_tokens": 1539,
+    "output_tokens": 240,
+    "total_tokens": 1779
+  },
+  {
+    "at": 1797779511.6294763,
+    "run_id": "dev-gemini",
+    "status": "gemini_http_503",
+    "reserved_tokens": 5351,
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  {
+    "at": 1797779516.6311753,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5351,
+    "input_tokens": 1678,
+    "output_tokens": 388,
+    "total_tokens": 2066
+  },
+  {
+    "at": 1797779521.6328678,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5481,
+    "input_tokens": 1695,
+    "output_tokens": 397,
+    "total_tokens": 2092
+  },
+  {
+    "at": 1797779527.3246598,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5505,
+    "input_tokens": 1700,
+    "output_tokens": 256,
+    "total_tokens": 1956
+  },
+  {
+    "at": 1797779532.3265433,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4395,
+    "input_tokens": 1398,
+    "output_tokens": 439,
+    "total_tokens": 1837
+  },
+  {
+    "at": 1797779537.3285263,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4918,
+    "input_tokens": 1569,
+    "output_tokens": 420,
+    "total_tokens": 1989
+  },
+  {
+    "at": 1797779542.3308985,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5562,
+    "input_tokens": 1765,
+    "output_tokens": 352,
+    "total_tokens": 2117
+  },
+  {
+    "at": 1797779547.3329191,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5692,
+    "input_tokens": 1782,
+    "output_tokens": 477,
+    "total_tokens": 2259
+  },
+  {
+    "at": 1797779552.3365686,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5716,
+    "input_tokens": 1787,
+    "output_tokens": 603,
+    "total_tokens": 2390
+  },
+  {
+    "at": 1797779557.3385212,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4396,
+    "input_tokens": 1398,
+    "output_tokens": 243,
+    "total_tokens": 1641
+  },
+  {
+    "at": 1797779562.3403308,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4919,
+    "input_tokens": 1569,
+    "output_tokens": 358,
+    "total_tokens": 1927
+  },
+  {
+    "at": 1797779567.3437052,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5563,
+    "input_tokens": 1765,
+    "output_tokens": 351,
+    "total_tokens": 2116
+  },
+  {
+    "at": 1797779572.3461118,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5693,
+    "input_tokens": 1782,
+    "output_tokens": 482,
+    "total_tokens": 2264
+  },
+  {
+    "at": 1797779577.3485386,
+    "run_id": "dev-gemini",
+    "status": "gemini_http_503",
+    "reserved_tokens": 5717,
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  {
+    "at": 1797779582.3515859,
+    "run_id": "dev-gemini",
+    "status": "gemini_http_503",
+    "reserved_tokens": 5717,
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  {
+    "at": 1797779587.3536804,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5717,
+    "input_tokens": 1787,
+    "output_tokens": 406,
+    "total_tokens": 2193
+  },
+  {
+    "at": 1797779592.3554757,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4397,
+    "input_tokens": 1398,
+    "output_tokens": 405,
+    "total_tokens": 1803
+  },
+  {
+    "at": 1797779597.357478,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4920,
+    "input_tokens": 1569,
+    "output_tokens": 355,
+    "total_tokens": 1924
+  },
+  {
+    "at": 1797779602.847751,
+    "run_id": "dev-gemini",
+    "status": "gemini_http_503",
+    "reserved_tokens": 5564,
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  {
+    "at": 1797779607.8497055,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5564,
+    "input_tokens": 1765,
+    "output_tokens": 352,
+    "total_tokens": 2117
+  },
+  {
+    "at": 1797779612.8515613,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5694,
+    "input_tokens": 1782,
+    "output_tokens": 461,
+    "total_tokens": 2243
+  },
+  {
+    "at": 1797779618.9026933,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5718,
+    "input_tokens": 1787,
+    "output_tokens": 430,
+    "total_tokens": 2217
+  },
+  {
+    "at": 1797779623.9057717,
+    "run_id": "dev-gemini",
+    "status": "gemini_http_503",
+    "reserved_tokens": 4336,
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  {
+    "at": 1797779628.9082813,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4336,
+    "input_tokens": 1377,
+    "output_tokens": 293,
+    "total_tokens": 1670
+  },
+  {
+    "at": 1797779633.910262,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4851,
+    "input_tokens": 1546,
+    "output_tokens": 213,
+    "total_tokens": 1759
+  },
+  {
+    "at": 1797779638.9133623,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5319,
+    "input_tokens": 1684,
+    "output_tokens": 242,
+    "total_tokens": 1926
+  },
+  {
+    "at": 1797779643.9159822,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5449,
+    "input_tokens": 1701,
+    "output_tokens": 394,
+    "total_tokens": 2095
+  },
+  {
+    "at": 1797779648.9188652,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5473,
+    "input_tokens": 1706,
+    "output_tokens": 351,
+    "total_tokens": 2057
+  },
+  {
+    "at": 1797779653.9211934,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4337,
+    "input_tokens": 1377,
+    "output_tokens": 388,
+    "total_tokens": 1765
+  },
+  {
+    "at": 1797779658.9237027,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4852,
+    "input_tokens": 1546,
+    "output_tokens": 315,
+    "total_tokens": 1861
+  },
+  {
+    "at": 1797779664.497704,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5320,
+    "input_tokens": 1684,
+    "output_tokens": 310,
+    "total_tokens": 1994
+  },
+  {
+    "at": 1797779669.499702,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5450,
+    "input_tokens": 1701,
+    "output_tokens": 386,
+    "total_tokens": 2087
+  },
+  {
+    "at": 1797779676.1054456,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5474,
+    "input_tokens": 1706,
+    "output_tokens": 341,
+    "total_tokens": 2047
+  },
+  {
+    "at": 1797779681.1082225,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4338,
+    "input_tokens": 1377,
+    "output_tokens": 293,
+    "total_tokens": 1670
+  },
+  {
+    "at": 1797779686.1100981,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4853,
+    "input_tokens": 1546,
+    "output_tokens": 232,
+    "total_tokens": 1778
+  },
+  {
+    "at": 1797779691.1109474,
+    "run_id": "dev-gemini",
+    "status": "gemini_http_503",
+    "reserved_tokens": 5321,
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  {
+    "at": 1797779696.1125226,
+    "run_id": "dev-gemini",
+    "status": "gemini_http_503",
+    "reserved_tokens": 5321,
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  {
+    "at": 1797779701.1144059,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5321,
+    "input_tokens": 1684,
+    "output_tokens": 314,
+    "total_tokens": 1998
+  },
+  {
+    "at": 1797779706.8529372,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5451,
+    "input_tokens": 1701,
+    "output_tokens": 353,
+    "total_tokens": 2054
+  },
+  {
+    "at": 1797779711.8549964,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5475,
+    "input_tokens": 1706,
+    "output_tokens": 328,
+    "total_tokens": 2034
+  },
+  {
+    "at": 1797779716.8569424,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4368,
+    "input_tokens": 1407,
+    "output_tokens": 371,
+    "total_tokens": 1778
+  },
+  {
+    "at": 1797779721.8596714,
+    "run_id": "dev-gemini",
+    "status": "gemini_http_503",
+    "reserved_tokens": 4886,
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  {
+    "at": 1797779726.862421,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4886,
+    "input_tokens": 1578,
+    "output_tokens": 385,
+    "total_tokens": 1963
+  },
+  {
+    "at": 1797779731.86511,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5469,
+    "input_tokens": 1761,
+    "output_tokens": 373,
+    "total_tokens": 2134
+  },
+  {
+    "at": 1797779736.8668876,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5599,
+    "input_tokens": 1778,
+    "output_tokens": 456,
+    "total_tokens": 2234
+  },
+  {
+    "at": 1797779741.8687804,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5623,
+    "input_tokens": 1783,
+    "output_tokens": 579,
+    "total_tokens": 2362
+  },
+  {
+    "at": 1797779746.8713892,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4369,
+    "input_tokens": 1407,
+    "output_tokens": 377,
+    "total_tokens": 1784
+  },
+  {
+    "at": 1797779751.8741663,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4887,
+    "input_tokens": 1578,
+    "output_tokens": 384,
+    "total_tokens": 1962
+  },
+  {
+    "at": 1797779756.8783412,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5470,
+    "input_tokens": 1761,
+    "output_tokens": 381,
+    "total_tokens": 2142
+  },
+  {
+    "at": 1797779761.8801343,
+    "run_id": "dev-gemini",
+    "status": "gemini_http_503",
+    "reserved_tokens": 5600,
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  {
+    "at": 1797779766.8827765,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5600,
+    "input_tokens": 1778,
+    "output_tokens": 340,
+    "total_tokens": 2118
+  },
+  {
+    "at": 1797779771.885772,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5624,
+    "input_tokens": 1783,
+    "output_tokens": 604,
+    "total_tokens": 2387
+  },
+  {
+    "at": 1797779776.889101,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4370,
+    "input_tokens": 1407,
+    "output_tokens": 391,
+    "total_tokens": 1798
+  },
+  {
+    "at": 1797779781.8909461,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4888,
+    "input_tokens": 1578,
+    "output_tokens": 393,
+    "total_tokens": 1971
+  },
+  {
+    "at": 1797779786.8936493,
+    "run_id": "dev-gemini",
+    "status": "gemini_http_503",
+    "reserved_tokens": 5471,
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  {
+    "at": 1797779791.8978243,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5471,
+    "input_tokens": 1761,
+    "output_tokens": 253,
+    "total_tokens": 2014
+  },
+  {
+    "at": 1797779796.9002006,
+    "run_id": "dev-gemini",
+    "status": "gemini_http_503",
+    "reserved_tokens": 5601,
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  {
+    "at": 1797779801.9020817,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5601,
+    "input_tokens": 1778,
+    "output_tokens": 413,
+    "total_tokens": 2191
+  },
+  {
+    "at": 1797779806.9042275,
+    "run_id": "dev-gemini",
+    "status": "gemini_http_503",
+    "reserved_tokens": 5625,
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  {
+    "at": 1797779811.906399,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5625,
+    "input_tokens": 1783,
+    "output_tokens": 584,
+    "total_tokens": 2367
+  },
+  {
+    "at": 1797779816.908096,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4394,
+    "input_tokens": 1410,
+    "output_tokens": 325,
+    "total_tokens": 1735
+  },
+  {
+    "at": 1797779821.9096665,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4916,
+    "input_tokens": 1582,
+    "output_tokens": 249,
+    "total_tokens": 1831
+  },
+  {
+    "at": 1797779826.9118474,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5584,
+    "input_tokens": 1785,
+    "output_tokens": 373,
+    "total_tokens": 2158
+  },
+  {
+    "at": 1797779831.9161851,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5714,
+    "input_tokens": 1802,
+    "output_tokens": 444,
+    "total_tokens": 2246
+  },
+  {
+    "at": 1797779836.919001,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5738,
+    "input_tokens": 1807,
+    "output_tokens": 259,
+    "total_tokens": 2066
+  },
+  {
+    "at": 1797779841.920893,
+    "run_id": "dev-gemini",
+    "status": "gemini_http_503",
+    "reserved_tokens": 4395,
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  {
+    "at": 1797779846.9235349,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4395,
+    "input_tokens": 1410,
+    "output_tokens": 393,
+    "total_tokens": 1803
+  },
+  {
+    "at": 1797779851.9259083,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4917,
+    "input_tokens": 1582,
+    "output_tokens": 366,
+    "total_tokens": 1948
+  },
+  {
+    "at": 1797779856.9323318,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5585,
+    "input_tokens": 1785,
+    "output_tokens": 369,
+    "total_tokens": 2154
+  },
+  {
+    "at": 1797779861.9358127,
+    "run_id": "dev-gemini",
+    "status": "gemini_http_503",
+    "reserved_tokens": 5715,
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  {
+    "at": 1797779866.9380217,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5715,
+    "input_tokens": 1802,
+    "output_tokens": 464,
+    "total_tokens": 2266
+  },
+  {
+    "at": 1797779871.9403195,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5739,
+    "input_tokens": 1807,
+    "output_tokens": 253,
+    "total_tokens": 2060
+  },
+  {
+    "at": 1797779876.9425395,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4396,
+    "input_tokens": 1410,
+    "output_tokens": 333,
+    "total_tokens": 1743
+  },
+  {
+    "at": 1797779881.944082,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4918,
+    "input_tokens": 1582,
+    "output_tokens": 256,
+    "total_tokens": 1838
+  },
+  {
+    "at": 1797779886.9464417,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5586,
+    "input_tokens": 1785,
+    "output_tokens": 365,
+    "total_tokens": 2150
+  },
+  {
+    "at": 1797779891.9485683,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5716,
+    "input_tokens": 1802,
+    "output_tokens": 443,
+    "total_tokens": 2245
+  },
+  {
+    "at": 1797779896.9517095,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5740,
+    "input_tokens": 1807,
+    "output_tokens": 287,
+    "total_tokens": 2094
+  },
+  {
+    "at": 1797779901.9604132,
+    "run_id": "dev-gemini",
+    "status": "gemini_http_503",
+    "reserved_tokens": 4383,
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  {
+    "at": 1797779906.9622488,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4383,
+    "input_tokens": 1417,
+    "output_tokens": 322,
+    "total_tokens": 1739
+  },
+  {
+    "at": 1797779911.9641967,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4902,
+    "input_tokens": 1588,
+    "output_tokens": 220,
+    "total_tokens": 1808
+  },
+  {
+    "at": 1797779916.9669545,
+    "run_id": "dev-gemini",
+    "status": "gemini_http_503",
+    "reserved_tokens": 5569,
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  {
+    "at": 1797779921.9691343,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5569,
+    "input_tokens": 1790,
+    "output_tokens": 363,
+    "total_tokens": 2153
+  },
+  {
+    "at": 1797779926.9712334,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5699,
+    "input_tokens": 1807,
+    "output_tokens": 495,
+    "total_tokens": 2302
+  },
+  {
+    "at": 1797779931.9735594,
+    "run_id": "dev-gemini",
+    "status": "gemini_http_503",
+    "reserved_tokens": 5723,
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  {
+    "at": 1797779936.9757967,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5723,
+    "input_tokens": 1812,
+    "output_tokens": 552,
+    "total_tokens": 2364
+  },
+  {
+    "at": 1797779941.9781318,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4384,
+    "input_tokens": 1417,
+    "output_tokens": 419,
+    "total_tokens": 1836
+  },
+  {
+    "at": 1797779946.981544,
+    "run_id": "dev-gemini",
+    "status": "gemini_http_503",
+    "reserved_tokens": 4903,
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  {
+    "at": 1797779951.9848328,
+    "run_id": "dev-gemini",
+    "status": "gemini_http_503",
+    "reserved_tokens": 4903,
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  {
+    "at": 1797779956.9857402,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4903,
+    "input_tokens": 1588,
+    "output_tokens": 220,
+    "total_tokens": 1808
+  },
+  {
+    "at": 1797779961.9879563,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5570,
+    "input_tokens": 1790,
+    "output_tokens": 332,
+    "total_tokens": 2122
+  },
+  {
+    "at": 1797779966.9903731,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5700,
+    "input_tokens": 1807,
+    "output_tokens": 506,
+    "total_tokens": 2313
+  },
+  {
+    "at": 1797779971.9925256,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5724,
+    "input_tokens": 1812,
+    "output_tokens": 583,
+    "total_tokens": 2395
+  },
+  {
+    "at": 1797779977.299226,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4385,
+    "input_tokens": 1417,
+    "output_tokens": 309,
+    "total_tokens": 1726
+  },
+  {
+    "at": 1797779982.30185,
+    "run_id": "dev-gemini",
+    "status": "gemini_http_503",
+    "reserved_tokens": 4904,
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  {
+    "at": 1797779987.3035452,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4904,
+    "input_tokens": 1588,
+    "output_tokens": 278,
+    "total_tokens": 1866
+  },
+  {
+    "at": 1797779992.3064313,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5571,
+    "input_tokens": 1790,
+    "output_tokens": 319,
+    "total_tokens": 2109
+  },
+  {
+    "at": 1797779997.308633,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5701,
+    "input_tokens": 1807,
+    "output_tokens": 443,
+    "total_tokens": 2250
+  },
+  {
+    "at": 1797780002.3109424,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5725,
+    "input_tokens": 1812,
+    "output_tokens": 411,
+    "total_tokens": 2223
+  },
+  {
+    "at": 1797780007.3132813,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4326,
+    "input_tokens": 1405,
+    "output_tokens": 456,
+    "total_tokens": 1861
+  },
+  {
+    "at": 1797780012.3155425,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4839,
+    "input_tokens": 1575,
+    "output_tokens": 357,
+    "total_tokens": 1932
+  },
+  {
+    "at": 1797780017.4953313,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5274,
+    "input_tokens": 1708,
+    "output_tokens": 360,
+    "total_tokens": 2068
+  },
+  {
+    "at": 1797780023.2085853,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5404,
+    "input_tokens": 1725,
+    "output_tokens": 498,
+    "total_tokens": 2223
+  },
+  {
+    "at": 1797780028.2109199,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5428,
+    "input_tokens": 1730,
+    "output_tokens": 424,
+    "total_tokens": 2154
+  },
+  {
+    "at": 1797780033.2127774,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4327,
+    "input_tokens": 1405,
+    "output_tokens": 463,
+    "total_tokens": 1868
+  },
+  {
+    "at": 1797780038.214757,
+    "run_id": "dev-gemini",
+    "status": "gemini_http_503",
+    "reserved_tokens": 4840,
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  {
+    "at": 1797780043.217237,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4840,
+    "input_tokens": 1575,
+    "output_tokens": 376,
+    "total_tokens": 1951
+  },
+  {
+    "at": 1797780048.2191684,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5275,
+    "input_tokens": 1708,
+    "output_tokens": 349,
+    "total_tokens": 2057
+  },
+  {
+    "at": 1797780053.8609655,
+    "run_id": "dev-gemini",
+    "status": "gemini_http_503",
+    "reserved_tokens": 5405,
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  {
+    "at": 1797780058.8631256,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5405,
+    "input_tokens": 1725,
+    "output_tokens": 483,
+    "total_tokens": 2208
+  },
+  {
+    "at": 1797780063.8666809,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5429,
+    "input_tokens": 1730,
+    "output_tokens": 490,
+    "total_tokens": 2220
+  },
+  {
+    "at": 1797780068.8690095,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4328,
+    "input_tokens": 1405,
+    "output_tokens": 442,
+    "total_tokens": 1847
+  },
+  {
+    "at": 1797780073.8709364,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4841,
+    "input_tokens": 1575,
+    "output_tokens": 362,
+    "total_tokens": 1937
+  },
+  {
+    "at": 1797780078.8732398,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5276,
+    "input_tokens": 1708,
+    "output_tokens": 376,
+    "total_tokens": 2084
+  },
+  {
+    "at": 1797780083.8752227,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5406,
+    "input_tokens": 1725,
+    "output_tokens": 465,
+    "total_tokens": 2190
+  },
+  {
+    "at": 1797780089.1816912,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5430,
+    "input_tokens": 1730,
+    "output_tokens": 449,
+    "total_tokens": 2179
+  },
+  {
+    "at": 1797780094.1842191,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4336,
+    "input_tokens": 1351,
+    "output_tokens": 352,
+    "total_tokens": 1703
+  },
+  {
+    "at": 1797780099.1860998,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4856,
+    "input_tokens": 1522,
+    "output_tokens": 316,
+    "total_tokens": 1838
+  },
+  {
+    "at": 1797780104.4213457,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5325,
+    "input_tokens": 1661,
+    "output_tokens": 248,
+    "total_tokens": 1909
+  },
+  {
+    "at": 1797780109.4238102,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5455,
+    "input_tokens": 1678,
+    "output_tokens": 266,
+    "total_tokens": 1944
+  },
+  {
+    "at": 1797780114.4260309,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5479,
+    "input_tokens": 1683,
+    "output_tokens": 575,
+    "total_tokens": 2258
+  },
+  {
+    "at": 1797780119.427848,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4337,
+    "input_tokens": 1351,
+    "output_tokens": 302,
+    "total_tokens": 1653
+  },
+  {
+    "at": 1797780124.4313142,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4857,
+    "input_tokens": 1522,
+    "output_tokens": 359,
+    "total_tokens": 1881
+  },
+  {
+    "at": 1797780129.4342906,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5326,
+    "input_tokens": 1661,
+    "output_tokens": 362,
+    "total_tokens": 2023
+  },
+  {
+    "at": 1797780134.4382052,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5456,
+    "input_tokens": 1678,
+    "output_tokens": 383,
+    "total_tokens": 2061
+  },
+  {
+    "at": 1797780139.440645,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5480,
+    "input_tokens": 1683,
+    "output_tokens": 289,
+    "total_tokens": 1972
+  },
+  {
+    "at": 1797780144.443235,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4338,
+    "input_tokens": 1351,
+    "output_tokens": 242,
+    "total_tokens": 1593
+  },
+  {
+    "at": 1797780149.4455717,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4858,
+    "input_tokens": 1522,
+    "output_tokens": 341,
+    "total_tokens": 1863
+  },
+  {
+    "at": 1797780154.4478145,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5327,
+    "input_tokens": 1661,
+    "output_tokens": 344,
+    "total_tokens": 2005
+  },
+  {
+    "at": 1797780159.4501474,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5457,
+    "input_tokens": 1678,
+    "output_tokens": 391,
+    "total_tokens": 2069
+  },
+  {
+    "at": 1797780164.4526398,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5481,
+    "input_tokens": 1683,
+    "output_tokens": 314,
+    "total_tokens": 1997
+  },
+  {
+    "at": 1797780169.4548154,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4287,
+    "input_tokens": 1404,
+    "output_tokens": 396,
+    "total_tokens": 1800
+  },
+  {
+    "at": 1797780174.4567926,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4794,
+    "input_tokens": 1573,
+    "output_tokens": 401,
+    "total_tokens": 1974
+  },
+  {
+    "at": 1797780180.3148618,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5229,
+    "input_tokens": 1706,
+    "output_tokens": 217,
+    "total_tokens": 1923
+  },
+  {
+    "at": 1797780185.3170502,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5359,
+    "input_tokens": 1723,
+    "output_tokens": 462,
+    "total_tokens": 2185
+  },
+  {
+    "at": 1797780190.319,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5383,
+    "input_tokens": 1728,
+    "output_tokens": 398,
+    "total_tokens": 2126
+  },
+  {
+    "at": 1797780195.3213704,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4288,
+    "input_tokens": 1404,
+    "output_tokens": 473,
+    "total_tokens": 1877
+  },
+  {
+    "at": 1797780200.3231184,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4795,
+    "input_tokens": 1573,
+    "output_tokens": 219,
+    "total_tokens": 1792
+  },
+  {
+    "at": 1797780205.325039,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5230,
+    "input_tokens": 1706,
+    "output_tokens": 391,
+    "total_tokens": 2097
+  },
+  {
+    "at": 1797780210.7108192,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5360,
+    "input_tokens": 1723,
+    "output_tokens": 457,
+    "total_tokens": 2180
+  },
+  {
+    "at": 1797780215.712803,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5384,
+    "input_tokens": 1728,
+    "output_tokens": 379,
+    "total_tokens": 2107
+  },
+  {
+    "at": 1797780220.7172143,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4289,
+    "input_tokens": 1404,
+    "output_tokens": 536,
+    "total_tokens": 1940
+  },
+  {
+    "at": 1797780225.7195053,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4796,
+    "input_tokens": 1573,
+    "output_tokens": 236,
+    "total_tokens": 1809
+  },
+  {
+    "at": 1797780230.7210789,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5231,
+    "input_tokens": 1706,
+    "output_tokens": 270,
+    "total_tokens": 1976
+  },
+  {
+    "at": 1797780235.723506,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5361,
+    "input_tokens": 1723,
+    "output_tokens": 457,
+    "total_tokens": 2180
+  },
+  {
+    "at": 1797780240.7257917,
+    "run_id": "dev-gemini",
+    "status": "gemini_http_503",
+    "reserved_tokens": 5385,
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  {
+    "at": 1797780245.7277205,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5385,
+    "input_tokens": 1728,
+    "output_tokens": 270,
+    "total_tokens": 1998
+  },
+  {
+    "at": 1797780250.7297857,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4260,
+    "input_tokens": 1370,
+    "output_tokens": 401,
+    "total_tokens": 1771
+  },
+  {
+    "at": 1797780255.7316055,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5019,
+    "input_tokens": 1594,
+    "output_tokens": 246,
+    "total_tokens": 1840
+  },
+  {
+    "at": 1797780260.7334492,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5459,
+    "input_tokens": 1732,
+    "output_tokens": 409,
+    "total_tokens": 2141
+  },
+  {
+    "at": 1797780265.735377,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5589,
+    "input_tokens": 1749,
+    "output_tokens": 331,
+    "total_tokens": 2080
+  },
+  {
+    "at": 1797780270.7377415,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5613,
+    "input_tokens": 1754,
+    "output_tokens": 446,
+    "total_tokens": 2200
+  },
+  {
+    "at": 1797780275.7395682,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4261,
+    "input_tokens": 1370,
+    "output_tokens": 307,
+    "total_tokens": 1677
+  },
+  {
+    "at": 1797780280.7419066,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5020,
+    "input_tokens": 1594,
+    "output_tokens": 362,
+    "total_tokens": 1956
+  },
+  {
+    "at": 1797780285.743717,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5460,
+    "input_tokens": 1732,
+    "output_tokens": 432,
+    "total_tokens": 2164
+  },
+  {
+    "at": 1797780290.7459369,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5590,
+    "input_tokens": 1749,
+    "output_tokens": 498,
+    "total_tokens": 2247
+  },
+  {
+    "at": 1797780295.7483604,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5614,
+    "input_tokens": 1754,
+    "output_tokens": 464,
+    "total_tokens": 2218
+  },
+  {
+    "at": 1797780300.7503004,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4262,
+    "input_tokens": 1370,
+    "output_tokens": 321,
+    "total_tokens": 1691
+  },
+  {
+    "at": 1797780305.7528896,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5021,
+    "input_tokens": 1594,
+    "output_tokens": 233,
+    "total_tokens": 1827
+  },
+  {
+    "at": 1797780310.7556512,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5461,
+    "input_tokens": 1732,
+    "output_tokens": 279,
+    "total_tokens": 2011
+  },
+  {
+    "at": 1797780315.7580762,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5591,
+    "input_tokens": 1749,
+    "output_tokens": 283,
+    "total_tokens": 2032
+  },
+  {
+    "at": 1797780320.7600598,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5615,
+    "input_tokens": 1754,
+    "output_tokens": 439,
+    "total_tokens": 2193
+  },
+  {
+    "at": 1797780325.7617064,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4374,
+    "input_tokens": 1396,
+    "output_tokens": 329,
+    "total_tokens": 1725
+  },
+  {
+    "at": 1797780330.7636473,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4893,
+    "input_tokens": 1566,
+    "output_tokens": 386,
+    "total_tokens": 1952
+  },
+  {
+    "at": 1797780335.766571,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5537,
+    "input_tokens": 1762,
+    "output_tokens": 407,
+    "total_tokens": 2169
+  },
+  {
+    "at": 1797780340.7690113,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5667,
+    "input_tokens": 1779,
+    "output_tokens": 478,
+    "total_tokens": 2257
+  },
+  {
+    "at": 1797780345.771116,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5691,
+    "input_tokens": 1784,
+    "output_tokens": 465,
+    "total_tokens": 2249
+  },
+  {
+    "at": 1797780350.7729175,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4375,
+    "input_tokens": 1396,
+    "output_tokens": 238,
+    "total_tokens": 1634
+  },
+  {
+    "at": 1797780355.7748086,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4894,
+    "input_tokens": 1566,
+    "output_tokens": 376,
+    "total_tokens": 1942
+  },
+  {
+    "at": 1797780360.7772167,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5538,
+    "input_tokens": 1762,
+    "output_tokens": 357,
+    "total_tokens": 2119
+  },
+  {
+    "at": 1797780365.779558,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5668,
+    "input_tokens": 1779,
+    "output_tokens": 409,
+    "total_tokens": 2188
+  },
+  {
+    "at": 1797780370.7819986,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5692,
+    "input_tokens": 1784,
+    "output_tokens": 584,
+    "total_tokens": 2368
+  },
+  {
+    "at": 1797780375.7842982,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4376,
+    "input_tokens": 1396,
+    "output_tokens": 400,
+    "total_tokens": 1796
+  },
+  {
+    "at": 1797780380.7863865,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4895,
+    "input_tokens": 1566,
+    "output_tokens": 388,
+    "total_tokens": 1954
+  },
+  {
+    "at": 1797780385.7883582,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5539,
+    "input_tokens": 1762,
+    "output_tokens": 230,
+    "total_tokens": 1992
+  },
+  {
+    "at": 1797780390.790389,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5669,
+    "input_tokens": 1779,
+    "output_tokens": 474,
+    "total_tokens": 2253
+  },
+  {
+    "at": 1797780395.792392,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5693,
+    "input_tokens": 1784,
+    "output_tokens": 575,
+    "total_tokens": 2359
+  },
+  {
+    "at": 1797780400.7948744,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4369,
+    "input_tokens": 1408,
+    "output_tokens": 271,
+    "total_tokens": 1679
+  },
+  {
+    "at": 1797780405.7975082,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4886,
+    "input_tokens": 1578,
+    "output_tokens": 259,
+    "total_tokens": 1837
+  },
+  {
+    "at": 1797780410.7991807,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5529,
+    "input_tokens": 1774,
+    "output_tokens": 366,
+    "total_tokens": 2140
+  },
+  {
+    "at": 1797780415.8011997,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5659,
+    "input_tokens": 1791,
+    "output_tokens": 517,
+    "total_tokens": 2308
+  },
+  {
+    "at": 1797780420.8038902,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5683,
+    "input_tokens": 1796,
+    "output_tokens": 440,
+    "total_tokens": 2236
+  },
+  {
+    "at": 1797780425.806308,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4370,
+    "input_tokens": 1408,
+    "output_tokens": 374,
+    "total_tokens": 1782
+  },
+  {
+    "at": 1797780430.809195,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4887,
+    "input_tokens": 1578,
+    "output_tokens": 250,
+    "total_tokens": 1828
+  },
+  {
+    "at": 1797780435.8129106,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5530,
+    "input_tokens": 1774,
+    "output_tokens": 391,
+    "total_tokens": 2165
+  },
+  {
+    "at": 1797780440.8159888,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5660,
+    "input_tokens": 1791,
+    "output_tokens": 514,
+    "total_tokens": 2305
+  },
+  {
+    "at": 1797780445.818424,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5684,
+    "input_tokens": 1796,
+    "output_tokens": 624,
+    "total_tokens": 2420
+  },
+  {
+    "at": 1797780450.8199873,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4371,
+    "input_tokens": 1408,
+    "output_tokens": 315,
+    "total_tokens": 1723
+  },
+  {
+    "at": 1797780455.8221085,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4888,
+    "input_tokens": 1578,
+    "output_tokens": 230,
+    "total_tokens": 1808
+  },
+  {
+    "at": 1797780460.8242834,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5531,
+    "input_tokens": 1774,
+    "output_tokens": 369,
+    "total_tokens": 2143
+  },
+  {
+    "at": 1797780465.8270016,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5661,
+    "input_tokens": 1791,
+    "output_tokens": 486,
+    "total_tokens": 2277
+  },
+  {
+    "at": 1797780470.8297598,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5685,
+    "input_tokens": 1796,
+    "output_tokens": 592,
+    "total_tokens": 2388
+  },
+  {
+    "at": 1797780475.832363,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4279,
+    "input_tokens": 1359,
+    "output_tokens": 490,
+    "total_tokens": 1849
+  },
+  {
+    "at": 1797780480.8346763,
+    "run_id": "dev-gemini",
+    "status": "gemini_http_503",
+    "reserved_tokens": 4791,
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  {
+    "at": 1797780485.837505,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4791,
+    "input_tokens": 1528,
+    "output_tokens": 236,
+    "total_tokens": 1764
+  },
+  {
+    "at": 1797780490.8393502,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5403,
+    "input_tokens": 1718,
+    "output_tokens": 347,
+    "total_tokens": 2065
+  },
+  {
+    "at": 1797780495.8421204,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5533,
+    "input_tokens": 1735,
+    "output_tokens": 286,
+    "total_tokens": 2021
+  },
+  {
+    "at": 1797780500.844056,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5557,
+    "input_tokens": 1740,
+    "output_tokens": 388,
+    "total_tokens": 2128
+  },
+  {
+    "at": 1797780505.8462813,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4280,
+    "input_tokens": 1359,
+    "output_tokens": 433,
+    "total_tokens": 1792
+  },
+  {
+    "at": 1797780510.8481157,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4792,
+    "input_tokens": 1528,
+    "output_tokens": 285,
+    "total_tokens": 1813
+  },
+  {
+    "at": 1797780515.8500087,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5404,
+    "input_tokens": 1718,
+    "output_tokens": 405,
+    "total_tokens": 2123
+  },
+  {
+    "at": 1797780521.8901339,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5534,
+    "input_tokens": 1735,
+    "output_tokens": 463,
+    "total_tokens": 2198
+  },
+  {
+    "at": 1797780526.8935168,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5558,
+    "input_tokens": 1740,
+    "output_tokens": 555,
+    "total_tokens": 2295
+  },
+  {
+    "at": 1797780531.8957827,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4281,
+    "input_tokens": 1359,
+    "output_tokens": 309,
+    "total_tokens": 1668
+  },
+  {
+    "at": 1797780536.8975997,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4793,
+    "input_tokens": 1528,
+    "output_tokens": 281,
+    "total_tokens": 1809
+  },
+  {
+    "at": 1797780541.8993669,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5405,
+    "input_tokens": 1718,
+    "output_tokens": 440,
+    "total_tokens": 2158
+  },
+  {
+    "at": 1797780547.755713,
+    "run_id": "dev-gemini",
+    "status": "gemini_http_503",
+    "reserved_tokens": 5535,
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  {
+    "at": 1797780552.7573073,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5535,
+    "input_tokens": 1735,
+    "output_tokens": 484,
+    "total_tokens": 2219
+  },
+  {
+    "at": 1797780557.7594292,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5559,
+    "input_tokens": 1740,
+    "output_tokens": 408,
+    "total_tokens": 2148
+  },
+  {
+    "at": 1797780562.7614906,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4425,
+    "input_tokens": 1383,
+    "output_tokens": 315,
+    "total_tokens": 1698
+  },
+  {
+    "at": 1797780567.7637472,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4841,
+    "input_tokens": 1519,
+    "output_tokens": 490,
+    "total_tokens": 2009
+  },
+  {
+    "at": 1797780572.7668154,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5542,
+    "input_tokens": 1726,
+    "output_tokens": 378,
+    "total_tokens": 2104
+  },
+  {
+    "at": 1797780577.7692993,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5672,
+    "input_tokens": 1743,
+    "output_tokens": 432,
+    "total_tokens": 2175
+  },
+  {
+    "at": 1797780582.7713614,
+    "run_id": "dev-gemini",
+    "status": "gemini_http_503",
+    "reserved_tokens": 5696,
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  {
+    "at": 1797780587.7731335,
+    "run_id": "dev-gemini",
+    "status": "gemini_http_503",
+    "reserved_tokens": 5696,
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  {
+    "at": 1797780592.7754092,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5696,
+    "input_tokens": 1748,
+    "output_tokens": 319,
+    "total_tokens": 2067
+  },
+  {
+    "at": 1797780597.7772443,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4426,
+    "input_tokens": 1383,
+    "output_tokens": 317,
+    "total_tokens": 1700
+  },
+  {
+    "at": 1797780602.779509,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4842,
+    "input_tokens": 1519,
+    "output_tokens": 356,
+    "total_tokens": 1875
+  },
+  {
+    "at": 1797780607.7826245,
+    "run_id": "dev-gemini",
+    "status": "gemini_http_503",
+    "reserved_tokens": 5543,
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  {
+    "at": 1797780612.7867265,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5543,
+    "input_tokens": 1726,
+    "output_tokens": 394,
+    "total_tokens": 2120
+  },
+  {
+    "at": 1797780618.6280088,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5673,
+    "input_tokens": 1743,
+    "output_tokens": 346,
+    "total_tokens": 2089
+  },
+  {
+    "at": 1797780623.6300092,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5697,
+    "input_tokens": 1748,
+    "output_tokens": 482,
+    "total_tokens": 2230
+  },
+  {
+    "at": 1797780628.6318934,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4427,
+    "input_tokens": 1383,
+    "output_tokens": 391,
+    "total_tokens": 1774
+  },
+  {
+    "at": 1797780633.6339204,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4843,
+    "input_tokens": 1519,
+    "output_tokens": 270,
+    "total_tokens": 1789
+  },
+  {
+    "at": 1797780638.639062,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5544,
+    "input_tokens": 1726,
+    "output_tokens": 391,
+    "total_tokens": 2117
+  },
+  {
+    "at": 1797780644.1466982,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5674,
+    "input_tokens": 1743,
+    "output_tokens": 377,
+    "total_tokens": 2120
+  },
+  {
+    "at": 1797780649.1492126,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5698,
+    "input_tokens": 1748,
+    "output_tokens": 478,
+    "total_tokens": 2226
+  },
+  {
+    "at": 1797780654.1511948,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4380,
+    "input_tokens": 1385,
+    "output_tokens": 398,
+    "total_tokens": 1783
+  },
+  {
+    "at": 1797780659.15336,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4792,
+    "input_tokens": 1520,
+    "output_tokens": 411,
+    "total_tokens": 1931
+  },
+  {
+    "at": 1797780665.1933222,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5410,
+    "input_tokens": 1710,
+    "output_tokens": 359,
+    "total_tokens": 2069
+  },
+  {
+    "at": 1797780670.1951718,
+    "run_id": "dev-gemini",
+    "status": "gemini_http_503",
+    "reserved_tokens": 5540,
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  {
+    "at": 1797780675.1968508,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5540,
+    "input_tokens": 1727,
+    "output_tokens": 427,
+    "total_tokens": 2154
+  },
+  {
+    "at": 1797780680.1992779,
+    "run_id": "dev-gemini",
+    "status": "gemini_http_503",
+    "reserved_tokens": 5564,
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  {
+    "at": 1797780685.2012126,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5564,
+    "input_tokens": 1732,
+    "output_tokens": 571,
+    "total_tokens": 2303
+  },
+  {
+    "at": 1797780690.2031393,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4381,
+    "input_tokens": 1385,
+    "output_tokens": 452,
+    "total_tokens": 1837
+  },
+  {
+    "at": 1797780695.2051892,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4793,
+    "input_tokens": 1520,
+    "output_tokens": 363,
+    "total_tokens": 1883
+  },
+  {
+    "at": 1797780700.2075171,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5411,
+    "input_tokens": 1710,
+    "output_tokens": 358,
+    "total_tokens": 2068
+  },
+  {
+    "at": 1797780705.2097435,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5541,
+    "input_tokens": 1727,
+    "output_tokens": 421,
+    "total_tokens": 2148
+  },
+  {
+    "at": 1797780710.2118518,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5565,
+    "input_tokens": 1732,
+    "output_tokens": 605,
+    "total_tokens": 2337
+  },
+  {
+    "at": 1797780715.2138138,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4382,
+    "input_tokens": 1385,
+    "output_tokens": 324,
+    "total_tokens": 1709
+  },
+  {
+    "at": 1797780720.215881,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4794,
+    "input_tokens": 1520,
+    "output_tokens": 398,
+    "total_tokens": 1918
+  },
+  {
+    "at": 1797780725.2179086,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5412,
+    "input_tokens": 1710,
+    "output_tokens": 347,
+    "total_tokens": 2057
+  },
+  {
+    "at": 1797780730.2204754,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5542,
+    "input_tokens": 1727,
+    "output_tokens": 299,
+    "total_tokens": 2026
+  },
+  {
+    "at": 1797780735.2228086,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5566,
+    "input_tokens": 1732,
+    "output_tokens": 402,
+    "total_tokens": 2134
+  },
+  {
+    "at": 1797780740.2251759,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4382,
+    "input_tokens": 1403,
+    "output_tokens": 329,
+    "total_tokens": 1732
+  },
+  {
+    "at": 1797780745.227413,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5207,
+    "input_tokens": 1653,
+    "output_tokens": 506,
+    "total_tokens": 2159
+  },
+  {
+    "at": 1797780750.269905,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5658,
+    "input_tokens": 1795,
+    "output_tokens": 432,
+    "total_tokens": 2227
+  },
+  {
+    "at": 1797780755.2740834,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5788,
+    "input_tokens": 1812,
+    "output_tokens": 482,
+    "total_tokens": 2294
+  },
+  {
+    "at": 1797780760.2760894,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5812,
+    "input_tokens": 1817,
+    "output_tokens": 542,
+    "total_tokens": 2359
+  },
+  {
+    "at": 1797780765.2778962,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4383,
+    "input_tokens": 1403,
+    "output_tokens": 459,
+    "total_tokens": 1862
+  },
+  {
+    "at": 1797780770.2805042,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5208,
+    "input_tokens": 1653,
+    "output_tokens": 369,
+    "total_tokens": 2022
+  },
+  {
+    "at": 1797780775.2833152,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5659,
+    "input_tokens": 1795,
+    "output_tokens": 536,
+    "total_tokens": 2331
+  },
+  {
+    "at": 1797780780.2851157,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5789,
+    "input_tokens": 1812,
+    "output_tokens": 482,
+    "total_tokens": 2294
+  },
+  {
+    "at": 1797780785.28716,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5813,
+    "input_tokens": 1817,
+    "output_tokens": 529,
+    "total_tokens": 2346
+  },
+  {
+    "at": 1797780790.2890303,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4384,
+    "input_tokens": 1403,
+    "output_tokens": 312,
+    "total_tokens": 1715
+  },
+  {
+    "at": 1797780795.2915046,
+    "run_id": "dev-gemini",
+    "status": "gemini_http_503",
+    "reserved_tokens": 5209,
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  {
+    "at": 1797780800.2940142,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5209,
+    "input_tokens": 1653,
+    "output_tokens": 515,
+    "total_tokens": 2168
+  },
+  {
+    "at": 1797780805.2959502,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5660,
+    "input_tokens": 1795,
+    "output_tokens": 424,
+    "total_tokens": 2219
+  },
+  {
+    "at": 1797780810.2989593,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5790,
+    "input_tokens": 1812,
+    "output_tokens": 486,
+    "total_tokens": 2298
+  },
+  {
+    "at": 1797780815.3012145,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5814,
+    "input_tokens": 1817,
+    "output_tokens": 420,
+    "total_tokens": 2237
+  },
+  {
+    "at": 1797780820.3034103,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4411,
+    "input_tokens": 1385,
+    "output_tokens": 420,
+    "total_tokens": 1805
+  },
+  {
+    "at": 1797780825.305557,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4827,
+    "input_tokens": 1521,
+    "output_tokens": 552,
+    "total_tokens": 2073
+  },
+  {
+    "at": 1797780830.3077943,
+    "run_id": "dev-gemini",
+    "status": "gemini_http_503",
+    "reserved_tokens": 5529,
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  {
+    "at": 1797780835.3099968,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5529,
+    "input_tokens": 1729,
+    "output_tokens": 467,
+    "total_tokens": 2196
+  },
+  {
+    "at": 1797780840.3123815,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5659,
+    "input_tokens": 1746,
+    "output_tokens": 433,
+    "total_tokens": 2179
+  },
+  {
+    "at": 1797780845.314126,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5683,
+    "input_tokens": 1751,
+    "output_tokens": 483,
+    "total_tokens": 2234
+  },
+  {
+    "at": 1797780850.4097908,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4412,
+    "input_tokens": 1385,
+    "output_tokens": 226,
+    "total_tokens": 1611
+  },
+  {
+    "at": 1797780855.4119048,
+    "run_id": "dev-gemini",
+    "status": "gemini_http_503",
+    "reserved_tokens": 4828,
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  {
+    "at": 1797780860.4139934,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4828,
+    "input_tokens": 1521,
+    "output_tokens": 595,
+    "total_tokens": 2116
+  },
+  {
+    "at": 1797780865.4163702,
+    "run_id": "dev-gemini",
+    "status": "gemini_http_503",
+    "reserved_tokens": 5530,
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  {
+    "at": 1797780870.4185083,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5530,
+    "input_tokens": 1729,
+    "output_tokens": 456,
+    "total_tokens": 2185
+  },
+  {
+    "at": 1797780875.4207447,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5660,
+    "input_tokens": 1746,
+    "output_tokens": 530,
+    "total_tokens": 2276
+  },
+  {
+    "at": 1797780880.4227521,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5684,
+    "input_tokens": 1751,
+    "output_tokens": 500,
+    "total_tokens": 2251
+  },
+  {
+    "at": 1797780885.9184263,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4413,
+    "input_tokens": 1385,
+    "output_tokens": 302,
+    "total_tokens": 1687
+  },
+  {
+    "at": 1797780890.9206414,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4829,
+    "input_tokens": 1521,
+    "output_tokens": 466,
+    "total_tokens": 1987
+  },
+  {
+    "at": 1797780895.9227328,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5531,
+    "input_tokens": 1729,
+    "output_tokens": 429,
+    "total_tokens": 2158
+  },
+  {
+    "at": 1797780902.2848425,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5661,
+    "input_tokens": 1746,
+    "output_tokens": 482,
+    "total_tokens": 2228
+  },
+  {
+    "at": 1797780907.2867968,
+    "run_id": "dev-gemini",
+    "status": "gemini_http_503",
+    "reserved_tokens": 5685,
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  {
+    "at": 1797780912.2884326,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5685,
+    "input_tokens": 1751,
+    "output_tokens": 409,
+    "total_tokens": 2160
+  },
+  {
+    "at": 1797780917.2903452,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4434,
+    "input_tokens": 1397,
+    "output_tokens": 346,
+    "total_tokens": 1743
+  },
+  {
+    "at": 1797780922.2920792,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4850,
+    "input_tokens": 1533,
+    "output_tokens": 351,
+    "total_tokens": 1884
+  },
+  {
+    "at": 1797780927.294815,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5551,
+    "input_tokens": 1740,
+    "output_tokens": 273,
+    "total_tokens": 2013
+  },
+  {
+    "at": 1797780932.2970362,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5681,
+    "input_tokens": 1757,
+    "output_tokens": 459,
+    "total_tokens": 2216
+  },
+  {
+    "at": 1797780938.1931021,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5705,
+    "input_tokens": 1762,
+    "output_tokens": 304,
+    "total_tokens": 2066
+  },
+  {
+    "at": 1797780943.1958413,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4435,
+    "input_tokens": 1397,
+    "output_tokens": 316,
+    "total_tokens": 1713
+  },
+  {
+    "at": 1797780948.1989279,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4851,
+    "input_tokens": 1533,
+    "output_tokens": 369,
+    "total_tokens": 1902
+  },
+  {
+    "at": 1797780954.147729,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5552,
+    "input_tokens": 1740,
+    "output_tokens": 403,
+    "total_tokens": 2143
+  },
+  {
+    "at": 1797780959.427606,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5682,
+    "input_tokens": 1757,
+    "output_tokens": 455,
+    "total_tokens": 2212
+  },
+  {
+    "at": 1797780964.4303205,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5706,
+    "input_tokens": 1762,
+    "output_tokens": 474,
+    "total_tokens": 2236
+  },
+  {
+    "at": 1797780970.1596622,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4436,
+    "input_tokens": 1397,
+    "output_tokens": 416,
+    "total_tokens": 1813
+  },
+  {
+    "at": 1797780975.1616023,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4852,
+    "input_tokens": 1533,
+    "output_tokens": 360,
+    "total_tokens": 1893
+  },
+  {
+    "at": 1797780980.1645417,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5553,
+    "input_tokens": 1740,
+    "output_tokens": 323,
+    "total_tokens": 2063
+  },
+  {
+    "at": 1797780985.6223967,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5683,
+    "input_tokens": 1757,
+    "output_tokens": 416,
+    "total_tokens": 2173
+  },
+  {
+    "at": 1797780990.6927278,
+    "run_id": "dev-gemini",
+    "status": "gemini_http_503",
+    "reserved_tokens": 5707,
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  {
+    "at": 1797780995.6948042,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5707,
+    "input_tokens": 1762,
+    "output_tokens": 422,
+    "total_tokens": 2184
+  },
+  {
+    "at": 1797781000.6966994,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4379,
+    "input_tokens": 1388,
+    "output_tokens": 266,
+    "total_tokens": 1654
+  },
+  {
+    "at": 1797781005.6992507,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4788,
+    "input_tokens": 1523,
+    "output_tokens": 371,
+    "total_tokens": 1894
+  },
+  {
+    "at": 1797781010.701395,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5227,
+    "input_tokens": 1654,
+    "output_tokens": 252,
+    "total_tokens": 1906
+  },
+  {
+    "at": 1797781015.7042868,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5357,
+    "input_tokens": 1671,
+    "output_tokens": 428,
+    "total_tokens": 2099
+  },
+  {
+    "at": 1797781020.7071354,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5381,
+    "input_tokens": 1676,
+    "output_tokens": 539,
+    "total_tokens": 2215
+  },
+  {
+    "at": 1797781025.7094414,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4380,
+    "input_tokens": 1388,
+    "output_tokens": 263,
+    "total_tokens": 1651
+  },
+  {
+    "at": 1797781030.7112348,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4789,
+    "input_tokens": 1523,
+    "output_tokens": 277,
+    "total_tokens": 1800
+  },
+  {
+    "at": 1797781035.8272715,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5228,
+    "input_tokens": 1654,
+    "output_tokens": 376,
+    "total_tokens": 2030
+  },
+  {
+    "at": 1797781040.8299687,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5358,
+    "input_tokens": 1671,
+    "output_tokens": 424,
+    "total_tokens": 2095
+  },
+  {
+    "at": 1797781046.575935,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5382,
+    "input_tokens": 1676,
+    "output_tokens": 475,
+    "total_tokens": 2151
+  },
+  {
+    "at": 1797781051.5784326,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4381,
+    "input_tokens": 1388,
+    "output_tokens": 263,
+    "total_tokens": 1651
+  },
+  {
+    "at": 1797781056.580737,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4790,
+    "input_tokens": 1523,
+    "output_tokens": 359,
+    "total_tokens": 1882
+  },
+  {
+    "at": 1797781061.5825837,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5229,
+    "input_tokens": 1654,
+    "output_tokens": 281,
+    "total_tokens": 1935
+  },
+  {
+    "at": 1797781066.5850089,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5359,
+    "input_tokens": 1671,
+    "output_tokens": 498,
+    "total_tokens": 2169
+  },
+  {
+    "at": 1797781071.5875285,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5383,
+    "input_tokens": 1676,
+    "output_tokens": 471,
+    "total_tokens": 2147
+  },
+  {
+    "at": 1797781076.5894327,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4371,
+    "input_tokens": 1406,
+    "output_tokens": 439,
+    "total_tokens": 1845
+  },
+  {
+    "at": 1797781081.591853,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4889,
+    "input_tokens": 1576,
+    "output_tokens": 358,
+    "total_tokens": 1934
+  },
+  {
+    "at": 1797781087.4672048,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5448,
+    "input_tokens": 1753,
+    "output_tokens": 232,
+    "total_tokens": 1985
+  },
+  {
+    "at": 1797781092.4697762,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5578,
+    "input_tokens": 1770,
+    "output_tokens": 283,
+    "total_tokens": 2053
+  },
+  {
+    "at": 1797781097.4720397,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5602,
+    "input_tokens": 1775,
+    "output_tokens": 394,
+    "total_tokens": 2169
+  },
+  {
+    "at": 1797781102.4756467,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4372,
+    "input_tokens": 1406,
+    "output_tokens": 446,
+    "total_tokens": 1852
+  },
+  {
+    "at": 1797781107.4775584,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4890,
+    "input_tokens": 1576,
+    "output_tokens": 229,
+    "total_tokens": 1805
+  },
+  {
+    "at": 1797781112.4812007,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5449,
+    "input_tokens": 1753,
+    "output_tokens": 259,
+    "total_tokens": 2012
+  },
+  {
+    "at": 1797781117.4830263,
+    "run_id": "dev-gemini",
+    "status": "gemini_http_503",
+    "reserved_tokens": 5579,
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  {
+    "at": 1797781122.4853952,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5579,
+    "input_tokens": 1770,
+    "output_tokens": 302,
+    "total_tokens": 2072
+  },
+  {
+    "at": 1797781127.4878776,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5603,
+    "input_tokens": 1775,
+    "output_tokens": 562,
+    "total_tokens": 2337
+  },
+  {
+    "at": 1797781132.491597,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4373,
+    "input_tokens": 1406,
+    "output_tokens": 301,
+    "total_tokens": 1707
+  },
+  {
+    "at": 1797781137.494136,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4891,
+    "input_tokens": 1576,
+    "output_tokens": 234,
+    "total_tokens": 1810
+  },
+  {
+    "at": 1797781142.718104,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5450,
+    "input_tokens": 1753,
+    "output_tokens": 236,
+    "total_tokens": 1989
+  },
+  {
+    "at": 1797781147.7209983,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5580,
+    "input_tokens": 1770,
+    "output_tokens": 461,
+    "total_tokens": 2231
+  },
+  {
+    "at": 1797781152.7238503,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5604,
+    "input_tokens": 1775,
+    "output_tokens": 419,
+    "total_tokens": 2194
+  },
+  {
+    "at": 1797781157.726414,
+    "run_id": "dev-gemini",
+    "status": "gemini_http_503",
+    "reserved_tokens": 4381,
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  {
+    "at": 1797781162.7281764,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4381,
+    "input_tokens": 1402,
+    "output_tokens": 382,
+    "total_tokens": 1784
+  },
+  {
+    "at": 1797781167.7306538,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4790,
+    "input_tokens": 1537,
+    "output_tokens": 239,
+    "total_tokens": 1776
+  },
+  {
+    "at": 1797781174.4658618,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5227,
+    "input_tokens": 1666,
+    "output_tokens": 403,
+    "total_tokens": 2069
+  },
+  {
+    "at": 1797781179.4691086,
+    "run_id": "dev-gemini",
+    "status": "gemini_http_503",
+    "reserved_tokens": 5357,
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  {
+    "at": 1797781184.4712844,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5357,
+    "input_tokens": 1683,
+    "output_tokens": 538,
+    "total_tokens": 2221
+  },
+  {
+    "at": 1797781189.5709474,
+    "run_id": "dev-gemini",
+    "status": "gemini_http_503",
+    "reserved_tokens": 5381,
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  {
+    "at": 1797781194.5727472,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5381,
+    "input_tokens": 1688,
+    "output_tokens": 554,
+    "total_tokens": 2242
+  },
+  {
+    "at": 1797781199.5745609,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4382,
+    "input_tokens": 1402,
+    "output_tokens": 233,
+    "total_tokens": 1635
+  },
+  {
+    "at": 1797781204.5768278,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4791,
+    "input_tokens": 1537,
+    "output_tokens": 382,
+    "total_tokens": 1919
+  },
+  {
+    "at": 1797781209.5793705,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5228,
+    "input_tokens": 1666,
+    "output_tokens": 369,
+    "total_tokens": 2035
+  },
+  {
+    "at": 1797781214.582689,
+    "run_id": "dev-gemini",
+    "status": "gemini_http_503",
+    "reserved_tokens": 5358,
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  {
+    "at": 1797781219.5844,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5358,
+    "input_tokens": 1683,
+    "output_tokens": 541,
+    "total_tokens": 2224
+  },
+  {
+    "at": 1797781224.5871794,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5382,
+    "input_tokens": 1688,
+    "output_tokens": 543,
+    "total_tokens": 2231
+  },
+  {
+    "at": 1797781229.5891383,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4383,
+    "input_tokens": 1402,
+    "output_tokens": 300,
+    "total_tokens": 1702
+  },
+  {
+    "at": 1797781234.5916877,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4792,
+    "input_tokens": 1537,
+    "output_tokens": 379,
+    "total_tokens": 1916
+  },
+  {
+    "at": 1797781239.5946615,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5229,
+    "input_tokens": 1666,
+    "output_tokens": 376,
+    "total_tokens": 2042
+  },
+  {
+    "at": 1797781244.5965376,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5359,
+    "input_tokens": 1683,
+    "output_tokens": 462,
+    "total_tokens": 2145
+  },
+  {
+    "at": 1797781249.599454,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5383,
+    "input_tokens": 1688,
+    "output_tokens": 383,
+    "total_tokens": 2071
+  },
+  {
+    "at": 1797781254.60214,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4360,
+    "input_tokens": 1397,
+    "output_tokens": 393,
+    "total_tokens": 1790
+  },
+  {
+    "at": 1797781259.6039727,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4767,
+    "input_tokens": 1532,
+    "output_tokens": 278,
+    "total_tokens": 1810
+  },
+  {
+    "at": 1797781264.6057642,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5204,
+    "input_tokens": 1661,
+    "output_tokens": 401,
+    "total_tokens": 2062
+  },
+  {
+    "at": 1797781269.6083767,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5334,
+    "input_tokens": 1678,
+    "output_tokens": 325,
+    "total_tokens": 2003
+  },
+  {
+    "at": 1797781274.6112561,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5358,
+    "input_tokens": 1683,
+    "output_tokens": 464,
+    "total_tokens": 2147
+  },
+  {
+    "at": 1797781279.6131964,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4361,
+    "input_tokens": 1397,
+    "output_tokens": 454,
+    "total_tokens": 1851
+  },
+  {
+    "at": 1797781284.6153107,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4768,
+    "input_tokens": 1532,
+    "output_tokens": 402,
+    "total_tokens": 1934
+  },
+  {
+    "at": 1797781289.6178994,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5205,
+    "input_tokens": 1661,
+    "output_tokens": 534,
+    "total_tokens": 2195
+  },
+  {
+    "at": 1797781294.619691,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5335,
+    "input_tokens": 1678,
+    "output_tokens": 483,
+    "total_tokens": 2161
+  },
+  {
+    "at": 1797781300.431381,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5359,
+    "input_tokens": 1683,
+    "output_tokens": 538,
+    "total_tokens": 2221
+  },
+  {
+    "at": 1797781305.4333596,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4362,
+    "input_tokens": 1397,
+    "output_tokens": 402,
+    "total_tokens": 1799
+  },
+  {
+    "at": 1797781310.435452,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4769,
+    "input_tokens": 1532,
+    "output_tokens": 395,
+    "total_tokens": 1927
+  },
+  {
+    "at": 1797781315.4375067,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5206,
+    "input_tokens": 1661,
+    "output_tokens": 457,
+    "total_tokens": 2118
+  },
+  {
+    "at": 1797781320.439698,
+    "run_id": "dev-gemini",
+    "status": "gemini_http_503",
+    "reserved_tokens": 5336,
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  {
+    "at": 1797781325.4414463,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5336,
+    "input_tokens": 1678,
+    "output_tokens": 299,
+    "total_tokens": 1977
+  },
+  {
+    "at": 1797781330.4436023,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5360,
+    "input_tokens": 1683,
+    "output_tokens": 500,
+    "total_tokens": 2183
+  },
+  {
+    "at": 1797781335.445906,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4158,
+    "input_tokens": 1378,
+    "output_tokens": 280,
+    "total_tokens": 1658
+  },
+  {
+    "at": 1797781340.4479165,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4648,
+    "input_tokens": 1545,
+    "output_tokens": 382,
+    "total_tokens": 1927
+  },
+  {
+    "at": 1797781345.4497797,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4648,
+    "input_tokens": 1545,
+    "output_tokens": 382,
+    "total_tokens": 1927
+  },
+  {
+    "at": 1797781350.4522316,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4778,
+    "input_tokens": 1562,
+    "output_tokens": 369,
+    "total_tokens": 1931
+  },
+  {
+    "at": 1797781355.4540136,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4802,
+    "input_tokens": 1567,
+    "output_tokens": 478,
+    "total_tokens": 2045
+  },
+  {
+    "at": 1797781360.4559643,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4159,
+    "input_tokens": 1378,
+    "output_tokens": 295,
+    "total_tokens": 1673
+  },
+  {
+    "at": 1797781365.4575489,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4649,
+    "input_tokens": 1545,
+    "output_tokens": 326,
+    "total_tokens": 1871
+  },
+  {
+    "at": 1797781370.459593,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4649,
+    "input_tokens": 1545,
+    "output_tokens": 326,
+    "total_tokens": 1871
+  },
+  {
+    "at": 1797781375.461555,
+    "run_id": "dev-gemini",
+    "status": "gemini_http_503",
+    "reserved_tokens": 4779,
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  {
+    "at": 1797781380.4643757,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4779,
+    "input_tokens": 1562,
+    "output_tokens": 429,
+    "total_tokens": 1991
+  },
+  {
+    "at": 1797781385.466322,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4803,
+    "input_tokens": 1567,
+    "output_tokens": 367,
+    "total_tokens": 1934
+  },
+  {
+    "at": 1797781390.4685102,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4160,
+    "input_tokens": 1378,
+    "output_tokens": 297,
+    "total_tokens": 1675
+  },
+  {
+    "at": 1797781395.470239,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4650,
+    "input_tokens": 1545,
+    "output_tokens": 432,
+    "total_tokens": 1977
+  },
+  {
+    "at": 1797781400.4722772,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4650,
+    "input_tokens": 1545,
+    "output_tokens": 432,
+    "total_tokens": 1977
+  },
+  {
+    "at": 1797781405.4751048,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4780,
+    "input_tokens": 1562,
+    "output_tokens": 382,
+    "total_tokens": 1944
+  },
+  {
+    "at": 1797781410.4776473,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4804,
+    "input_tokens": 1567,
+    "output_tokens": 545,
+    "total_tokens": 2112
+  },
+  {
+    "at": 1797781415.4797168,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4173,
+    "input_tokens": 1376,
+    "output_tokens": 304,
+    "total_tokens": 1680
+  },
+  {
+    "at": 1797781420.4814084,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4960,
+    "input_tokens": 1635,
+    "output_tokens": 362,
+    "total_tokens": 1997
+  },
+  {
+    "at": 1797781425.4833212,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4960,
+    "input_tokens": 1635,
+    "output_tokens": 362,
+    "total_tokens": 1997
+  },
+  {
+    "at": 1797781430.4857442,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5090,
+    "input_tokens": 1652,
+    "output_tokens": 493,
+    "total_tokens": 2145
+  },
+  {
+    "at": 1797781435.949402,
+    "run_id": "dev-gemini",
+    "status": "gemini_http_503",
+    "reserved_tokens": 5114,
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  {
+    "at": 1797781440.9516933,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5114,
+    "input_tokens": 1657,
+    "output_tokens": 467,
+    "total_tokens": 2124
+  },
+  {
+    "at": 1797781445.953418,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4174,
+    "input_tokens": 1376,
+    "output_tokens": 263,
+    "total_tokens": 1639
+  },
+  {
+    "at": 1797781450.9557607,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4961,
+    "input_tokens": 1635,
+    "output_tokens": 397,
+    "total_tokens": 2032
+  },
+  {
+    "at": 1797781455.9582837,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4961,
+    "input_tokens": 1635,
+    "output_tokens": 434,
+    "total_tokens": 2069
+  },
+  {
+    "at": 1797781460.9600084,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5091,
+    "input_tokens": 1652,
+    "output_tokens": 495,
+    "total_tokens": 2147
+  },
+  {
+    "at": 1797781465.961777,
+    "run_id": "dev-gemini",
+    "status": "gemini_http_503",
+    "reserved_tokens": 5115,
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  {
+    "at": 1797781470.9638286,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 5115,
+    "input_tokens": 1657,
+    "output_tokens": 527,
+    "total_tokens": 2184
+  },
+  {
+    "at": 1797781475.9654143,
+    "run_id": "dev-gemini",
+    "status": "ok",
+    "reserved_tokens": 4175,
+    "input_tokens": 1376,
+    "output_tokens": 277,
+    "total_tokens": 1653
+  }
+]

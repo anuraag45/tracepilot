@@ -1,11 +1,11 @@
 # TracePilot status
 
 **Phase:** P2 live development evaluation, offline audit retained
-**State:** Structured Gemini smoke passed. Development checkpoint ready to resume with corrected limits.
+**State:** Development evaluation paused at the corrected 450-request Pacific-day cap.
 
 ## Blocker
 
-The user confirmed Free Tier, and the supplied replacement credential was saved privately in the ignored `.env`. Structured smoke generation succeeded using Gemini 3.5 Flash-Lite. See `results/llm_smoke.json` and `results/llm_smoke_quota.json`. The development run paused cleanly with `local_daily_quota`. It completed 18 generation responses over 19 generation attempts, including one transient HTTP 503. With the smoke attempt, the configured 20-request rolling daily limit was reached. See `results/llm_progress.json` and the redacted raw checkpoint and request ledger in `results/live_checkpoints/`. The old credential's revocation could not be performed because authenticated Google account management is unavailable in this environment.
+The user confirmed Free Tier, and the replacement credential remains privately configured in the ignored `.env`. The structured smoke passed. The original checkpoint of 18 development responses remains unchanged. The resumed run stopped cleanly with `local_daily_quota` on 20 December 2026 (Pacific). The shared ledger recorded exactly 450 attempts, including the successful smoke, 401 successful dev responses, and 48 transient HTTP 503 attempts. Known total usage is 807740 tokens. The dev plan requires 1155 generation responses, leaving 754. No held-out run began. All 401 saved fusion rankings were independently recomputed offline with no additional model calls. See `results/llm_progress.json` and `results/live_checkpoints/dev-gemini-quota02.audit.json` for counts, the complete redacted request ledger and raw saved rankings. The reset is 21 December 2026 at midnight Pacific. The old credential's revocation remains pending because authenticated Google account management is unavailable here.
 
 ## Fixed protocol and quota correction
 
@@ -33,11 +33,12 @@ The AI Studio limits reported by the user are 15 RPM, 250,000 TPM, and 500 RPD. 
 - [x] Implement and test offline evidence packaging, evidence-citation validation, and rule-based fusion. Replay one dev case using its archived B0 ranking and all available telemetry.
 - [x] Implement and verify Gemini routing, zero-paid gating, local quota persistence, interactive caching, and independent benchmark repetitions with provider fixtures.
 - [x] Measure deterministic development performance and paired intervals. Record Candidate Recall@5 and conditional ranking accuracy.
-- [x] Pre-register prompt variants, repetition seeds, score fusion, dev selection, and single held-out configuration. The implementation uses quota-limited checkpoints, paired intervals, and exact McNemar. No live rankings have been received.
+- [x] Pre-register prompt variants, repetition seeds, score fusion, dev selection, and single held-out configuration. The implementation uses quota-limited checkpoints, paired intervals, and exact McNemar.
 - [x] Verify the ignored credential path and scan historical Git objects and outputs. The scan found no Gemini-shaped strings or history matches; six key-like matches occur in installed dependencies and are documented in the redacted scan report.
 - [x] Complete the live structured-output smoke.
+- [x] Correct the Pacific-day quota, preserve the initial checkpoint, and verify saved raw/fusion rankings through the first corrected daily cap. The complete local suite passes with the quota tests.
 - [ ] Complete the live development ablations and commit the experiment freeze.
-- [ ] Run the held-out experiment with repeated calls, comparisons, subgroup analyses and failure taxonomy.
+- [ ] Run the selected frozen held-out configuration and baselines once per case, with paired comparisons, subgroup analyses and failure taxonomy.
 - [x] P3 application and offline replays verified in Compose and Playwright.
 - [x] P4 local lint, type-check, container builds, Python tests, coverage, and production npm dependency audit. GitHub Actions workflow configured.
 - [x] P5 render the academic package with measured reproduction and development values, pending live sections clearly labeled.
@@ -48,5 +49,5 @@ The AI Studio limits reported by the user are 15 RPM, 250,000 TPM, and 500 RPD. 
 
 G0 and G1 remain passed. G2 is open: the structured generation smoke passed, but the dev ablations, committed freeze and held-out experiment are incomplete. G3 passed with the offline app and report flow. G4 checks passed locally, with hosted CI still unverified. G5 rendered and verified against available results; live findings and human inputs remain pending. The repeated clean-checkout offline rehearsal passed. The release tag is withheld.
 
-**Last command:** Verified the transport-only checkpoint migration; all original live ranking rows and their response identities are unchanged. See `results/live_checkpoints/dev-gemini-quota-migration.json`.
-**Resume:** Read this file and `docs/SPEC.md`. Resume the same protected dev run identifier under the corrected Pacific-day limit. Do not begin held-out until dev is complete and the selected configuration is committed.
+**Last command:** `python -m research.experiments --mode gemini --freeze --run-id dev-gemini` paused with the Pacific-day cap reached; raw rows and ledger exported and checked.
+**Resume:** After the next Pacific reset, use the same command, same ignored credential, same dev split and preregistered protocol. The SQLite checkpoint skips all completed response tuples. Do not begin held-out until dev is complete and `research/frozen_config.json` is committed. After the held-out run, regenerate final academic deliverables and repeat the clean-checkout audit before deciding whether to tag.
