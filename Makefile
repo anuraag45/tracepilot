@@ -1,4 +1,4 @@
-.PHONY: setup fetch-g0 reproduce lint
+.PHONY: setup fetch-g0 reproduce split lint
 
 PYTHON ?= python
 UV ?= uv
@@ -12,6 +12,9 @@ fetch-g0:
 
 reproduce: fetch-g0
 	"$(PYTHON)" -m research.reproduce
+
+split: fetch-g0
+	"$(PYTHON)" -m research.splits
 
 lint:
 	"$(PYTHON)" -m ruff check research scripts
