@@ -1,0 +1,8 @@
+.env
+.env.*
+!.env.example
+/data/*
+!/data/splits.json
+/dist/
+/.venv/
+__pycache__/
