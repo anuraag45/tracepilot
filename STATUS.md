@@ -1,11 +1,11 @@
 # TracePilot status
 
 **Phase:** P2 live development evaluation, offline audit retained
-**State:** Structured Gemini smoke passed. Development ablations in progress.
+**State:** Structured Gemini smoke passed. Development run paused at its configured daily request limit.
 
 ## Blocker
 
-The user confirmed Free Tier, and the supplied replacement credential was saved privately in the ignored `.env`. Structured smoke generation succeeded using Gemini 3.5 Flash-Lite. See `results/llm_smoke.json` and `results/llm_smoke_quota.json`. The development run uses the conservative local limits and the fixed preregistration. The old credential's revocation could not be performed because authenticated Google account management is unavailable in this environment.
+The user confirmed Free Tier, and the supplied replacement credential was saved privately in the ignored `.env`. Structured smoke generation succeeded using Gemini 3.5 Flash-Lite. See `results/llm_smoke.json` and `results/llm_smoke_quota.json`. The development run paused cleanly with `local_daily_quota`. It completed 18 generation responses over 19 generation attempts, including one transient HTTP 503. With the smoke attempt, the configured 20-request rolling daily limit was reached. See `results/llm_progress.json` and the redacted raw checkpoint and request ledger in `results/live_checkpoints/`. The old credential's revocation could not be performed because authenticated Google account management is unavailable in this environment.
 
 ## Checklist
 
@@ -34,7 +34,7 @@ The user confirmed Free Tier, and the supplied replacement credential was saved 
 
 ## Gates
 
-G0 and G1 remain passed. G2 is open: `missing_private_key`, Free Tier unconfirmed, and no actual structured generation or completed dev ablations/freeze/held-out run. G3 passed with the offline app and report flow. G4 checks passed locally, with hosted CI still unverified. G5 rendered and verified against available results; live findings and human inputs remain pending. The repeated clean-checkout offline rehearsal passed. The release tag is withheld.
+G0 and G1 remain passed. G2 is open: the structured generation smoke passed, but the dev ablations, committed freeze and held-out experiment are incomplete. G3 passed with the offline app and report flow. G4 checks passed locally, with hosted CI still unverified. G5 rendered and verified against available results; live findings and human inputs remain pending. The repeated clean-checkout offline rehearsal passed. The release tag is withheld.
 
-**Last command:** `git status --short --branch` after recording the clean-checkout audit.
-**Resume:** Read this file and `docs/SPEC.md`. For live work, configure the verified Free Tier project privately, run `make gemini-smoke`, and resume the protected dev and held-out workflow documented in README. Research and engineering workspaces under `work/` are local helpers. The repository is self-contained for the offline demo.
+**Last command:** `python -m research.experiments --mode gemini --freeze --run-id dev-gemini` (paused at local daily quota).
+**Resume:** Read this file and `docs/SPEC.md`. Resume the same protected dev run identifier when the rolling request ledger permits more calls. Do not begin held-out until dev is complete and the selected configuration is committed.

@@ -5,4 +5,4 @@
 - Supply the certificate and declaration pages and obtain the required signatures.
 - Review the failure taxonomy after the held-out evaluation produces it.
 - Provide personal photographs required by the university.
-- For the live evaluation, ensure the replacement private key is actually present in the repository's ignored `.env` and confirm the key's project is Free Tier with no paid billing and record its active RPM, TPM and RPD limits. Keep the paid API budget at zero.
+- The replacement credential is configured and Free Tier is user-confirmed. Revoke the old key in Google AI Studio (account management is unavailable here) and verify the active project RPM, TPM and RPD before raising any of the conservative local limits. Keep the paid API budget at zero.

@@ -1,0 +1,1354 @@
+{
+  "M1": [
+    {
+      "baro_scores": {
+        "adservice": 368.1578947368099,
+        "checkoutservice": 193.50472398311913,
+        "emailservice": 37.916666666666686,
+        "redis": 24340.14150162088,
+        "shippingservice": 6.087600741034189
+      },
+      "candidates": [
+        "redis",
+        "adservice",
+        "checkoutservice",
+        "emailservice",
+        "shippingservice"
+      ],
+      "case": "re2ob_checkoutservice_cpu_3",
+      "citation_valid": true,
+      "fallback": null,
+      "fault": "cpu",
+      "input_tokens": 1366,
+      "latency_ms": 4271,
+      "model_version": "gemini-3.5-flash-lite",
+      "output_tokens": 452,
+      "ranking": [
+        "redis",
+        "checkoutservice",
+        "adservice",
+        "emailservice",
+        "shippingservice"
+      ],
+      "repetition": 1,
+      "response_key": "7b0b5091fa7a5567cd9b9342762aeb7fdef8c964675b8336f705dcb3be76832a",
+      "seed": 42,
+      "system": "ob",
+      "trace_available": true,
+      "truth": "checkoutservice"
+    },
+    {
+      "baro_scores": {
+        "adservice": 5.908350305498995,
+        "checkoutservice": 2559.4377678013307,
+        "emailservice": 124.36170212765983,
+        "paymentservice": 2059.1748366013103,
+        "redis": 26784.371423900604
+      },
+      "candidates": [
+        "redis",
+        "checkoutservice",
+        "paymentservice",
+        "emailservice",
+        "adservice"
+      ],
+      "case": "re2ob_checkoutservice_loss_3",
+      "citation_valid": true,
+      "fallback": null,
+      "fault": "loss",
+      "input_tokens": 1365,
+      "latency_ms": 19718,
+      "model_version": "gemini-3.5-flash-lite",
+      "output_tokens": 448,
+      "ranking": [
+        "checkoutservice",
+        "paymentservice",
+        "redis",
+        "emailservice",
+        "adservice"
+      ],
+      "repetition": 1,
+      "response_key": "15af5c22cd17259caa22fdb3888e990bcf510a585c1664bac79a8ddf27efa98d",
+      "seed": 42,
+      "system": "ob",
+      "trace_available": true,
+      "truth": "checkoutservice"
+    },
+    {
+      "baro_scores": {
+        "adservice": 368.1578947368099,
+        "checkoutservice": 193.50472398311913,
+        "emailservice": 37.916666666666686,
+        "redis": 24340.14150162088,
+        "shippingservice": 6.087600741034189
+      },
+      "candidates": [
+        "redis",
+        "adservice",
+        "checkoutservice",
+        "emailservice",
+        "shippingservice"
+      ],
+      "case": "re2ob_checkoutservice_cpu_3",
+      "citation_valid": true,
+      "fallback": null,
+      "fault": "cpu",
+      "input_tokens": 1366,
+      "latency_ms": 18946,
+      "model_version": "gemini-3.5-flash-lite",
+      "output_tokens": 437,
+      "ranking": [
+        "redis",
+        "checkoutservice",
+        "adservice",
+        "emailservice",
+        "shippingservice"
+      ],
+      "repetition": 2,
+      "response_key": "4268e01b451a3ccff1f50d743f1019046191f5fb651109bb1ee0cd3f53f31701",
+      "seed": 137,
+      "system": "ob",
+      "trace_available": true,
+      "truth": "checkoutservice"
+    },
+    {
+      "baro_scores": {
+        "adservice": 368.1578947368099,
+        "checkoutservice": 193.50472398311913,
+        "emailservice": 37.916666666666686,
+        "redis": 24340.14150162088,
+        "shippingservice": 6.087600741034189
+      },
+      "candidates": [
+        "redis",
+        "adservice",
+        "checkoutservice",
+        "emailservice",
+        "shippingservice"
+      ],
+      "case": "re2ob_checkoutservice_cpu_3",
+      "citation_valid": true,
+      "fallback": null,
+      "fault": "cpu",
+      "input_tokens": 1366,
+      "latency_ms": 18311,
+      "model_version": "gemini-3.5-flash-lite",
+      "output_tokens": 451,
+      "ranking": [
+        "redis",
+        "checkoutservice",
+        "adservice",
+        "emailservice",
+        "shippingservice"
+      ],
+      "repetition": 3,
+      "response_key": "ade793265c050754ba9c4711c1b636f293dec99829d73310fa50f50b3211e67d",
+      "seed": 2027,
+      "system": "ob",
+      "trace_available": true,
+      "truth": "checkoutservice"
+    }
+  ],
+  "M1_fusion": [
+    {
+      "baro_scores": {
+        "adservice": 368.1578947368099,
+        "checkoutservice": 193.50472398311913,
+        "emailservice": 37.916666666666686,
+        "redis": 24340.14150162088,
+        "shippingservice": 6.087600741034189
+      },
+      "candidates": [
+        "redis",
+        "adservice",
+        "checkoutservice",
+        "emailservice",
+        "shippingservice"
+      ],
+      "case": "re2ob_checkoutservice_cpu_3",
+      "citation_valid": true,
+      "fallback": null,
+      "fault": "cpu",
+      "input_tokens": 1366,
+      "latency_ms": 4271,
+      "model_version": "gemini-3.5-flash-lite",
+      "output_tokens": 452,
+      "ranking": [
+        "redis",
+        "checkoutservice",
+        "adservice",
+        "emailservice",
+        "shippingservice"
+      ],
+      "repetition": 1,
+      "response_key": "7b0b5091fa7a5567cd9b9342762aeb7fdef8c964675b8336f705dcb3be76832a",
+      "seed": 42,
+      "system": "ob",
+      "trace_available": true,
+      "truth": "checkoutservice"
+    },
+    {
+      "baro_scores": {
+        "adservice": 5.908350305498995,
+        "checkoutservice": 2559.4377678013307,
+        "emailservice": 124.36170212765983,
+        "paymentservice": 2059.1748366013103,
+        "redis": 26784.371423900604
+      },
+      "candidates": [
+        "redis",
+        "checkoutservice",
+        "paymentservice",
+        "emailservice",
+        "adservice"
+      ],
+      "case": "re2ob_checkoutservice_loss_3",
+      "citation_valid": true,
+      "fallback": null,
+      "fault": "loss",
+      "input_tokens": 1365,
+      "latency_ms": 19718,
+      "model_version": "gemini-3.5-flash-lite",
+      "output_tokens": 448,
+      "ranking": [
+        "redis",
+        "checkoutservice",
+        "paymentservice",
+        "emailservice",
+        "adservice"
+      ],
+      "repetition": 1,
+      "response_key": "15af5c22cd17259caa22fdb3888e990bcf510a585c1664bac79a8ddf27efa98d",
+      "seed": 42,
+      "system": "ob",
+      "trace_available": true,
+      "truth": "checkoutservice"
+    },
+    {
+      "baro_scores": {
+        "adservice": 368.1578947368099,
+        "checkoutservice": 193.50472398311913,
+        "emailservice": 37.916666666666686,
+        "redis": 24340.14150162088,
+        "shippingservice": 6.087600741034189
+      },
+      "candidates": [
+        "redis",
+        "adservice",
+        "checkoutservice",
+        "emailservice",
+        "shippingservice"
+      ],
+      "case": "re2ob_checkoutservice_cpu_3",
+      "citation_valid": true,
+      "fallback": null,
+      "fault": "cpu",
+      "input_tokens": 1366,
+      "latency_ms": 18946,
+      "model_version": "gemini-3.5-flash-lite",
+      "output_tokens": 437,
+      "ranking": [
+        "redis",
+        "checkoutservice",
+        "adservice",
+        "emailservice",
+        "shippingservice"
+      ],
+      "repetition": 2,
+      "response_key": "4268e01b451a3ccff1f50d743f1019046191f5fb651109bb1ee0cd3f53f31701",
+      "seed": 137,
+      "system": "ob",
+      "trace_available": true,
+      "truth": "checkoutservice"
+    },
+    {
+      "baro_scores": {
+        "adservice": 368.1578947368099,
+        "checkoutservice": 193.50472398311913,
+        "emailservice": 37.916666666666686,
+        "redis": 24340.14150162088,
+        "shippingservice": 6.087600741034189
+      },
+      "candidates": [
+        "redis",
+        "adservice",
+        "checkoutservice",
+        "emailservice",
+        "shippingservice"
+      ],
+      "case": "re2ob_checkoutservice_cpu_3",
+      "citation_valid": true,
+      "fallback": null,
+      "fault": "cpu",
+      "input_tokens": 1366,
+      "latency_ms": 18311,
+      "model_version": "gemini-3.5-flash-lite",
+      "output_tokens": 451,
+      "ranking": [
+        "redis",
+        "checkoutservice",
+        "adservice",
+        "emailservice",
+        "shippingservice"
+      ],
+      "repetition": 3,
+      "response_key": "ade793265c050754ba9c4711c1b636f293dec99829d73310fa50f50b3211e67d",
+      "seed": 2027,
+      "system": "ob",
+      "trace_available": true,
+      "truth": "checkoutservice"
+    }
+  ],
+  "M2": [
+    {
+      "baro_scores": {
+        "adservice": 368.1578947368099,
+        "checkoutservice": 193.50472398311913,
+        "emailservice": 37.916666666666686,
+        "redis": 24340.14150162088,
+        "shippingservice": 6.087600741034189
+      },
+      "candidates": [
+        "redis",
+        "adservice",
+        "checkoutservice",
+        "emailservice",
+        "shippingservice"
+      ],
+      "case": "re2ob_checkoutservice_cpu_3",
+      "citation_valid": true,
+      "fallback": null,
+      "fault": "cpu",
+      "input_tokens": 1536,
+      "latency_ms": 19924,
+      "model_version": "gemini-3.5-flash-lite",
+      "output_tokens": 351,
+      "ranking": [
+        "redis",
+        "checkoutservice",
+        "adservice",
+        "emailservice",
+        "shippingservice"
+      ],
+      "repetition": 1,
+      "response_key": "b3ae4e7480071cc548e51bac9c6087c934f383333985a15385758b193f17a871",
+      "seed": 42,
+      "system": "ob",
+      "trace_available": true,
+      "truth": "checkoutservice"
+    },
+    {
+      "baro_scores": {
+        "adservice": 5.908350305498995,
+        "checkoutservice": 2559.4377678013307,
+        "emailservice": 124.36170212765983,
+        "paymentservice": 2059.1748366013103,
+        "redis": 26784.371423900604
+      },
+      "candidates": [
+        "redis",
+        "checkoutservice",
+        "paymentservice",
+        "emailservice",
+        "adservice"
+      ],
+      "case": "re2ob_checkoutservice_loss_3",
+      "citation_valid": true,
+      "fallback": null,
+      "fault": "loss",
+      "input_tokens": 1534,
+      "latency_ms": 18609,
+      "model_version": "gemini-3.5-flash-lite",
+      "output_tokens": 341,
+      "ranking": [
+        "redis",
+        "checkoutservice",
+        "paymentservice",
+        "emailservice",
+        "adservice"
+      ],
+      "repetition": 1,
+      "response_key": "d3f45e83c4eeea523df452d442da9cd5d51323ae5e1aa039f354ce60fbb1ad45",
+      "seed": 42,
+      "system": "ob",
+      "trace_available": true,
+      "truth": "checkoutservice"
+    },
+    {
+      "baro_scores": {
+        "adservice": 368.1578947368099,
+        "checkoutservice": 193.50472398311913,
+        "emailservice": 37.916666666666686,
+        "redis": 24340.14150162088,
+        "shippingservice": 6.087600741034189
+      },
+      "candidates": [
+        "redis",
+        "adservice",
+        "checkoutservice",
+        "emailservice",
+        "shippingservice"
+      ],
+      "case": "re2ob_checkoutservice_cpu_3",
+      "citation_valid": true,
+      "fallback": null,
+      "fault": "cpu",
+      "input_tokens": 1536,
+      "latency_ms": 20438,
+      "model_version": "gemini-3.5-flash-lite",
+      "output_tokens": 363,
+      "ranking": [
+        "redis",
+        "checkoutservice",
+        "adservice",
+        "emailservice",
+        "shippingservice"
+      ],
+      "repetition": 2,
+      "response_key": "4d901b48669d81cf9a824fbdb2a547555bbf2141934522642b403d1bf6df8845",
+      "seed": 137,
+      "system": "ob",
+      "trace_available": true,
+      "truth": "checkoutservice"
+    },
+    {
+      "baro_scores": {
+        "adservice": 368.1578947368099,
+        "checkoutservice": 193.50472398311913,
+        "emailservice": 37.916666666666686,
+        "redis": 24340.14150162088,
+        "shippingservice": 6.087600741034189
+      },
+      "candidates": [
+        "redis",
+        "adservice",
+        "checkoutservice",
+        "emailservice",
+        "shippingservice"
+      ],
+      "case": "re2ob_checkoutservice_cpu_3",
+      "citation_valid": true,
+      "fallback": null,
+      "fault": "cpu",
+      "input_tokens": 1536,
+      "latency_ms": 19190,
+      "model_version": "gemini-3.5-flash-lite",
+      "output_tokens": 262,
+      "ranking": [
+        "checkoutservice",
+        "redis",
+        "adservice",
+        "emailservice",
+        "shippingservice"
+      ],
+      "repetition": 3,
+      "response_key": "563410ba55ce6df139d466c13fc6754da9de3ac6524f3c8f8c0f6b45895587df",
+      "seed": 2027,
+      "system": "ob",
+      "trace_available": true,
+      "truth": "checkoutservice"
+    }
+  ],
+  "M2_fusion": [
+    {
+      "baro_scores": {
+        "adservice": 368.1578947368099,
+        "checkoutservice": 193.50472398311913,
+        "emailservice": 37.916666666666686,
+        "redis": 24340.14150162088,
+        "shippingservice": 6.087600741034189
+      },
+      "candidates": [
+        "redis",
+        "adservice",
+        "checkoutservice",
+        "emailservice",
+        "shippingservice"
+      ],
+      "case": "re2ob_checkoutservice_cpu_3",
+      "citation_valid": true,
+      "fallback": null,
+      "fault": "cpu",
+      "input_tokens": 1536,
+      "latency_ms": 19924,
+      "model_version": "gemini-3.5-flash-lite",
+      "output_tokens": 351,
+      "ranking": [
+        "redis",
+        "checkoutservice",
+        "adservice",
+        "emailservice",
+        "shippingservice"
+      ],
+      "repetition": 1,
+      "response_key": "b3ae4e7480071cc548e51bac9c6087c934f383333985a15385758b193f17a871",
+      "seed": 42,
+      "system": "ob",
+      "trace_available": true,
+      "truth": "checkoutservice"
+    },
+    {
+      "baro_scores": {
+        "adservice": 5.908350305498995,
+        "checkoutservice": 2559.4377678013307,
+        "emailservice": 124.36170212765983,
+        "paymentservice": 2059.1748366013103,
+        "redis": 26784.371423900604
+      },
+      "candidates": [
+        "redis",
+        "checkoutservice",
+        "paymentservice",
+        "emailservice",
+        "adservice"
+      ],
+      "case": "re2ob_checkoutservice_loss_3",
+      "citation_valid": true,
+      "fallback": null,
+      "fault": "loss",
+      "input_tokens": 1534,
+      "latency_ms": 18609,
+      "model_version": "gemini-3.5-flash-lite",
+      "output_tokens": 341,
+      "ranking": [
+        "redis",
+        "checkoutservice",
+        "paymentservice",
+        "emailservice",
+        "adservice"
+      ],
+      "repetition": 1,
+      "response_key": "d3f45e83c4eeea523df452d442da9cd5d51323ae5e1aa039f354ce60fbb1ad45",
+      "seed": 42,
+      "system": "ob",
+      "trace_available": true,
+      "truth": "checkoutservice"
+    },
+    {
+      "baro_scores": {
+        "adservice": 368.1578947368099,
+        "checkoutservice": 193.50472398311913,
+        "emailservice": 37.916666666666686,
+        "redis": 24340.14150162088,
+        "shippingservice": 6.087600741034189
+      },
+      "candidates": [
+        "redis",
+        "adservice",
+        "checkoutservice",
+        "emailservice",
+        "shippingservice"
+      ],
+      "case": "re2ob_checkoutservice_cpu_3",
+      "citation_valid": true,
+      "fallback": null,
+      "fault": "cpu",
+      "input_tokens": 1536,
+      "latency_ms": 20438,
+      "model_version": "gemini-3.5-flash-lite",
+      "output_tokens": 363,
+      "ranking": [
+        "redis",
+        "checkoutservice",
+        "adservice",
+        "emailservice",
+        "shippingservice"
+      ],
+      "repetition": 2,
+      "response_key": "4d901b48669d81cf9a824fbdb2a547555bbf2141934522642b403d1bf6df8845",
+      "seed": 137,
+      "system": "ob",
+      "trace_available": true,
+      "truth": "checkoutservice"
+    },
+    {
+      "baro_scores": {
+        "adservice": 368.1578947368099,
+        "checkoutservice": 193.50472398311913,
+        "emailservice": 37.916666666666686,
+        "redis": 24340.14150162088,
+        "shippingservice": 6.087600741034189
+      },
+      "candidates": [
+        "redis",
+        "adservice",
+        "checkoutservice",
+        "emailservice",
+        "shippingservice"
+      ],
+      "case": "re2ob_checkoutservice_cpu_3",
+      "citation_valid": true,
+      "fallback": null,
+      "fault": "cpu",
+      "input_tokens": 1536,
+      "latency_ms": 19190,
+      "model_version": "gemini-3.5-flash-lite",
+      "output_tokens": 262,
+      "ranking": [
+        "redis",
+        "checkoutservice",
+        "adservice",
+        "emailservice",
+        "shippingservice"
+      ],
+      "repetition": 3,
+      "response_key": "563410ba55ce6df139d466c13fc6754da9de3ac6524f3c8f8c0f6b45895587df",
+      "seed": 2027,
+      "system": "ob",
+      "trace_available": true,
+      "truth": "checkoutservice"
+    }
+  ],
+  "M3": [
+    {
+      "baro_scores": {
+        "adservice": 368.1578947368099,
+        "checkoutservice": 193.50472398311913,
+        "emailservice": 37.916666666666686,
+        "redis": 24340.14150162088,
+        "shippingservice": 6.087600741034189
+      },
+      "candidates": [
+        "redis",
+        "adservice",
+        "checkoutservice",
+        "emailservice",
+        "shippingservice"
+      ],
+      "case": "re2ob_checkoutservice_cpu_3",
+      "citation_valid": true,
+      "fallback": null,
+      "fault": "cpu",
+      "input_tokens": 1669,
+      "latency_ms": 20242,
+      "model_version": "gemini-3.5-flash-lite",
+      "output_tokens": 414,
+      "ranking": [
+        "checkoutservice",
+        "redis",
+        "adservice",
+        "emailservice",
+        "shippingservice"
+      ],
+      "repetition": 1,
+      "response_key": "403b0d8c1535aa48b10dd9db05c3b439e716846be001c475c93e3c720b84d49e",
+      "seed": 42,
+      "system": "ob",
+      "trace_available": true,
+      "truth": "checkoutservice"
+    },
+    {
+      "baro_scores": {
+        "adservice": 5.908350305498995,
+        "checkoutservice": 2559.4377678013307,
+        "emailservice": 124.36170212765983,
+        "paymentservice": 2059.1748366013103,
+        "redis": 26784.371423900604
+      },
+      "candidates": [
+        "redis",
+        "checkoutservice",
+        "paymentservice",
+        "emailservice",
+        "adservice"
+      ],
+      "case": "re2ob_checkoutservice_loss_3",
+      "citation_valid": true,
+      "fallback": null,
+      "fault": "loss",
+      "input_tokens": 1724,
+      "latency_ms": 18893,
+      "model_version": "gemini-3.5-flash-lite",
+      "output_tokens": 403,
+      "ranking": [
+        "checkoutservice",
+        "paymentservice",
+        "redis",
+        "emailservice",
+        "adservice"
+      ],
+      "repetition": 1,
+      "response_key": "2b49208a4be19ca8d1650f8d8859daae013688f30ac7e5f37dc5e6483f0cff12",
+      "seed": 42,
+      "system": "ob",
+      "trace_available": true,
+      "truth": "checkoutservice"
+    },
+    {
+      "baro_scores": {
+        "adservice": 368.1578947368099,
+        "checkoutservice": 193.50472398311913,
+        "emailservice": 37.916666666666686,
+        "redis": 24340.14150162088,
+        "shippingservice": 6.087600741034189
+      },
+      "candidates": [
+        "redis",
+        "adservice",
+        "checkoutservice",
+        "emailservice",
+        "shippingservice"
+      ],
+      "case": "re2ob_checkoutservice_cpu_3",
+      "citation_valid": true,
+      "fallback": null,
+      "fault": "cpu",
+      "input_tokens": 1669,
+      "latency_ms": 17964,
+      "model_version": "gemini-3.5-flash-lite",
+      "output_tokens": 405,
+      "ranking": [
+        "checkoutservice",
+        "redis",
+        "adservice",
+        "emailservice",
+        "shippingservice"
+      ],
+      "repetition": 2,
+      "response_key": "0df709d6aa984bae601f32683111a1581d3773376835efb9cbcfe40f4b1590ce",
+      "seed": 137,
+      "system": "ob",
+      "trace_available": true,
+      "truth": "checkoutservice"
+    },
+    {
+      "baro_scores": {
+        "adservice": 368.1578947368099,
+        "checkoutservice": 193.50472398311913,
+        "emailservice": 37.916666666666686,
+        "redis": 24340.14150162088,
+        "shippingservice": 6.087600741034189
+      },
+      "candidates": [
+        "redis",
+        "adservice",
+        "checkoutservice",
+        "emailservice",
+        "shippingservice"
+      ],
+      "case": "re2ob_checkoutservice_cpu_3",
+      "citation_valid": true,
+      "fallback": null,
+      "fault": "cpu",
+      "input_tokens": 1669,
+      "latency_ms": 19291,
+      "model_version": "gemini-3.5-flash-lite",
+      "output_tokens": 262,
+      "ranking": [
+        "checkoutservice",
+        "redis",
+        "adservice",
+        "emailservice",
+        "shippingservice"
+      ],
+      "repetition": 3,
+      "response_key": "8950ed4fd456a08f2412658cb253fc8ca0f8eee350262e2e74810ac0a32dc970",
+      "seed": 2027,
+      "system": "ob",
+      "trace_available": true,
+      "truth": "checkoutservice"
+    }
+  ],
+  "M3_fusion": [
+    {
+      "baro_scores": {
+        "adservice": 368.1578947368099,
+        "checkoutservice": 193.50472398311913,
+        "emailservice": 37.916666666666686,
+        "redis": 24340.14150162088,
+        "shippingservice": 6.087600741034189
+      },
+      "candidates": [
+        "redis",
+        "adservice",
+        "checkoutservice",
+        "emailservice",
+        "shippingservice"
+      ],
+      "case": "re2ob_checkoutservice_cpu_3",
+      "citation_valid": true,
+      "fallback": null,
+      "fault": "cpu",
+      "input_tokens": 1669,
+      "latency_ms": 20242,
+      "model_version": "gemini-3.5-flash-lite",
+      "output_tokens": 414,
+      "ranking": [
+        "redis",
+        "checkoutservice",
+        "adservice",
+        "emailservice",
+        "shippingservice"
+      ],
+      "repetition": 1,
+      "response_key": "403b0d8c1535aa48b10dd9db05c3b439e716846be001c475c93e3c720b84d49e",
+      "seed": 42,
+      "system": "ob",
+      "trace_available": true,
+      "truth": "checkoutservice"
+    },
+    {
+      "baro_scores": {
+        "adservice": 5.908350305498995,
+        "checkoutservice": 2559.4377678013307,
+        "emailservice": 124.36170212765983,
+        "paymentservice": 2059.1748366013103,
+        "redis": 26784.371423900604
+      },
+      "candidates": [
+        "redis",
+        "checkoutservice",
+        "paymentservice",
+        "emailservice",
+        "adservice"
+      ],
+      "case": "re2ob_checkoutservice_loss_3",
+      "citation_valid": true,
+      "fallback": null,
+      "fault": "loss",
+      "input_tokens": 1724,
+      "latency_ms": 18893,
+      "model_version": "gemini-3.5-flash-lite",
+      "output_tokens": 403,
+      "ranking": [
+        "redis",
+        "checkoutservice",
+        "paymentservice",
+        "emailservice",
+        "adservice"
+      ],
+      "repetition": 1,
+      "response_key": "2b49208a4be19ca8d1650f8d8859daae013688f30ac7e5f37dc5e6483f0cff12",
+      "seed": 42,
+      "system": "ob",
+      "trace_available": true,
+      "truth": "checkoutservice"
+    },
+    {
+      "baro_scores": {
+        "adservice": 368.1578947368099,
+        "checkoutservice": 193.50472398311913,
+        "emailservice": 37.916666666666686,
+        "redis": 24340.14150162088,
+        "shippingservice": 6.087600741034189
+      },
+      "candidates": [
+        "redis",
+        "adservice",
+        "checkoutservice",
+        "emailservice",
+        "shippingservice"
+      ],
+      "case": "re2ob_checkoutservice_cpu_3",
+      "citation_valid": true,
+      "fallback": null,
+      "fault": "cpu",
+      "input_tokens": 1669,
+      "latency_ms": 17964,
+      "model_version": "gemini-3.5-flash-lite",
+      "output_tokens": 405,
+      "ranking": [
+        "redis",
+        "checkoutservice",
+        "adservice",
+        "emailservice",
+        "shippingservice"
+      ],
+      "repetition": 2,
+      "response_key": "0df709d6aa984bae601f32683111a1581d3773376835efb9cbcfe40f4b1590ce",
+      "seed": 137,
+      "system": "ob",
+      "trace_available": true,
+      "truth": "checkoutservice"
+    },
+    {
+      "baro_scores": {
+        "adservice": 368.1578947368099,
+        "checkoutservice": 193.50472398311913,
+        "emailservice": 37.916666666666686,
+        "redis": 24340.14150162088,
+        "shippingservice": 6.087600741034189
+      },
+      "candidates": [
+        "redis",
+        "adservice",
+        "checkoutservice",
+        "emailservice",
+        "shippingservice"
+      ],
+      "case": "re2ob_checkoutservice_cpu_3",
+      "citation_valid": true,
+      "fallback": null,
+      "fault": "cpu",
+      "input_tokens": 1669,
+      "latency_ms": 19291,
+      "model_version": "gemini-3.5-flash-lite",
+      "output_tokens": 262,
+      "ranking": [
+        "redis",
+        "checkoutservice",
+        "adservice",
+        "emailservice",
+        "shippingservice"
+      ],
+      "repetition": 3,
+      "response_key": "8950ed4fd456a08f2412658cb253fc8ca0f8eee350262e2e74810ac0a32dc970",
+      "seed": 2027,
+      "system": "ob",
+      "trace_available": true,
+      "truth": "checkoutservice"
+    }
+  ],
+  "M3P2": [
+    {
+      "baro_scores": {
+        "adservice": 368.1578947368099,
+        "checkoutservice": 193.50472398311913,
+        "emailservice": 37.916666666666686,
+        "redis": 24340.14150162088,
+        "shippingservice": 6.087600741034189
+      },
+      "candidates": [
+        "redis",
+        "adservice",
+        "checkoutservice",
+        "emailservice",
+        "shippingservice"
+      ],
+      "case": "re2ob_checkoutservice_cpu_3",
+      "citation_valid": true,
+      "fallback": null,
+      "fault": "cpu",
+      "input_tokens": 1686,
+      "latency_ms": 18646,
+      "model_version": "gemini-3.5-flash-lite",
+      "output_tokens": 459,
+      "ranking": [
+        "redis",
+        "checkoutservice",
+        "adservice",
+        "emailservice",
+        "shippingservice"
+      ],
+      "repetition": 1,
+      "response_key": "cd2778cd897b96cc7d7f905f4f7177aed40579e2134da64a7932c99546f91ff5",
+      "seed": 42,
+      "system": "ob",
+      "trace_available": true,
+      "truth": "checkoutservice"
+    },
+    {
+      "baro_scores": {
+        "adservice": 368.1578947368099,
+        "checkoutservice": 193.50472398311913,
+        "emailservice": 37.916666666666686,
+        "redis": 24340.14150162088,
+        "shippingservice": 6.087600741034189
+      },
+      "candidates": [
+        "redis",
+        "adservice",
+        "checkoutservice",
+        "emailservice",
+        "shippingservice"
+      ],
+      "case": "re2ob_checkoutservice_cpu_3",
+      "citation_valid": true,
+      "fallback": null,
+      "fault": "cpu",
+      "input_tokens": 1686,
+      "latency_ms": 39380,
+      "model_version": "gemini-3.5-flash-lite",
+      "output_tokens": 473,
+      "ranking": [
+        "redis",
+        "checkoutservice",
+        "adservice",
+        "emailservice",
+        "shippingservice"
+      ],
+      "repetition": 2,
+      "response_key": "0f2b6662bdb21cad2bd0ee3c70fa3e5422463c4ad5f190206fdd33406a49c681",
+      "seed": 137,
+      "system": "ob",
+      "trace_available": true,
+      "truth": "checkoutservice"
+    },
+    {
+      "baro_scores": {
+        "adservice": 368.1578947368099,
+        "checkoutservice": 193.50472398311913,
+        "emailservice": 37.916666666666686,
+        "redis": 24340.14150162088,
+        "shippingservice": 6.087600741034189
+      },
+      "candidates": [
+        "redis",
+        "adservice",
+        "checkoutservice",
+        "emailservice",
+        "shippingservice"
+      ],
+      "case": "re2ob_checkoutservice_cpu_3",
+      "citation_valid": true,
+      "fallback": null,
+      "fault": "cpu",
+      "input_tokens": 1686,
+      "latency_ms": 20531,
+      "model_version": "gemini-3.5-flash-lite",
+      "output_tokens": 386,
+      "ranking": [
+        "redis",
+        "checkoutservice",
+        "adservice",
+        "emailservice",
+        "shippingservice"
+      ],
+      "repetition": 3,
+      "response_key": "2f2677f875d89b6b28d275b6194815b9f8c1dbfdc4ed773a441c92b177097b5e",
+      "seed": 2027,
+      "system": "ob",
+      "trace_available": true,
+      "truth": "checkoutservice"
+    }
+  ],
+  "M3P2_fusion": [
+    {
+      "baro_scores": {
+        "adservice": 368.1578947368099,
+        "checkoutservice": 193.50472398311913,
+        "emailservice": 37.916666666666686,
+        "redis": 24340.14150162088,
+        "shippingservice": 6.087600741034189
+      },
+      "candidates": [
+        "redis",
+        "adservice",
+        "checkoutservice",
+        "emailservice",
+        "shippingservice"
+      ],
+      "case": "re2ob_checkoutservice_cpu_3",
+      "citation_valid": true,
+      "fallback": null,
+      "fault": "cpu",
+      "input_tokens": 1686,
+      "latency_ms": 18646,
+      "model_version": "gemini-3.5-flash-lite",
+      "output_tokens": 459,
+      "ranking": [
+        "redis",
+        "checkoutservice",
+        "adservice",
+        "emailservice",
+        "shippingservice"
+      ],
+      "repetition": 1,
+      "response_key": "cd2778cd897b96cc7d7f905f4f7177aed40579e2134da64a7932c99546f91ff5",
+      "seed": 42,
+      "system": "ob",
+      "trace_available": true,
+      "truth": "checkoutservice"
+    },
+    {
+      "baro_scores": {
+        "adservice": 368.1578947368099,
+        "checkoutservice": 193.50472398311913,
+        "emailservice": 37.916666666666686,
+        "redis": 24340.14150162088,
+        "shippingservice": 6.087600741034189
+      },
+      "candidates": [
+        "redis",
+        "adservice",
+        "checkoutservice",
+        "emailservice",
+        "shippingservice"
+      ],
+      "case": "re2ob_checkoutservice_cpu_3",
+      "citation_valid": true,
+      "fallback": null,
+      "fault": "cpu",
+      "input_tokens": 1686,
+      "latency_ms": 39380,
+      "model_version": "gemini-3.5-flash-lite",
+      "output_tokens": 473,
+      "ranking": [
+        "redis",
+        "checkoutservice",
+        "adservice",
+        "emailservice",
+        "shippingservice"
+      ],
+      "repetition": 2,
+      "response_key": "0f2b6662bdb21cad2bd0ee3c70fa3e5422463c4ad5f190206fdd33406a49c681",
+      "seed": 137,
+      "system": "ob",
+      "trace_available": true,
+      "truth": "checkoutservice"
+    },
+    {
+      "baro_scores": {
+        "adservice": 368.1578947368099,
+        "checkoutservice": 193.50472398311913,
+        "emailservice": 37.916666666666686,
+        "redis": 24340.14150162088,
+        "shippingservice": 6.087600741034189
+      },
+      "candidates": [
+        "redis",
+        "adservice",
+        "checkoutservice",
+        "emailservice",
+        "shippingservice"
+      ],
+      "case": "re2ob_checkoutservice_cpu_3",
+      "citation_valid": true,
+      "fallback": null,
+      "fault": "cpu",
+      "input_tokens": 1686,
+      "latency_ms": 20531,
+      "model_version": "gemini-3.5-flash-lite",
+      "output_tokens": 386,
+      "ranking": [
+        "redis",
+        "checkoutservice",
+        "adservice",
+        "emailservice",
+        "shippingservice"
+      ],
+      "repetition": 3,
+      "response_key": "2f2677f875d89b6b28d275b6194815b9f8c1dbfdc4ed773a441c92b177097b5e",
+      "seed": 2027,
+      "system": "ob",
+      "trace_available": true,
+      "truth": "checkoutservice"
+    }
+  ],
+  "M3P3": [
+    {
+      "baro_scores": {
+        "adservice": 368.1578947368099,
+        "checkoutservice": 193.50472398311913,
+        "emailservice": 37.916666666666686,
+        "redis": 24340.14150162088,
+        "shippingservice": 6.087600741034189
+      },
+      "candidates": [
+        "redis",
+        "adservice",
+        "checkoutservice",
+        "emailservice",
+        "shippingservice"
+      ],
+      "case": "re2ob_checkoutservice_cpu_3",
+      "citation_valid": true,
+      "fallback": null,
+      "fault": "cpu",
+      "input_tokens": 1691,
+      "latency_ms": 19265,
+      "model_version": "gemini-3.5-flash-lite",
+      "output_tokens": 572,
+      "ranking": [
+        "checkoutservice",
+        "redis",
+        "adservice",
+        "emailservice",
+        "shippingservice"
+      ],
+      "repetition": 1,
+      "response_key": "fbbb609d32c92486ce4343c6b35e2ee3b73909b02b7110bf168e64223bdfb016",
+      "seed": 42,
+      "system": "ob",
+      "trace_available": true,
+      "truth": "checkoutservice"
+    },
+    {
+      "baro_scores": {
+        "adservice": 368.1578947368099,
+        "checkoutservice": 193.50472398311913,
+        "emailservice": 37.916666666666686,
+        "redis": 24340.14150162088,
+        "shippingservice": 6.087600741034189
+      },
+      "candidates": [
+        "redis",
+        "adservice",
+        "checkoutservice",
+        "emailservice",
+        "shippingservice"
+      ],
+      "case": "re2ob_checkoutservice_cpu_3",
+      "citation_valid": true,
+      "fallback": null,
+      "fault": "cpu",
+      "input_tokens": 1691,
+      "latency_ms": 20581,
+      "model_version": "gemini-3.5-flash-lite",
+      "output_tokens": 416,
+      "ranking": [
+        "checkoutservice",
+        "redis",
+        "adservice",
+        "emailservice",
+        "shippingservice"
+      ],
+      "repetition": 2,
+      "response_key": "96b529108e5fdfbf4b4348a14dc789e8b41a108f2bb58ffa8742e22f70a9b49d",
+      "seed": 137,
+      "system": "ob",
+      "trace_available": true,
+      "truth": "checkoutservice"
+    },
+    {
+      "baro_scores": {
+        "adservice": 368.1578947368099,
+        "checkoutservice": 193.50472398311913,
+        "emailservice": 37.916666666666686,
+        "redis": 24340.14150162088,
+        "shippingservice": 6.087600741034189
+      },
+      "candidates": [
+        "redis",
+        "adservice",
+        "checkoutservice",
+        "emailservice",
+        "shippingservice"
+      ],
+      "case": "re2ob_checkoutservice_cpu_3",
+      "citation_valid": true,
+      "fallback": null,
+      "fault": "cpu",
+      "input_tokens": 1691,
+      "latency_ms": 17484,
+      "model_version": "gemini-3.5-flash-lite",
+      "output_tokens": 430,
+      "ranking": [
+        "checkoutservice",
+        "redis",
+        "adservice",
+        "emailservice",
+        "shippingservice"
+      ],
+      "repetition": 3,
+      "response_key": "5dc7dd5ea0a1bda280e3add817110032ab5e5b2c8331abdf231094f5d47f9810",
+      "seed": 2027,
+      "system": "ob",
+      "trace_available": true,
+      "truth": "checkoutservice"
+    }
+  ],
+  "M3P3_fusion": [
+    {
+      "baro_scores": {
+        "adservice": 368.1578947368099,
+        "checkoutservice": 193.50472398311913,
+        "emailservice": 37.916666666666686,
+        "redis": 24340.14150162088,
+        "shippingservice": 6.087600741034189
+      },
+      "candidates": [
+        "redis",
+        "adservice",
+        "checkoutservice",
+        "emailservice",
+        "shippingservice"
+      ],
+      "case": "re2ob_checkoutservice_cpu_3",
+      "citation_valid": true,
+      "fallback": null,
+      "fault": "cpu",
+      "input_tokens": 1691,
+      "latency_ms": 19265,
+      "model_version": "gemini-3.5-flash-lite",
+      "output_tokens": 572,
+      "ranking": [
+        "redis",
+        "checkoutservice",
+        "adservice",
+        "emailservice",
+        "shippingservice"
+      ],
+      "repetition": 1,
+      "response_key": "fbbb609d32c92486ce4343c6b35e2ee3b73909b02b7110bf168e64223bdfb016",
+      "seed": 42,
+      "system": "ob",
+      "trace_available": true,
+      "truth": "checkoutservice"
+    },
+    {
+      "baro_scores": {
+        "adservice": 368.1578947368099,
+        "checkoutservice": 193.50472398311913,
+        "emailservice": 37.916666666666686,
+        "redis": 24340.14150162088,
+        "shippingservice": 6.087600741034189
+      },
+      "candidates": [
+        "redis",
+        "adservice",
+        "checkoutservice",
+        "emailservice",
+        "shippingservice"
+      ],
+      "case": "re2ob_checkoutservice_cpu_3",
+      "citation_valid": true,
+      "fallback": null,
+      "fault": "cpu",
+      "input_tokens": 1691,
+      "latency_ms": 20581,
+      "model_version": "gemini-3.5-flash-lite",
+      "output_tokens": 416,
+      "ranking": [
+        "redis",
+        "checkoutservice",
+        "adservice",
+        "emailservice",
+        "shippingservice"
+      ],
+      "repetition": 2,
+      "response_key": "96b529108e5fdfbf4b4348a14dc789e8b41a108f2bb58ffa8742e22f70a9b49d",
+      "seed": 137,
+      "system": "ob",
+      "trace_available": true,
+      "truth": "checkoutservice"
+    },
+    {
+      "baro_scores": {
+        "adservice": 368.1578947368099,
+        "checkoutservice": 193.50472398311913,
+        "emailservice": 37.916666666666686,
+        "redis": 24340.14150162088,
+        "shippingservice": 6.087600741034189
+      },
+      "candidates": [
+        "redis",
+        "adservice",
+        "checkoutservice",
+        "emailservice",
+        "shippingservice"
+      ],
+      "case": "re2ob_checkoutservice_cpu_3",
+      "citation_valid": true,
+      "fallback": null,
+      "fault": "cpu",
+      "input_tokens": 1691,
+      "latency_ms": 17484,
+      "model_version": "gemini-3.5-flash-lite",
+      "output_tokens": 430,
+      "ranking": [
+        "redis",
+        "checkoutservice",
+        "adservice",
+        "emailservice",
+        "shippingservice"
+      ],
+      "repetition": 3,
+      "response_key": "5dc7dd5ea0a1bda280e3add817110032ab5e5b2c8331abdf231094f5d47f9810",
+      "seed": 2027,
+      "system": "ob",
+      "trace_available": true,
+      "truth": "checkoutservice"
+    }
+  ]
+}
