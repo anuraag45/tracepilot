@@ -77,3 +77,39 @@ def test_provider_cooldown_survives_restart(tmp_path):
     with pytest.raises(ProviderError, match="provider_quota_paused"):
         resumed.generate([])
     assert len(fixture.calls) == 1
+
+
+def test_tpm_and_run_counters_persist(tmp_path):
+    clock, fixture = Clock(), Fixture()
+    config = configuration()
+    config.update(GEMINI_TOKENS_PER_MINUTE="900", GEMINI_REQUESTS_PER_DAY="5")
+    client = Gemini(tmp_path / "quota", config, clock=clock, sleep=clock.sleep,
+                    opener=fixture, run_id="dev")
+    first = client.reserve(600)
+    client.record(first, "ok", {"promptTokenCount": 12, "candidatesTokenCount": 8})
+    second = client.reserve(600)
+    assert clock.now == 100_060
+    client.record(second, "gemini_http_503")
+    resumed = Gemini(tmp_path / "quota", config, clock=clock, sleep=clock.sleep,
+                     opener=fixture, run_id="dev")
+    assert resumed.usage() == {"generation_requests": 2, "requests_with_token_usage": 1,
+                               "input_tokens": 12, "output_tokens": 8, "total_tokens": None,
+                               "requests_with_total_token_usage": 0}
+    with pytest.raises(ProviderError, match="exceeds_tpm"):
+        resumed.reserve(901)
+
+
+def test_provider_payload_contains_distinct_seed(tmp_path):
+    clock, fixture = Clock(), Fixture()
+    client = Gemini(tmp_path / "quota", configuration(), clock=clock, sleep=clock.sleep, opener=fixture)
+    client.generate([], seed=42)
+    client.generate([], seed=137)
+    seeds = [json.loads(request.data)["generationConfig"]["seed"] for request in fixture.calls]
+    assert seeds == [42, 137]
+
+
+def test_zero_quota_fails_before_any_request(tmp_path):
+    config = configuration()
+    config["GEMINI_TOKENS_PER_MINUTE"] = "0"
+    with pytest.raises(ProviderError, match="local_quota_zero"):
+        Gemini(tmp_path / "quota", config, opener=Fixture())

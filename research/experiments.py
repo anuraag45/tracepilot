@@ -12,23 +12,28 @@ import re
 import random
 import sqlite3
 import statistics
+import subprocess
 import sys
+import time
 from tempfile import NamedTemporaryFile
 
 import pandas as pd
-from RCAEval.benchmark.scoring import service_ranks
+from RCAEval.benchmark.scoring import service_ranks, to_service
 from RCAEval.e2e.baro import baro
 
-from research.evaluation import bootstrap_intervals, breakdown, paired_intervals, summarize
-from research.evidence import make_packages
+from research.evaluation import bootstrap_intervals, breakdown, mcnemar, paired_intervals, summarize
+from research.evidence import make_packages, SYSTEM_PROMPT
 from research.fusion import fuse
 from research.gemini import Gemini, MODEL, ProviderError
 from research.ranking import validate_response
 from research.rcaeval import prepare_metrics
 from scripts.fetch_metrics import fetch
 
-REPETITIONS = 3
-ABLATIONS = ("M1", "M2", "M3")
+PROTOCOL_PATH = Path(__file__).with_name("protocol.json")
+PROTOCOL = json.loads(PROTOCOL_PATH.read_text(encoding="utf-8"))
+ABLATIONS = tuple(PROTOCOL["configurations"])
+LIVE_METHODS = tuple(name for variant in ABLATIONS for name in (variant, variant + "_fusion"))
+FROZEN_PATH = Path("research/frozen_config.json")
 CODE_FILES = ("experiments", "evaluation", "evidence", "fusion", "gemini", "ranking", "rcaeval")
 
 
@@ -53,6 +58,7 @@ def source_digest(data):
     digest = hashlib.sha256((data / "splits.json").read_bytes().replace(b"\r\n", b"\n"))
     for module in CODE_FILES:
         digest.update(Path(__file__).with_name(f"{module}.py").read_bytes().replace(b"\r\n", b"\n"))
+    digest.update(PROTOCOL_PATH.read_bytes().replace(b"\r\n", b"\n"))
     return digest.hexdigest()
 
 
@@ -83,7 +89,7 @@ def smoke(client, data):
     packages = [{"service": "gateway", "evidence": [
         {"id": "E-gateway-1", "kind": "metric", "anomaly_score": 10}
     ]}]
-    response = client.generate(packages)
+    response = client.generate(packages, seed=42, max_attempts=1)
     result = validate_response(response.text, ["gateway"], {"gateway": {"E-gateway-1"}})
     if result.fallback:
         raise ProviderError("structured_smoke_invalid")
@@ -91,7 +97,31 @@ def smoke(client, data):
         "model": MODEL, "key_binding": hashlib.sha256(client.key.encode()).hexdigest(),
         "passed": True, "verified_at": utc(), "model_version": response.model_version,
     })
+    write_json(Path("results/llm_smoke.json"), {"model": MODEL, "status": "passed",
+                                                  "latency_ms": response.latency_ms, "schema_valid": True})
     print("Gemini accepted the one-candidate structured smoke request.")
+
+
+def run_smoke(data):
+    started = time.monotonic()
+    client = None
+    try:
+        client = Gemini(data / "gemini_quota.sqlite3", run_id="smoke")
+        smoke(client, data)
+    except ProviderError as exc:
+        write_json(Path("results/llm_smoke.json"), {
+            "model": MODEL, "status": exc.code,
+            "latency_ms": round((time.monotonic() - started) * 1000) if client else None,
+            "schema_valid": False if exc.code == "structured_smoke_invalid" else None,
+        })
+        raise
+    finally:
+        quota = client.usage() if client else {
+            "generation_requests": 0, "requests_with_token_usage": 0,
+            "input_tokens": 0, "output_tokens": 0, "total_tokens": 0,
+            "requests_with_total_token_usage": 0,
+        }
+        write_json(Path("results/llm_smoke_quota.json"), quota)
 
 
 def incident(row, case_dir, allow_fetch=False):
@@ -107,9 +137,72 @@ def incident(row, case_dir, allow_fetch=False):
 
 
 def baro_candidates(metrics, injection, dataset):
+    return baro_shortlist(metrics, injection, dataset)[0]
+
+
+def baro_shortlist(metrics, injection, dataset):
     prepared = prepare_metrics(metrics, injection)
-    ranks = service_ranks(baro(prepared, injection, dataset=dataset.lower())["ranks"])
-    return [candidate.entity for candidate in ranks[:5]]
+    result = baro(prepared, injection, dataset=dataset.lower())
+    ranks = service_ranks(result["ranks"])
+    candidates = [candidate.entity for candidate in ranks[:5]]
+    scores = {}
+    for indicator in result["ranks"]:
+        service = to_service(indicator)
+        if service in candidates and service not in scores:
+            scores[service] = result["scores"][indicator]
+    return candidates, scores
+
+
+def score_fusion(candidates, scores, ranking):
+    """Normalize BARO's service scores and the LLM rank score, with a stable tie break."""
+    low, high = min(scores.values()), max(scores.values())
+    if high == low:
+        normalized = {name: 0.5 for name in candidates}
+    else:
+        normalized = {name: (scores[name] - low) / (high - low) for name in candidates}
+    width = max(1, len(candidates) - 1)
+    return sorted(candidates, key=lambda name: (
+        -(normalized[name] + 1 - ranking.index(name) / width) / 2,
+        candidates.index(name),
+    ))
+
+
+def response_key(run_id, seed, variant, packages):
+    return hashlib.sha256(encoded([MODEL, run_id, seed, variant, packages]).encode()).hexdigest()
+
+
+def load_freeze(digest):
+    if not FROZEN_PATH.is_file():
+        raise ValueError("A committed dev freeze is required")
+    actual = FROZEN_PATH.read_bytes().replace(b"\r\n", b"\n")
+    committed = subprocess.run(["git", "show", f"HEAD:{FROZEN_PATH.as_posix()}"],
+                               capture_output=True, check=False)
+    if committed.returncode or committed.stdout.replace(b"\r\n", b"\n") != actual:
+        raise ValueError("Commit the exact frozen configuration before held-out evaluation")
+    freeze = json.loads(actual)
+    dev = Path("results/dev_ablations.json").read_bytes().replace(b"\r\n", b"\n")
+    if (freeze["source"] != digest or freeze["model"] != MODEL
+            or freeze["dev_report_sha256"] != hashlib.sha256(dev).hexdigest()
+            or not json.loads(dev)["complete"] or freeze["method"] not in LIVE_METHODS
+            or not freeze["method"].startswith("M3") or freeze["seed"] != PROTOCOL["heldout_seed"]):
+        raise ValueError("The frozen configuration does not match the complete dev experiment")
+    return freeze
+
+
+def freeze_dev(report_path, report, digest):
+    candidates = sorted(name for name in LIVE_METHODS if name.startswith("M3"))
+    selected = max(candidates, key=lambda name: tuple(
+        report["methods"][name]["aggregate"][metric]["mean"] for metric in ("top1", "top3", "avg5")
+    ))
+    frozen = {"source": digest, "model": MODEL, "method": selected,
+              "seed": PROTOCOL["heldout_seed"], "dev_report_sha256": hashlib.sha256(
+                  report_path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()}
+    if FROZEN_PATH.exists():
+        if json.loads(FROZEN_PATH.read_text(encoding="utf-8")) != frozen:
+            raise ValueError("A different freeze already exists")
+    else:
+        write_json(FROZEN_PATH, frozen)
+    print("Commit research/frozen_config.json before starting the held-out run.")
 
 
 def row_metadata(row, candidates):
@@ -121,7 +214,8 @@ def llm_summary(rows):
     repeats = defaultdict(list)
     for row in rows:
         repeats[row["repetition"]].append(row)
-    by_run = [summarize(run) for _, run in sorted(repeats.items())]
+    by_run = [{"repetition": repetition, "seed": run[0]["seed"], **summarize(run)}
+              for repetition, run in sorted(repeats.items())]
     metrics = {}
     for metric in ("top1", "top3", "avg5", "candidate_recall_at5", "conditional_top1",
                    "conditional_top3"):
@@ -182,6 +276,8 @@ def experiment(args):
     root = args.data / "experiments"
     root.mkdir(parents=True, exist_ok=True)
     split = "test" if args.final else "dev"
+    if args.final and args.run_id not in (None, "test-gemini"):
+        raise ValueError("Held-out work uses only the canonical test-gemini run ID")
     run_id = args.run_id or f"{split}-{args.mode}"
     with closing(sqlite3.connect(root / f"{run_id}.lock.sqlite3", timeout=0)) as lock:
         try:
@@ -196,21 +292,25 @@ def execute_experiment(args, root, run_id, db):
     data = args.data
     splits = json.loads((data / "splits.json").read_text(encoding="utf-8"))
     split = "test" if args.final else "dev"
-    index = pd.read_parquet(data / "cases.parquet").set_index("case")
     budgeted = args.mode == "gemini"
     if args.final and not budgeted:
         raise ValueError("Final benchmark requires the frozen live ablation experiment")
-    client = Gemini(data / "gemini_quota.sqlite3") if budgeted else None
+    client = Gemini(data / "gemini_quota.sqlite3", run_id=run_id) if budgeted else None
     key_binding = check_smoke(client, data) if budgeted else None
     digest = source_digest(data)
-    if args.final:
-        freeze = json.loads((root / "freeze.json").read_text(encoding="utf-8"))
-        if freeze != {"source": digest, "model": MODEL, "dev_complete": True}:
-            raise ValueError("Final run requires a matching, complete frozen dev experiment")
+    freeze = load_freeze(digest) if args.final else None
+    if args.final and Path("results/test_ablations.json").exists():
+        raise ValueError("Held-out evaluation already completed")
+    index = pd.read_parquet(data / "cases.parquet").set_index("case")
+    reuse_dev = budgeted and not args.final
+    deterministic = json.loads(Path("results/dev_deterministic.json").read_text(encoding="utf-8")) if reuse_dev else None
+    if reuse_dev and (not deterministic["complete"] or deterministic["count"] != len(splits["dev"])):
+        raise ValueError("A complete saved deterministic dev comparison is required")
     with db:
         db.execute("CREATE TABLE IF NOT EXISTS config (content TEXT)")
         db.execute("CREATE TABLE IF NOT EXISTS rows (method TEXT, repetition INT, case_id TEXT, "
                    "content TEXT, PRIMARY KEY(method,repetition,case_id))")
+        db.execute("CREATE TABLE IF NOT EXISTS shortlist (case_id TEXT PRIMARY KEY, content TEXT)")
         shape = encoded({"source": digest, "split": split, "model": MODEL if budgeted else None,
                          "key_binding": key_binding})
         previous = db.execute("SELECT content FROM config").fetchone()
@@ -230,17 +330,25 @@ def execute_experiment(args, root, run_id, db):
 
     final_event("start")
     known = set(db.execute("SELECT method, repetition, case_id FROM rows"))
-    repetitions = range(1, (REPETITIONS if args.final else 1) + 1)
+    seeds = [freeze["seed"]] if args.final else PROTOCOL["dev_seeds"]
+    live_variants = [freeze["method"].removesuffix("_fusion")] if args.final else ABLATIONS
+    live_methods = [freeze["method"]] if args.final else LIVE_METHODS
     pause = None
     for case_id, row in index.loc[splits[split]].iterrows():
-        methods = [("B0", 1), ("B1", 1)]
+        methods = [] if reuse_dev else [("B0", 1), ("B1", 1)]
         if budgeted:
-            methods += [(method, rep) for rep in repetitions for method in ABLATIONS]
+            methods += [(variant, rep) for rep in range(1, len(seeds) + 1) for variant in live_variants]
         pending = [(method, rep) for method, rep in methods if (method, rep, case_id) not in known]
         if not pending:
             continue
         metrics, logs, traces = incident(row, data / case_id, allow_fetch=args.final)
-        candidates = baro_candidates(metrics, row.inject_time, row.dataset)
+        shortlist = db.execute("SELECT content FROM shortlist WHERE case_id=?", (case_id,)).fetchone()
+        if shortlist:
+            candidates, baro_scores = json.loads(shortlist[0])
+        else:
+            candidates, baro_scores = baro_shortlist(metrics, row.inject_time, row.dataset)
+            with db:
+                db.execute("INSERT INTO shortlist VALUES (?,?)", (case_id, encoded([candidates, baro_scores])))
         if not candidates:
             raise ValueError("BARO returned an empty candidate set")
         meta = row_metadata(row, candidates)
@@ -248,14 +356,18 @@ def execute_experiment(args, root, run_id, db):
             if method == "B0":
                 checkpoint(method, repetition, case_id, {**meta, "ranking": candidates})
                 continue
+            config = PROTOCOL["configurations"].get(method)
+            signals = config["signals"] if config else ("metrics", "logs", "traces")
             packages = make_packages(candidates, metrics, row.inject_time,
-                                     logs=logs if method != "M1" else None,
-                                     traces=traces if method in {"B1", "M3"} else None)
+                                     logs=logs if "logs" in signals else None,
+                                     traces=traces if "traces" in signals else None)
             if method == "B1":
                 checkpoint(method, repetition, case_id, {**meta, "ranking": fuse(packages)})
                 continue
             try:
-                response = client.generate(packages)
+                seed = seeds[repetition - 1]
+                prompt = SYSTEM_PROMPT + " " + PROTOCOL["prompts"][config["prompt"]]
+                response = client.generate(packages, seed=seed, prompt=prompt)
             except ProviderError as exc:
                 pause = exc.code
                 break
@@ -263,10 +375,18 @@ def execute_experiment(args, root, run_id, db):
             result = validate_response(response.text, candidates, ids)
             telemetry = asdict(response)
             del telemetry["text"]
-            checkpoint(method, repetition, case_id, {
-                **meta, **telemetry, "ranking": list(result.order), "repetition": repetition,
+            raw = {
+                **meta, **telemetry, "ranking": list(result.order), "repetition": repetition, "seed": seed,
+                "response_key": response_key(run_id, seed, method, packages),
+                "baro_scores": baro_scores,
                 "fallback": result.fallback, "citation_valid": result.citation_valid,
-            })
+            }
+            combined = candidates if result.fallback else score_fusion(candidates, baro_scores, list(result.order))
+            # Atomic checkpoint: derived score fusion has no second provider request.
+            with db:
+                for name, order in ((method, raw["ranking"]), (method + "_fusion", combined)):
+                    db.execute("INSERT INTO rows VALUES (?,?,?,?)",
+                               (name, repetition, case_id, encoded({**raw, "ranking": order})))
         if pause:
             break
 
@@ -275,23 +395,39 @@ def execute_experiment(args, root, run_id, db):
         stored[method].append(json.loads(content))
     count = len(splits[split])
     required = {"B0": count, "B1": count}
+    if reuse_dev:
+        required = {}
     if budgeted:
-        required.update({method: count * len(repetitions) for method in ABLATIONS})
+        required.update({method: count * len(seeds) for method in live_methods})
     complete = all(len(stored[method]) == expected for method, expected in required.items())
+    included = {key: rows for key, rows in stored.items() if not args.final or key in required}
     report = {"split": split, "count": count, "complete": complete, "mode": args.mode,
               "model": MODEL if budgeted else None, "required": required, "pause": pause,
-              "methods": {key: (llm_summary(rows) if key in ABLATIONS else
+              "methods": {key: (llm_summary(rows) if key in LIVE_METHODS else
                                 {**summarize(rows), "breakdown": breakdown(rows),
                                  "paired_vs_b0": paired_intervals(rows)})
-                          for key, rows in stored.items()}}
+                          for key, rows in included.items()}}
+    if reuse_dev:
+        report["methods"].update(deterministic["methods"])
+        report["reused_baselines"] = "results/dev_deterministic.json"
+    if budgeted:
+        report["quota"] = client.usage()
+        # Every published statistic is reproducible from per-case rows.
+        write_json(root / f"{run_id}.rows.json", dict(included))
+        write_json(Path("results/llm_progress.json"), report)
     report_path = Path("results") / ("test_ablations.json" if args.final else
                                     "dev_ablations.json" if budgeted else "dev_deterministic.json")
     if complete:
         if args.final:
-            paired = report["methods"]["M3"]["paired_vs_b0"]["top1_delta"]
+            selected = freeze["method"]
+            paired = report["methods"][selected]["paired_vs_b0"]["top1_delta"]
+            report["selected"] = selected
+            report["mcnemar"] = mcnemar(stored[selected])
             report["h1"] = {"supported": paired["estimate"] > 0 and paired["ci95"][0] > 0,
-                            "decision_rule": "M3 paired Top-1 delta and its lower 95% bound above zero"}
-            write_json(Path("results/failure_sample.json"), sample_failures(stored["M3"]))
+                            "decision_rule": "Frozen method paired Top-1 delta and lower 95% bound above zero"}
+            write_json(Path("results/failure_sample.json"), sample_failures(stored[selected]))
+        if budgeted:
+            write_json(Path("results") / f"{split}_live_rows.json", dict(included))
         write_json(root / f"{run_id}.report.json", report)
         write_json(report_path, report)
     else:
@@ -299,7 +435,7 @@ def execute_experiment(args, root, run_id, db):
     if complete and args.freeze:
         if args.final or not budgeted:
             raise ValueError("Freeze is only defined for a complete Gemini dev run")
-        write_json(root / "freeze.json", {"source": digest, "model": MODEL, "dev_complete": True})
+        freeze_dev(report_path, report, digest)
     final_event("complete" if complete else "paused", staged={key: len(rows) for key, rows in stored.items()},
                 pause=pause)
     print(f"{split}: {'complete' if complete else 'paused'}; checkpoint {run_id}")
@@ -320,7 +456,7 @@ def main():
         parser.error("The held-out benchmark requires the explicit --final flag.")
     try:
         if args.smoke:
-            smoke(Gemini(args.data / "gemini_quota.sqlite3"), args.data)
+            run_smoke(args.data)
             return 0
         return experiment(args)
     except ProviderError as exc:

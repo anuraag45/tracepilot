@@ -1,4 +1,4 @@
-from research.evaluation import paired_intervals, summarize
+from research.evaluation import mcnemar, paired_intervals, summarize
 
 
 def test_retrieval_and_conditioning_have_distinct_denominators():
@@ -23,3 +23,15 @@ def test_repeated_calls_are_paired_by_case():
         {"case": "b", "truth": "z", "candidates": ["q"], "ranking": ["q"]},
     ]
     assert paired_intervals(rows, draws=300)["top1_delta"]["estimate"] == 0.25
+
+
+def test_paired_avg5_and_exact_mcnemar():
+    rows = [
+        {"case": "a", "truth": "x", "candidates": ["y", "x"], "ranking": ["x", "y"]},
+        {"case": "b", "truth": "y", "candidates": ["x", "y"], "ranking": ["y", "x"]},
+        {"case": "c", "truth": "x", "candidates": ["x", "y"], "ranking": ["y", "x"]},
+    ]
+    result = mcnemar(rows)
+    assert result["wins"] == 2 and result["losses"] == 1
+    assert result["exact_p_two_sided"] == 1
+    assert abs(paired_intervals(rows, draws=500)["avg5_delta"]["estimate"] - 1 / 15) < 1e-12
