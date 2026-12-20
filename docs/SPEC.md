@@ -43,6 +43,10 @@ Paper baseline inventory: BARO, CausalRCA, CIRCA, EasyRCA, ε-Diagnosis, MicroCa
 
 For B1, combine the B0 ordering and positive anomaly signals with reciprocal-rank fusion. A missing signal contributes no rank, tied evidence scores contribute equally, and B0 order breaks the final tie. Candidate evidence uses one shared service roster and stable identifiers across the ablations. Citations may link to packaged evidence from any shortlisted service. Report provider failure separately from received but invalid responses.
 
+B0 refers to BARO as the baseline selected among the successfully completed methods under the recorded runtime budget. Candidate Recall@5 is measured over the complete case denominator. Report conditional Top-1 and conditional Top-3 only over cases whose annotated service appears in the fixed shortlist. H1 is supported only if the full-evidence M3 mean paired Top-1 delta and the lower bound of its case-bootstrap interval are above zero.
+
+Gemini 3.5 Flash-Lite is configured for a verified Free Tier project with zero paid spend. A successful metadata response is insufficient to authorize generation. A structured-output smoke test must succeed under that configuration before the live benchmark starts. Resume incomplete case/method/repetition tuples with the same named run, and keep interactive response caching out of experimental repetitions. Generation failures caused by exhausted quota pause evaluation. Offline engineering and deterministic experiments continue independently.
+
 ## API
 
 | Method | Path | Purpose |
