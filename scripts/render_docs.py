@@ -46,13 +46,13 @@ def context():
         f"On {effects['n']} dev cases, rule-based fusion showed no measurable benefit. "
         f"Top-1 changed by {effects['top1_net_cases']:+d} case and "
         f"{format_value(paired['top1_delta']['estimate'], 'pp')} "
-        f"(95% paired interval {format_value(paired['top1_delta']['ci95'], 'ci')}). "
+        f"(95% paired interval, n={effects['n']}, {format_value(paired['top1_delta']['ci95'], 'ci')}). "
         f"Top-3 changed by {effects['top3_net_cases']:+d} cases and "
         f"{format_value(paired['top3_delta']['estimate'], 'pp')} "
-        f"(95% paired interval {format_value(paired['top3_delta']['ci95'], 'ci')}). "
+        f"(95% paired interval, n={effects['n']}, {format_value(paired['top3_delta']['ci95'], 'ci')}). "
         f"Candidate Recall@5 changed by {effects['candidate_recall_net_cases']} cases. "
         f"Avg@5 changed by {format_value(paired['avg5_delta']['estimate'], 'pp')} "
-        f"(95% paired interval {format_value(paired['avg5_delta']['ci95'], 'ci')})."
+        f"(95% paired interval, n={effects['n']}, {format_value(paired['avg5_delta']['ci95'], 'ci')})."
     )
     baseline = values["dev_baselines"]
     table = ["| Method | Run outcome | Scored / dev cases | Other recorded outcomes |",
@@ -73,10 +73,19 @@ def context():
         if events:
             table.append(f"- Run `{run['run_id']}`: " + ", ".join(events) + ".")
     canonical["baseline_inventory"] = "\n".join(table)
+    failures = values["failure_analysis"]
+    attempts = failures["attempts"]
+    errors = failures["error_counts"]["503"]
+    canonical["transport"] = (
+        f"The dev checkpoint contains {failures['responses']:,} of {failures['planned']:,} planned responses. "
+        f"HTTP 503 affected {errors} requests ({errors / attempts:.2%}, n={attempts} dev attempts). "
+        f"Retries recovered {failures['recovered_attempts']} failed attempts across all error types. "
+        "This is a request-level snapshot. Failed requests do not count as incorrect rankings."
+    )
     current = values.get("test_ablations")
     canonical["evaluation_state"] = ("The frozen held-out Gemini experiment is complete."
                                      if current and current.get("complete") else
-                                     "The held-out Gemini evaluation is pending. H1 remains untested.")
+                                     "Held-out evaluation: In progress. The run has not started. H1 remains untested.")
     canonical["test_summary"] = "Held-out metrics are pending."
     if current and current.get("complete"):
         rows = []
