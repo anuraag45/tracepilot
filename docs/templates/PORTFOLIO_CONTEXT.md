@@ -15,7 +15,9 @@ The held-out split stays frozen. The published reproduction uses a reserved RE2-
 | BARO (B0) | {{res.dev_deterministic.methods.B0.top1|pct}} | {{res.dev_deterministic.methods.B0.top3|pct}} | {{res.dev_deterministic.methods.B0.avg5|pct}} | {{res.dev_deterministic.methods.B0.candidate_recall_at5|pct}} | {{res.dev_deterministic.methods.B0.conditional_top1|pct}} |
 | Rule-based fusion (B1) | {{res.dev_deterministic.methods.B1.top1|pct}} | {{res.dev_deterministic.methods.B1.top3|pct}} | {{res.dev_deterministic.methods.B1.avg5|pct}} | {{res.dev_deterministic.methods.B1.candidate_recall_at5|pct}} | {{res.dev_deterministic.methods.B1.conditional_top1|pct}} |
 
-On {{res.dev_deterministic.count}} dev cases, B1 changed Top-1 by {{res.dev_deterministic.methods.B1.paired_vs_b0.top1_delta.estimate|pp}} (paired bootstrap interval {{res.dev_deterministic.methods.B1.paired_vs_b0.top1_delta.ci95|ci}}) and Top-3 by {{res.dev_deterministic.methods.B1.paired_vs_b0.top3_delta.estimate|pp}}. This is a deterministic development result. Candidate Recall@5 measures whether re-ranking can reach the annotated service. Conditional Top-1 evaluates the subset with that service present.
+{{res.document_data.dev_interpretation}} Candidate Recall@5 measures whether re-ranking can reach the annotated service. Conditional Top-1 evaluates the subset with that service present.
+
+{{res.document_data.baseline_inventory}}
 
 {{res.document_data.evaluation_state}} No live conclusions about cost, latency, citation validity, or evidence ablations follow from the deterministic results.
 
@@ -34,5 +36,5 @@ The following captures come from a real local Docker Compose replay.
 - The benchmark contains injected incidents. Generalization to operational incidents is unmeasured.
 - Fault injection time is supplied. Trace availability differs by system.
 - BARO's shortlist imposes an upper bound on re-ranking. A valid citation ID does not verify entailment.
-- Free-tier quota and confirmed project access govern live evaluation. The local workspace has a single trust boundary with no user accounts.
+- The small development set and a single planned free-tier LLM limit the study. Free-tier quota and confirmed project access govern live evaluation. The local workspace has a single trust boundary with no user accounts.
 - Final academic formatting, identity details and signatures are supplied by the university and student. [Human checklist](docs/HUMAN_TODO.md)

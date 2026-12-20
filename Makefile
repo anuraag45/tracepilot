@@ -71,6 +71,7 @@ render: figures
 
 check:
 	"$(PYTHON)" -m scripts.consistency_check
+	"$(PYTHON)" -m scripts.dev_effects --check
 	"$(PYTHON)" -m scripts.secret_gate
 
 up:

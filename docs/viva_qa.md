@@ -16,7 +16,7 @@
 14. **What does Avg@5 measure?** It averages service hit rates from the first cutoff through the shortlist cutoff.
 15. **How are metric anomalies measured?** Compare post-injection deviations with a robust pre-injection reference and retain large deviations, direction, and onset.
 16. **How is B1 computed?** Combine the baseline order with positive metric, log and trace ranks using reciprocal-rank fusion.
-17. **What was the offline comparison?** On dev, BARO Top-1 was {{res.dev_deterministic.methods.B0.top1|pct}} and B1 was {{res.dev_deterministic.methods.B1.top1|pct}}. B1’s Top-3 was lower.
+17. **What was the offline comparison?** On dev, BARO Top-1 was {{res.dev_deterministic.methods.B0.top1|pct}} and B1 was {{res.dev_deterministic.methods.B1.top1|pct}}. {{res.document_data.dev_interpretation}}
 18. **Why retain the Top-3 loss?** It shows that promoting some correct cases to the top can coincide with dropping other correct cases below a cutoff.
 19. **How is uncertainty estimated?** Resample cases and preserve paired outcomes within each case. Independent repetitions are averaged within case before resampling.
 20. **How are ablations defined?** M1 receives metrics. M2 adds logs. M3 adds trace and topology observations without changing the candidate roster.

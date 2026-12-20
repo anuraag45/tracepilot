@@ -40,6 +40,39 @@ def context():
     values = {path.stem: read_json(path) for path in Path("results").glob("*.json")}
     canonical = spec_values()
     canonical["env_names"] = ", ".join(f"`{key}`" for key in settings())
+    effects = values["dev_effects"]
+    paired = effects["paired"]
+    canonical["dev_interpretation"] = (
+        f"On {effects['n']} dev cases, rule-based fusion showed no measurable benefit. "
+        f"Top-1 changed by {effects['top1_net_cases']:+d} case and "
+        f"{format_value(paired['top1_delta']['estimate'], 'pp')} "
+        f"(95% paired interval {format_value(paired['top1_delta']['ci95'], 'ci')}). "
+        f"Top-3 changed by {effects['top3_net_cases']:+d} cases and "
+        f"{format_value(paired['top3_delta']['estimate'], 'pp')} "
+        f"(95% paired interval {format_value(paired['top3_delta']['ci95'], 'ci')}). "
+        f"Candidate Recall@5 changed by {effects['candidate_recall_net_cases']} cases. "
+        f"Avg@5 changed by {format_value(paired['avg5_delta']['estimate'], 'pp')} "
+        f"(95% paired interval {format_value(paired['avg5_delta']['ci95'], 'ci')})."
+    )
+    baseline = values["dev_baselines"]
+    table = ["| Method | Run outcome | Scored / dev cases | Other recorded outcomes |",
+             "| --- | --- | ---: | --- |"]
+    for name, info in baseline["methods"].items():
+        other = ", ".join(f"{key}: {count}" for key, count in info["outcomes"].items() if key != "ok")
+        state = "unavailable" if info["outcomes"].get("unavailable") else info["process"]
+        table.append(f"| {name} | {state} | {info['coverage']} / {baseline['count']} | {other or '—'} |")
+    table.append("")
+    table.append("Earlier run outcomes with recorded errors or unavailability:")
+    for path in sorted(Path("results/baseline_runs").glob("*.json")):
+        run = read_json(path)
+        events = []
+        for name, info in run["methods"].items():
+            for key, count in info["outcomes"].items():
+                if key in {"error", "unavailable"}:
+                    events.append(f"{name}: {key} ({count})")
+        if events:
+            table.append(f"- Run `{run['run_id']}`: " + ", ".join(events) + ".")
+    canonical["baseline_inventory"] = "\n".join(table)
     current = values.get("test_ablations")
     canonical["evaluation_state"] = ("The frozen held-out Gemini experiment is complete."
                                      if current and current.get("complete") else
@@ -51,7 +84,20 @@ def context():
             metrics = item.get("aggregate", {})
             first = metrics.get("top1", {}).get("mean", item.get("top1"))
             third = metrics.get("top3", {}).get("mean", item.get("top3"))
-            rows.append(f"- {name}: Top-1 {format_value(first, 'pct')}, Top-3 {format_value(third, 'pct')}.")
+            n = current["count"]
+            fifth = metrics.get("avg5", {}).get("mean", item.get("avg5"))
+            rows.append(f"- {name}: Top-1 {format_value(first, 'pct')} (n={n}), "
+                        f"Top-3 {format_value(third, 'pct')} (n={n}), "
+                        f"Avg@5 {format_value(fifth, 'pct')} (n={n}).")
+        paired = current["methods"][current["selected"]]["paired_vs_b0"]
+        for metric in ("top1", "top3", "avg5"):
+            delta = paired[metric + "_delta"]
+            rows.append(f"- Paired {metric} effect (n={current['count']}): "
+                        f"{format_value(delta['estimate'], 'pp')}, "
+                        f"95% CI {format_value(delta['ci95'], 'ci')}.")
+        test = current["mcnemar"]
+        rows.append(f"- Exact McNemar (n={test['n']}): p={test['exact_p_two_sided']:.6g}, "
+                    f"wins={test['wins']}, losses={test['losses']}.")
         canonical["test_summary"] = "\n".join(rows)
     values["document_data"] = canonical
     return values
@@ -72,9 +118,23 @@ def format_value(value, conversion):
 def render(source, values):
     def replace(match):
         value = values
-        for part in match[1].split("."):
+        parents = []
+        parts = match[1].split(".")
+        for part in parts:
+            parents.append(value)
             value = value[part]
-        return format_value(value, match[2])
+        formatted = format_value(value, match[2])
+        if match[2] == "pct" and value is not None:
+            if parts[0] == "coverage":
+                return f"{formatted} (n={values['coverage']['lines_valid']} lines)"
+            field = "conditional_n" if parts[-1].startswith("conditional_") else "n"
+            n = next((parent[field] for parent in reversed(parents) if field in parent), None)
+            if n is None:
+                n = next((parent["count"] for parent in reversed(parents) if "count" in parent), None)
+            if n is None:
+                raise ValueError(f"No denominator for percentage {match[1]}")
+            return f"{formatted} (n={n})"
+        return formatted
 
     result = TOKEN.sub(replace, source)
     if "{{" in result or "}}" in result:

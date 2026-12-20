@@ -1,7 +1,7 @@
 # TracePilot status
 
-**Phase:** P6 offline audit completed with P2 live work pending
-**State:** Offline deliverables verified. P2 live study paused at the smoke gate.
+**Phase:** P6 repeat offline audit with P2 live work pending
+**State:** Smoke preflight blocked. Offline protocol and documentation updated.
 
 ## Blocker
 
@@ -21,12 +21,14 @@ Gemini 3.5 Flash-Lite remains the configured target. The current smoke preflight
 - [x] Implement and test offline evidence packaging, evidence-citation validation, and rule-based fusion. Replay one dev case using its archived B0 ranking and all available telemetry.
 - [x] Implement and verify Gemini routing, zero-paid gating, local quota persistence, interactive caching, and independent benchmark repetitions with provider fixtures.
 - [x] Measure deterministic development performance and paired intervals. Record Candidate Recall@5 and conditional ranking accuracy.
+- [x] Pre-register prompt variants, repetition seeds, score fusion, dev selection, and single held-out configuration. The implementation uses quota-limited checkpoints, paired intervals, and exact McNemar. No live rankings have been received.
+- [x] Verify the ignored credential path and scan historical Git objects and outputs. The scan found no Gemini-shaped strings or history matches; six key-like matches occur in installed dependencies and are documented in the redacted scan report.
 - [ ] Complete the live structured-output smoke, development ablation and experiment freeze.
 - [ ] Run the held-out experiment with repeated calls, comparisons, subgroup analyses and failure taxonomy.
 - [x] P3 application and offline replays verified in Compose and Playwright.
 - [x] P4 local lint, type-check, container builds, Python tests, coverage, and production npm dependency audit. GitHub Actions workflow configured.
 - [x] P5 render the academic package with measured reproduction and development values, pending live sections clearly labeled.
-- [x] P6 repeat setup, startup, baseline reproduction, tests, rendering, consistency and browser smoke from an isolated checkout. Exercise a valid ZIP upload through the real local stack. Record the checks in `results/clean_checkout_audit.json`.
+- [ ] Repeat the isolated-checkout audit after the latest protocol and document changes. The previous offline audit is preserved.
 - [ ] Create the release tag only after the held-out evaluation and final academic results clear their gates.
 
 ## Gates

@@ -26,7 +26,7 @@ def main():
         axis = axes[index]
         bars = axis.bar(["BARO", "Rule-based"], [methods[key][name] for key in ("B0", "B1")],
                         color=["#2c5778", "#287e9a"])
-        axis.bar_label(bars, labels=[f"{bar.get_height():.1%}" for bar in bars], padding=3)
+        axis.bar_label(bars, labels=[f"{bar.get_height():.1%}\n(n={dev['count']})" for bar in bars], padding=3)
         axis.set_ylim(0, 1.15)
         axis.yaxis.set_major_formatter(PercentFormatter(1))
         delta = methods["B1"]["paired_vs_b0"][name + "_delta"]
@@ -43,7 +43,8 @@ def main():
               for fault in faults]
     fig, axis = plt.subplots(figsize=(5.8, 4.1))
     scale = axis.imshow(matrix, cmap="Blues", vmin=0, vmax=1, aspect="auto")
-    axis.set(xticks=[0, 1], xticklabels=["BARO", "Rule-based"], yticks=range(len(faults)), yticklabels=faults,
+    labels = [f"{fault} (n={methods['B0']['breakdown']['fault'][fault]['n']})" for fault in faults]
+    axis.set(xticks=[0, 1], xticklabels=["BARO", "Rule-based"], yticks=range(len(faults)), yticklabels=labels,
              title="Development Top-1 by fault")
     for y, row in enumerate(matrix):
         for x, score in enumerate(row):

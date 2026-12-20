@@ -9,7 +9,9 @@ On the reserved reproduction subset of {{res.g0_reproduction.count}} cases, BARO
 | BARO (B0) | {{res.dev_deterministic.methods.B0.top1|pct}} | {{res.dev_deterministic.methods.B0.top3|pct}} | {{res.dev_deterministic.methods.B0.avg5|pct}} | {{res.dev_deterministic.methods.B0.candidate_recall_at5|pct}} | {{res.dev_deterministic.methods.B0.conditional_top1|pct}} |
 | Rule-based fusion (B1) | {{res.dev_deterministic.methods.B1.top1|pct}} | {{res.dev_deterministic.methods.B1.top3|pct}} | {{res.dev_deterministic.methods.B1.avg5|pct}} | {{res.dev_deterministic.methods.B1.candidate_recall_at5|pct}} | {{res.dev_deterministic.methods.B1.conditional_top1|pct}} |
 
-On {{res.dev_deterministic.count}} dev cases, B1 changed Top-1 by {{res.dev_deterministic.methods.B1.paired_vs_b0.top1_delta.estimate|pp}} (paired bootstrap interval {{res.dev_deterministic.methods.B1.paired_vs_b0.top1_delta.ci95|ci}}) and Top-3 by {{res.dev_deterministic.methods.B1.paired_vs_b0.top3_delta.estimate|pp}}. This is a deterministic development result. The common candidate recall across B0 and B1 reflects the experiment design. Conditional accuracy isolates cases where the candidate set permits a correct answer. Confidence intervals describe paired variation over the observed cases.
+{{res.document_data.dev_interpretation}} The common candidate recall across B0 and B1 reflects the experiment design. Conditional accuracy isolates cases where the candidate set permits a correct answer. Confidence intervals describe paired variation over the observed cases.
+
+{{res.document_data.baseline_inventory}}
 
 {{res.document_data.evaluation_state}}
 
