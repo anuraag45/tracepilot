@@ -5,4 +5,5 @@
 !/data/splits.json
 /dist/
 /.venv/
+/.venv-*/
 __pycache__/

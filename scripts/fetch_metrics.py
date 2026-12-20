@@ -2,6 +2,7 @@
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
+import json
 from pathlib import Path
 import shutil
 from urllib.request import urlopen
@@ -29,13 +30,18 @@ def fetch(root: Path, relative: str) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, default=Path("data"))
-    parser.add_argument("--g0", action="store_true")
+    selection = parser.add_mutually_exclusive_group(required=True)
+    selection.add_argument("--g0", action="store_true")
+    selection.add_argument("--dev", action="store_true")
     args = parser.parse_args()
     fetch(args.data, "cases.parquet")
     index = pd.read_parquet(args.data / "cases.parquet")
     selected = index[index.suite == "RE2"]
     if args.g0:
         selected = selected[(selected.dataset == "RE2-TT") & (selected.fault == "cpu")]
+    else:
+        splits = json.loads((args.data / "splits.json").read_text(encoding="utf-8"))
+        selected = selected[selected.case.isin(splits["dev"])]
     files = [f"{case}/metrics.parquet" for case in sorted(selected.case)]
     with ThreadPoolExecutor(max_workers=8) as pool:
         list(pool.map(lambda name: fetch(args.data, name), files))

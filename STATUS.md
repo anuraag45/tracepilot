@@ -15,7 +15,9 @@ The supplied Gemini key authenticated a model metadata lookup. Google returned 4
 - [x] Verify RCAEval README, paper, and dataset metadata. Record license notes and choose the primary subset.
 - [x] Add the Makefile and CI skeleton.
 - [x] Reproduce BARO on the RE2-TT CPU stratum and record the measured and published numbers.
-- [ ] P1 harness and dev baselines.
+- [x] Freeze and commit the stratified split before baseline fitting and LLM work.
+- [x] Implement the timeout-isolated dev harness and download dev logs and traces.
+- [ ] Complete the dev baseline run and select B0.
 - [ ] P2 methods, ablations and final evaluation.
 - [ ] P3 application and demo.
 - [ ] P4 hardening.
@@ -26,5 +28,5 @@ The supplied Gemini key authenticated a model metadata lookup. Google returned 4
 
 G0 passed. See `results/g0_reproduction.json`. The service-level scores match the paper's rounded values. G1–G5 pending. No final benchmark or release tag exists.
 
-**Last command:** `python -m research.reproduce` with the pinned upstream RCAEval checkout.
+**Last command:** `python -m research.bench --timeout 120 --jobs 6 --rcd-python <workspace-local Python 3.8>` with the pinned upstream checkout. The run is in progress.
 **Resume:** Read this file and `docs/SPEC.md`, then continue P1. The workspace-local upstream clone and Python environments live under the chat workspace's `work/`.
