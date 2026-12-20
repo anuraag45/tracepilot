@@ -41,6 +41,8 @@ Paper baseline inventory: BARO, CausalRCA, CIRCA, EasyRCA, ε-Diagnosis, MicroCa
 - Use RCAEval metrics and additionally report Top-1, Top-3 and Avg@5 if missing. Report three final LLM repetitions with mean and standard deviation, paired comparisons with B0, 95% bootstrap confidence intervals with 10,000 resamples, and results by system and fault type. Also report cost per case, latency, invalid-output rate and citation-validity rate.
 - Sample 30 failures by strata for taxonomy review, with any sample-size limitation stated. Label the taxonomy “agent-proposed, human review pending”.
 
+For B1, combine the B0 ordering and positive anomaly signals with reciprocal-rank fusion. A missing signal contributes no rank, tied evidence scores contribute equally, and B0 order breaks the final tie. Candidate evidence uses one shared service roster and stable identifiers across the ablations. Citations may link to packaged evidence from any shortlisted service. Report provider failure separately from received but invalid responses.
+
 ## API
 
 | Method | Path | Purpose |
