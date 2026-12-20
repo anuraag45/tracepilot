@@ -1,20 +1,20 @@
 # TracePilot status
 
-**Phase:** P0 setup and verification
-**State:** Blocked
+**Phase:** P1 harness and baselines
+**State:** In progress
 
-## Blocker
+## Upcoming dependency
 
-`LLM_API_KEY` is absent from the process environment, and this new repository has no private `.env`. The master prompt explicitly treats a missing credential as a hard blocker. `LLM_PROVIDER=none` is the example default for offline use and cannot produce the measured LLM results. Configure `LLM_PROVIDER`, `LLM_MODEL`, `LLM_API_KEY`, and the approved `LLM_BUDGET_USD` privately in `.env` or in the environment used to run TracePilot.
+The supplied Gemini key authenticated a model metadata lookup. Google returned 404 for the requested structured-text model identifier `gemini-3.8-flash-lite`, and 200 for the speech model `gemini-3.8-flash-lite-tts` and the structured-text alternative `gemini-3.5-flash-lite`. No generation request was made. Live experiments require a usable text model, a private key configuration, and an approved positive spend cap or confirmed free-tier project.
 
 ## Checklist
 
 - [x] Inspect the workspace and check credential presence without displaying credential values.
 - [x] Initialize Git and add the status, specification, decisions log, and LLM configuration example.
-- [ ] Confirm toolchain, disk, RAM, and access to upstream sources.
-- [ ] Verify RCAEval README, paper, and dataset metadata. Record license notes and choose the primary subset.
-- [ ] Add the Makefile and CI skeleton.
-- [ ] Reproduce one baseline on a small subset and record the measured and published numbers with scope and discrepancy.
+- [x] Confirm toolchain, available disk, runtime memory allowance, and access to upstream sources. Native GNU Make is unavailable in the agent environment.
+- [x] Verify RCAEval README, paper, and dataset metadata. Record license notes and choose the primary subset.
+- [x] Add the Makefile and CI skeleton.
+- [x] Reproduce BARO on the RE2-TT CPU stratum and record the measured and published numbers.
 - [ ] P1 harness and dev baselines.
 - [ ] P2 methods, ablations and final evaluation.
 - [ ] P3 application and demo.
@@ -24,7 +24,7 @@
 
 ## Gates
 
-G0–G5 pending. No benchmark ran and no release tag was created.
+G0 passed. See `results/g0_reproduction.json`. The service-level scores match the paper's rounded values. G1–G5 pending. No final benchmark or release tag exists.
 
-**Last command:** `git status --short --branch` from the repository.
-**Resume:** Read this file and `docs/SPEC.md`, check that the credential is available without printing it, and continue P0 upstream and environment verification. Do not enter P1 before G0 passes.
+**Last command:** `python -m research.reproduce` with the pinned upstream RCAEval checkout.
+**Resume:** Read this file and `docs/SPEC.md`, then continue P1. The workspace-local upstream clone and Python environments live under the chat workspace's `work/`.

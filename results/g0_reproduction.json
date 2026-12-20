@@ -1,0 +1,25 @@
+{
+  "dataset": "RE2-TT",
+  "fault": "cpu",
+  "method": "BARO",
+  "scope": "P0 reproduction only; not a dev selection or final test result",
+  "count": 15,
+  "window_minutes": 20,
+  "upstream_commit": "3c3e25f3f50a511beb777117b63ead4acb8fdf5a",
+  "published_source": "https://arxiv.org/html/2412.17015v5#S3.T6",
+  "published_table_6": {
+    "top1": 0.47,
+    "top3": 0.8,
+    "avg5": 0.72
+  },
+  "measured": {
+    "top1": 0.4666666666666667,
+    "top3": 0.8,
+    "avg5": 0.72
+  },
+  "difference_at_published_precision": {
+    "top1": 0.0,
+    "top3": 0.0,
+    "avg5": 0.0
+  }
+}
