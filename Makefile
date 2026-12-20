@@ -82,3 +82,7 @@ down:
 
 smoke:
 	npm --prefix app/web run smoke
+
+.PHONY: static-replay
+static-replay:
+	$(PYTHON) -m scripts.static_replay

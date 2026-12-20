@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TracePilot · Incident replay</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1120px;padding:26px;background:#f2f5f6;color:#12293c;font:16px/1.5 system-ui}
+header,main,.row{display:flex;gap:18px;align-items:center;justify-content:space-between}header{border-bottom:1px solid #ccd7dd;padding-bottom:20px}strong{font-size:22px;letter-spacing:-1px}small{font:600 12px monospace;color:#00695f;letter-spacing:1px}select,button,article,section{border:1px solid #d7e0e5;border-radius:10px;background:white;padding:14px;color:inherit;font:inherit}select{max-width:100%}h1{font-size:clamp(26px,4vw,42px);letter-spacing:-1.5px;margin:26px 0 4px}h2{font-size:19px;margin:0 0 12px}p{color:#536679;margin:6px 0 20px}section{margin:20px 0;padding:22px}main{align-items:stretch}article{flex:1;min-width:0;padding:22px}button{cursor:pointer;display:flex;width:100%;justify-content:space-between;margin-top:9px;gap:8px;overflow-wrap:anywhere;text-align:left}button[aria-pressed=true]{background:#10374a;color:white}button span{opacity:.8;font-size:13px;white-space:nowrap}svg{width:100%;height:155px;background:repeating-linear-gradient(#e6edef 0 1px,transparent 1px 38px)}#details div{border-top:1px solid #ddd;padding:12px 0;overflow-wrap:anywhere}#details small{display:block;margin-bottom:6px}footer{font-size:14px;margin:24px 0;color:#536679}a{color:#00695f}@media(max-width:720px){header,main,.row{display:block}article,select{margin-top:12px}body{padding:14px}}
+</style>
+<header><strong>TracePilot</strong> <small>OFFLINE REPLAY · DEV</small><select aria-label="Incident"></select></header>
+<h1>Incident replay</h1><p>Inspect a recorded RCAEval case. Rankings use rule-based fusion of telemetry from the BARO shortlist.</p>
+<section><div class="row"><h2 id="metric"></h2><small>VERTICAL LINE · FAULT INJECTION</small></div>
+<svg viewBox="0 0 900 155" preserveAspectRatio="none" role="img" aria-label="Recorded metric over time"><polyline fill="none" stroke="#00796e" stroke-width="3"/><line y1="0" y2="155" stroke="#ca5a1c" stroke-width="2" stroke-dasharray="6 4"/></svg>
+<div class="row" id="range"></div></section>
+<main><article><h2>Ranked services</h2><p>Select a service to inspect its evidence.</p><nav></nav></article>
+<article aria-live="polite"><h2 id="service"></h2><div id="details"></div></article></main>
+<footer>Recorded development cases only. No uploads or model calls. <a href="https://github.com/anuraag45/tracepilot">Source and evaluation</a></footer>
+<script>
+const cases=/*REPLAYS*/[], $=s=>document.querySelector(s), picker=$('select');
+const node=(tag,text)=>Object.assign(document.createElement(tag),{textContent:text});
+cases.forEach(c=>picker.add(new Option(c.name)));
+function show(){
+ const {timeline:t,candidates,packages,ordering}=cases[picker.selectedIndex].payload;
+ const pts=t.points, vs=pts.map(p=>p.value), low=Math.min(...vs),high=Math.max(...vs);
+ const x=time=>900*(time-pts[0].time)/(pts.at(-1).time-pts[0].time);
+ $('#metric').textContent=t.metric;
+ $('polyline').setAttribute('points',pts.map(p=>[x(p.time),148-140*(p.value-low)/(high-low||1)].join(',')).join(' '));
+ for(const attr of ['x1','x2'])$('line').setAttribute(attr,x(t.injection));
+ $('#range').replaceChildren(...[pts[0],pts.at(-1)].map(p=>node('small',(p.time-t.injection)+' s')),node('small','Range '+low+' – '+high));
+ $('nav').replaceChildren();
+ ordering.forEach((service,i)=>{
+  const b=node('button',(i+1)+'. '+service);
+  b.append(node('span','BARO #'+(candidates.indexOf(service)+1)));
+  b.onclick=()=>{
+   document.querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',el===b));
+   $('#service').textContent=service;
+   $('#details').replaceChildren(...packages.find(p=>p.service===service).evidence.map(({id,kind,...fields})=>{
+    const block=node('div','');block.append(node('small',kind.toUpperCase()+' · '+id));
+    for(const [key,v] of Object.entries(fields)){
+     const value=Array.isArray(v)?v.join(', ')||'None':v;
+     block.append(node('bdi',key.replaceAll('_',' ')+': '+value),node('br',''));
+    }return block;
+   }));
+  };$('nav').append(b);
+ });$('button').click();
+}
+picker.onchange=show;show();
+</script></html>
