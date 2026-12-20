@@ -1,11 +1,23 @@
 # TracePilot status
 
 **Phase:** P2 live development evaluation, offline audit retained
-**State:** Structured Gemini smoke passed. Development run paused at its configured daily request limit.
+**State:** Structured Gemini smoke passed. Development checkpoint ready to resume with corrected limits.
 
 ## Blocker
 
 The user confirmed Free Tier, and the supplied replacement credential was saved privately in the ignored `.env`. Structured smoke generation succeeded using Gemini 3.5 Flash-Lite. See `results/llm_smoke.json` and `results/llm_smoke_quota.json`. The development run paused cleanly with `local_daily_quota`. It completed 18 generation responses over 19 generation attempts, including one transient HTTP 503. With the smoke attempt, the configured 20-request rolling daily limit was reached. See `results/llm_progress.json` and the redacted raw checkpoint and request ledger in `results/live_checkpoints/`. The old credential's revocation could not be performed because authenticated Google account management is unavailable in this environment.
+
+## Fixed protocol and quota correction
+
+The prompts below are unchanged from the committed preregistration in `research/protocol.json` and were fixed before receiving any dev responses:
+
+- P1 uses the base instruction in `research/evidence.py`, with no appended variant instruction.
+- P2 appends “Prioritize observations temporally aligned with the incident, and distinguish likely initiating services from propagated symptoms.”
+- P3 appends “Compare each candidate against the others. Prefer convergent independent evidence; treat missing telemetry as unknown and avoid unsupported causal claims.”
+
+Dev repeats use seeds 42, 137 and 2027. M1/M2/M3 use P1 with successive evidence modalities; M3P2 and M3P3 use all signals with their respective variants. Fusion is derived only from each saved response and BARO service scores. No prompts or selection criteria were changed.
+
+The AI Studio limits reported by the user are 15 RPM, 250,000 TPM, and 500 RPD. The local safety margin is 12 RPM, 200,000 TPM and 450 RPD. Daily accounting assumes midnight Pacific in America/Los_Angeles, including daylight saving transitions, consistent with [Google's rate-limit documentation](https://ai.google.dev/gemini-api/docs/rate-limits). All generation attempts, including failures and retries, count. The existing request ledger and raw response checkpoint are preserved.
 
 ## Checklist
 
@@ -36,5 +48,5 @@ The user confirmed Free Tier, and the supplied replacement credential was saved 
 
 G0 and G1 remain passed. G2 is open: the structured generation smoke passed, but the dev ablations, committed freeze and held-out experiment are incomplete. G3 passed with the offline app and report flow. G4 checks passed locally, with hosted CI still unverified. G5 rendered and verified against available results; live findings and human inputs remain pending. The repeated clean-checkout offline rehearsal passed. The release tag is withheld.
 
-**Last command:** `python -m research.experiments --mode gemini --freeze --run-id dev-gemini` (paused at local daily quota).
-**Resume:** Read this file and `docs/SPEC.md`. Resume the same protected dev run identifier when the rolling request ledger permits more calls. Do not begin held-out until dev is complete and the selected configuration is committed.
+**Last command:** Verified the transport-only checkpoint migration; all original live ranking rows and their response identities are unchanged. See `results/live_checkpoints/dev-gemini-quota-migration.json`.
+**Resume:** Read this file and `docs/SPEC.md`. Resume the same protected dev run identifier under the corrected Pacific-day limit. Do not begin held-out until dev is complete and the selected configuration is committed.

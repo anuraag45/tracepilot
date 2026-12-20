@@ -12,10 +12,13 @@ import sqlite3
 import time
 from urllib.error import HTTPError, URLError
 from urllib.request import HTTPRedirectHandler, Request, build_opener
+from zoneinfo import ZoneInfo
 
 from research.evidence import SYSTEM_PROMPT
 
 MODEL = "gemini-3.5-flash-lite"
+PACIFIC = ZoneInfo("America/Los_Angeles")
+MAX_RPM, MAX_TPM, MAX_RPD = 12, 200_000, 450
 BASE = "https://generativelanguage.googleapis.com/v1beta"
 SCHEMA = {
     "type": "object", "required": ["ranking"], "properties": {
@@ -77,15 +80,17 @@ class Gemini:
         if config.get("LLM_BUDGET_USD") != "0" or config.get("GEMINI_FREE_TIER_ONLY") != "true":
             raise ProviderError("free_tier_project_unconfirmed")
         try:
-            self.rpm = int(config.get("GEMINI_REQUESTS_PER_MINUTE") or 3)
-            self.rpd = int(config.get("GEMINI_REQUESTS_PER_DAY") or 20)
-            self.tpm = int(config.get("GEMINI_TOKENS_PER_MINUTE") or 30_000)
+            self.rpm = int(config.get("GEMINI_REQUESTS_PER_MINUTE") or MAX_RPM)
+            self.rpd = int(config.get("GEMINI_REQUESTS_PER_DAY") or MAX_RPD)
+            self.tpm = int(config.get("GEMINI_TOKENS_PER_MINUTE") or MAX_TPM)
         except ValueError:
             raise ProviderError("invalid_local_rate_limit") from None
         if 0 in (self.rpm, self.rpd, self.tpm):
             raise ProviderError("local_quota_zero")
         if min(self.rpm, self.rpd, self.tpm) < 1:
             raise ProviderError("invalid_local_rate_limit")
+        if self.rpm > MAX_RPM or self.tpm > MAX_TPM or self.rpd > MAX_RPD:
+            raise ProviderError("local_rate_limit_exceeds_safety_cap")
         self.run_id = run_id
         self.path = Path(quota_db)
         self.path.parent.mkdir(parents=True, exist_ok=True)
@@ -116,7 +121,9 @@ class Gemini:
                 cooldown = db.execute("SELECT until FROM cooldown WHERE id=1").fetchone()
                 if cooldown and cooldown[0] > now:
                     raise ProviderError("provider_quota_paused")
-                if db.execute("SELECT count(*) FROM attempts WHERE at > ?", (now - 86400,)).fetchone()[0] >= self.rpd:
+                day_start = datetime.fromtimestamp(now, PACIFIC).replace(
+                    hour=0, minute=0, second=0, microsecond=0).timestamp()
+                if db.execute("SELECT count(*) FROM attempts WHERE at >= ?", (day_start,)).fetchone()[0] >= self.rpd:
                     raise ProviderError("local_daily_quota")
                 last = db.execute("SELECT max(at) FROM attempts").fetchone()[0]
                 wait = 0 if last is None else max(0, last + 60 / self.rpm - now)

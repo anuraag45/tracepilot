@@ -1,0 +1,9 @@
+{
+  "previous_commit": "36b490ae1a546702141de14682902dca137a0078",
+  "previous_source_digest": "5167788d7d504766e7ffddc0ff85a35abd12d92ff7cb4bfdc4f0f28863fb5619",
+  "new_source_digest": "f4e0e6222c395389e94f65e05a1ac36a4a6915c0ccff886c24ff1b689d87f117",
+  "preserved_rankings": 36,
+  "preserved_generation_responses": 18,
+  "rows_sha256": "6f7f5987c77853be388e541310be7b21753fbeb7026c7c066a1334f2a5191dec",
+  "reason": "Quota-only transport scheduling correction; inputs, prompts, seeds and method code unchanged."
+}

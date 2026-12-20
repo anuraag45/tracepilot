@@ -1,10 +1,11 @@
+from datetime import datetime
 from io import BytesIO
 import json
 from urllib.error import HTTPError
 
 import pytest
 
-from research.gemini import Gemini, MODEL, ProviderError
+from research.gemini import Gemini, MODEL, PACIFIC, ProviderError
 from research.ranking import validate_response
 
 
@@ -113,3 +114,26 @@ def test_zero_quota_fails_before_any_request(tmp_path):
     config["GEMINI_TOKENS_PER_MINUTE"] = "0"
     with pytest.raises(ProviderError, match="local_quota_zero"):
         Gemini(tmp_path / "quota", config, opener=Fixture())
+
+
+@pytest.mark.parametrize("month,day", [(1, 12), (7, 12)])
+def test_daily_reset_at_pacific_midnight_keeps_failed_attempts(tmp_path, month, day):
+    clock = Clock()
+    clock.now = datetime(2027, month, day, 23, 59, 0, tzinfo=PACIFIC).timestamp()
+    client = Gemini(tmp_path / "quota", configuration(), clock=clock, sleep=clock.sleep)
+    first = client.reserve(100)
+    client.record(first, "gemini_http_503")
+    second = client.reserve(100)
+    client.record(second, "ok")
+    with pytest.raises(ProviderError, match="local_daily_quota"):
+        client.reserve(100)
+    clock.now = datetime(2027, month, day + 1, 0, 0, 0, tzinfo=PACIFIC).timestamp()
+    client.reserve(100)
+    assert client.usage()["generation_requests"] == 3
+
+
+def test_limit_above_safety_margin_fails(tmp_path):
+    config = configuration()
+    config["GEMINI_REQUESTS_PER_DAY"] = "451"
+    with pytest.raises(ProviderError, match="exceeds_safety_cap"):
+        Gemini(tmp_path / "quota", config)
