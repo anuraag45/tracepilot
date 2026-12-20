@@ -1,0 +1,7 @@
+{
+  "old_source": "f4e0e6222c395389e94f65e05a1ac36a4a6915c0ccff886c24ff1b689d87f117",
+  "new_source": "260e6ed1ba8ab0d3ddc0920e3a6b6e7b83d35dec1854c8fe41238a24ad02b89f",
+  "unchanged_rows": 802,
+  "rows_sha256": "cc24e1b694a5dd5671abf86db8ccb05651ef168c948ec6ce98b5ee0607739595",
+  "reason": "Breadth-first remaining queue and freeze metadata only"
+}
