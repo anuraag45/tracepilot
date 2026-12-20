@@ -1,11 +1,11 @@
 # TracePilot status
 
-**Phase:** P6 repeat offline audit completed with P2 live work pending
-**State:** Offline audit clean. Live smoke preflight blocked.
+**Phase:** P2 live development evaluation, offline audit retained
+**State:** Structured Gemini smoke passed. Development ablations in progress.
 
 ## Blocker
 
-Gemini 3.5 Flash-Lite remains the configured target. The current smoke preflight returned `missing_private_key`: the repository's ignored private `.env` is absent and no process credential is available. Free Tier status also remains unconfirmed. `results/llm_smoke.json` records the exact local error, with latency and schema validity unavailable. No provider generation or quota consumption occurred. Before resuming, provide the private configuration on disk and verify the project's Free Tier status and active quotas. No alternate model is authorized.
+The user confirmed Free Tier, and the supplied replacement credential was saved privately in the ignored `.env`. Structured smoke generation succeeded using Gemini 3.5 Flash-Lite. See `results/llm_smoke.json` and `results/llm_smoke_quota.json`. The development run uses the conservative local limits and the fixed preregistration. The old credential's revocation could not be performed because authenticated Google account management is unavailable in this environment.
 
 ## Checklist
 
@@ -23,7 +23,8 @@ Gemini 3.5 Flash-Lite remains the configured target. The current smoke preflight
 - [x] Measure deterministic development performance and paired intervals. Record Candidate Recall@5 and conditional ranking accuracy.
 - [x] Pre-register prompt variants, repetition seeds, score fusion, dev selection, and single held-out configuration. The implementation uses quota-limited checkpoints, paired intervals, and exact McNemar. No live rankings have been received.
 - [x] Verify the ignored credential path and scan historical Git objects and outputs. The scan found no Gemini-shaped strings or history matches; six key-like matches occur in installed dependencies and are documented in the redacted scan report.
-- [ ] Complete the live structured-output smoke, development ablation and experiment freeze.
+- [x] Complete the live structured-output smoke.
+- [ ] Complete the live development ablations and commit the experiment freeze.
 - [ ] Run the held-out experiment with repeated calls, comparisons, subgroup analyses and failure taxonomy.
 - [x] P3 application and offline replays verified in Compose and Playwright.
 - [x] P4 local lint, type-check, container builds, Python tests, coverage, and production npm dependency audit. GitHub Actions workflow configured.
