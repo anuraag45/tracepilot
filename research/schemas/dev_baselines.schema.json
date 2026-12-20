@@ -25,6 +25,10 @@
       "type": "string",
       "pattern": "^[0-9]{8}T[0-9]{12}Z$"
     },
+    "parent_run_id": {
+      "type": "string",
+      "pattern": "^[0-9]{8}T[0-9]{12}Z$"
+    },
     "upstream_commit": {
       "type": "string",
       "pattern": "^[0-9a-f]{40}$"

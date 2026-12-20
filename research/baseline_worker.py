@@ -52,13 +52,16 @@ def save_parquet(frame, destination):
 
 
 def multi_source(data, directory, injection, has_traces):
+    from RCAEval.convert.common import to_unix_ns
     from RCAEval.convert.derive import log_series, trace_series
 
-    log_file = directory / "logts.parquet"
+    log_file = directory / "logts-nanoseconds.parquet"
     err_file = directory / "tracets_err.parquet"
     lat_file = directory / "tracets_lat.parquet"
     if not log_file.exists():
-        logs, _, _ = log_series(pd.read_parquet(directory / "logs.parquet"))
+        raw_logs = pd.read_parquet(directory / "logs.parquet")
+        raw_logs["timestamp"] = to_unix_ns(raw_logs["timestamp"])
+        logs, _, _ = log_series(raw_logs)
         save_parquet(logs, log_file)
     if has_traces and not (err_file.exists() and lat_file.exists()):
         errors, latency = trace_series(pd.read_parquet(directory / "traces.parquet"), injection)

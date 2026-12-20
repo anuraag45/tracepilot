@@ -1,0 +1,241 @@
+{
+  "split": "dev",
+  "count": 77,
+  "run_id": "20261220T132648255548Z",
+  "upstream_commit": "3c3e25f3f50a511beb777117b63ead4acb8fdf5a",
+  "timeout_seconds": 120,
+  "selection": "Full dev coverage; descending Top-1, Top-3, Avg@5; ascending method name",
+  "methods": {
+    "baro": {
+      "process": "completed",
+      "seconds": 94.11,
+      "coverage": 77,
+      "eligible": true,
+      "outcomes": {
+        "ok": 77
+      },
+      "scores": {
+        "top1": 0.3116883116883117,
+        "top3": 0.935064935064935,
+        "avg5": 0.7948051948051947,
+        "retrieval_at5": 0.948051948051948
+      },
+      "diagnostics": []
+    },
+    "causalrca": {
+      "process": "timeout",
+      "seconds": 120.032,
+      "coverage": 0,
+      "eligible": false,
+      "outcomes": {},
+      "scores": {
+        "top1": null,
+        "top3": null,
+        "avg5": null,
+        "retrieval_at5": null
+      },
+      "diagnostics": []
+    },
+    "circa": {
+      "process": "timeout",
+      "seconds": 120.047,
+      "coverage": 2,
+      "eligible": false,
+      "outcomes": {
+        "ok": 2
+      },
+      "scores": {
+        "top1": 0.5,
+        "top3": 0.5,
+        "avg5": 0.7,
+        "retrieval_at5": 1.0
+      },
+      "diagnostics": []
+    },
+    "e_diagnosis": {
+      "process": "timeout",
+      "seconds": 120.047,
+      "coverage": 18,
+      "eligible": false,
+      "outcomes": {
+        "ok": 18
+      },
+      "scores": {
+        "top1": 0.0,
+        "top3": 0.16666666666666666,
+        "avg5": 0.1222222222222222,
+        "retrieval_at5": 0.16666666666666666
+      },
+      "diagnostics": []
+    },
+    "easyrca": {
+      "process": "timeout",
+      "seconds": 120.016,
+      "coverage": 0,
+      "eligible": false,
+      "outcomes": {},
+      "scores": {
+        "top1": null,
+        "top3": null,
+        "avg5": null,
+        "retrieval_at5": null
+      },
+      "diagnostics": []
+    },
+    "microcause": {
+      "process": "timeout",
+      "seconds": 120.016,
+      "coverage": 0,
+      "eligible": false,
+      "outcomes": {},
+      "scores": {
+        "top1": null,
+        "top3": null,
+        "avg5": null,
+        "retrieval_at5": null
+      },
+      "diagnostics": []
+    },
+    "mscred": {
+      "process": "timeout",
+      "seconds": 120.031,
+      "coverage": 0,
+      "eligible": false,
+      "outcomes": {},
+      "scores": {
+        "top1": null,
+        "top3": null,
+        "avg5": null,
+        "retrieval_at5": null
+      },
+      "diagnostics": []
+    },
+    "rcd": {
+      "process": "timeout",
+      "seconds": 120.031,
+      "coverage": 1,
+      "eligible": false,
+      "outcomes": {
+        "ok": 1
+      },
+      "scores": {
+        "top1": 1.0,
+        "top3": 1.0,
+        "avg5": 1.0,
+        "retrieval_at5": 1.0
+      },
+      "diagnostics": []
+    },
+    "run": {
+      "process": "timeout",
+      "seconds": 120.031,
+      "coverage": 0,
+      "eligible": false,
+      "outcomes": {},
+      "scores": {
+        "top1": null,
+        "top3": null,
+        "avg5": null,
+        "retrieval_at5": null
+      },
+      "diagnostics": []
+    },
+    "microrank": {
+      "process": "timeout",
+      "seconds": 120.031,
+      "coverage": 0,
+      "eligible": false,
+      "outcomes": {},
+      "scores": {
+        "top1": null,
+        "top3": null,
+        "avg5": null,
+        "retrieval_at5": null
+      },
+      "diagnostics": []
+    },
+    "tracerca": {
+      "process": "timeout",
+      "seconds": 120.032,
+      "coverage": 27,
+      "eligible": false,
+      "outcomes": {
+        "ok": 27,
+        "missing_modality": 29
+      },
+      "scores": {
+        "top1": 0.07407407407407407,
+        "top3": 0.6296296296296297,
+        "avg5": 0.562962962962963,
+        "retrieval_at5": 0.8888888888888888
+      },
+      "diagnostics": []
+    },
+    "pdiagnose": {
+      "process": "completed",
+      "seconds": 24.235,
+      "coverage": 0,
+      "eligible": false,
+      "outcomes": {
+        "unavailable": 1
+      },
+      "scores": {
+        "top1": null,
+        "top3": null,
+        "avg5": null,
+        "retrieval_at5": null
+      },
+      "diagnostics": [
+        "module 'RCAEval.e2e.pdiagnose' has no attribute 'pdiagnose'"
+      ]
+    },
+    "mmbaro": {
+      "process": "timeout",
+      "seconds": 120.031,
+      "coverage": 11,
+      "eligible": false,
+      "outcomes": {
+        "ok": 11
+      },
+      "scores": {
+        "top1": 0.0,
+        "top3": 0.7272727272727273,
+        "avg5": 0.6181818181818182,
+        "retrieval_at5": 0.9090909090909091
+      },
+      "diagnostics": []
+    },
+    "mmcirca": {
+      "process": "timeout",
+      "seconds": 120.047,
+      "coverage": 6,
+      "eligible": false,
+      "outcomes": {
+        "ok": 6
+      },
+      "scores": {
+        "top1": 0.16666666666666666,
+        "top3": 0.6666666666666666,
+        "avg5": 0.6666666666666667,
+        "retrieval_at5": 1.0
+      },
+      "diagnostics": []
+    },
+    "mmrcd": {
+      "process": "timeout",
+      "seconds": 120.031,
+      "coverage": 0,
+      "eligible": false,
+      "outcomes": {},
+      "scores": {
+        "top1": null,
+        "top3": null,
+        "avg5": null,
+        "retrieval_at5": null
+      },
+      "diagnostics": []
+    }
+  },
+  "parent_run_id": "20261220T132058503640Z",
+  "b0": "baro"
+}

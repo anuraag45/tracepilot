@@ -67,6 +67,7 @@ def main():
     parser.add_argument("--timeout", type=int, default=120)
     parser.add_argument("--jobs", type=int, default=6)
     parser.add_argument("--rcd-python", default=os.getenv("RCD_PYTHON"))
+    parser.add_argument("--retry", nargs="+", choices=METHODS, help="Retry named methods, retaining other outcomes.")
     args = parser.parse_args()
     if args.timeout < 1 or args.jobs < 1:
         parser.error("Timeout and job count must be positive.")
@@ -83,10 +84,18 @@ def main():
               "upstream_commit": UPSTREAM_REVISION, "timeout_seconds": args.timeout,
               "selection": "Full dev coverage; descending Top-1, Top-3, Avg@5; ascending method name",
               "methods": {}}
+    if args.retry:
+        previous = json.loads(args.output.read_text(encoding="utf-8"))
+        for key in ("split", "count", "upstream_commit", "timeout_seconds", "selection"):
+            if previous[key] != report[key]:
+                raise ValueError(f"Cannot carry over methods with incompatible {key}")
+        report["parent_run_id"] = previous["run_id"]
+        report["methods"] = previous["methods"]
     with ThreadPoolExecutor(max_workers=args.jobs) as pool:
-        runs = pool.map(
-            lambda method: run_method(method, args.data, run, args.timeout, args.rcd_python), METHODS,
-        )
+        def execute(method):
+            return run_method(method, args.data, run, args.timeout, args.rcd_python)
+
+        runs = pool.map(execute, args.retry or METHODS)
         for method, process, elapsed, rows in runs:
             valid = [row for row in rows if row["status"] == "ok"]
             eligible = process == "completed" and {row["case"] for row in valid} == dev

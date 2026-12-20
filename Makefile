@@ -15,6 +15,7 @@ setup-extended-windows:
 
 setup-rcd:
 	$(UV) pip install --python "$(RCD_PYTHON)" -r requirements-rcd-windows.txt "RCAEval @ git+https://github.com/phamquiluan/RCAEval.git@$(RCAEVAL_REVISION)"
+	"$(RCD_PYTHON)" scripts/install_rcd_overrides.py
 
 fetch-g0:
 	"$(PYTHON)" scripts/fetch_metrics.py --g0
