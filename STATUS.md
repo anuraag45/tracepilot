@@ -1,11 +1,11 @@
 # TracePilot status
 
 **Phase:** P6 offline audit completed with P2 live work pending
-**State:** Offline deliverables verified. Held-out Gemini study blocked on project configuration.
+**State:** Offline deliverables verified. P2 live study paused at the smoke gate.
 
 ## Blocker
 
-Gemini 3.5 Flash-Lite is the configured model. Its metadata was reachable during the earlier provider check. This run did not find a private `.env` or a process credential for a confirmed unbilled Gemini project. It performed zero generation calls. Before resuming, configure a private key for the verified Free Tier project, preserve the zero-paid default, and run the guarded structured-output smoke command. Keep Gemini disabled for offline use.
+Gemini 3.5 Flash-Lite remains the configured target. The current smoke preflight returned `missing_private_key`: the repository's ignored private `.env` is absent and no process credential is available. Free Tier status also remains unconfirmed. `results/llm_smoke.json` records the exact local error, with latency and schema validity unavailable. No provider generation or quota consumption occurred. Before resuming, provide the private configuration on disk and verify the project's Free Tier status and active quotas. No alternate model is authorized.
 
 ## Checklist
 

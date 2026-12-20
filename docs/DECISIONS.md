@@ -17,3 +17,4 @@
 | Keep the release gate open and ship clearly labeled development replays. | The work can be verified offline without weakening the frozen held-out protocol or relabeling B1 as an LLM result. |
 | Keep the benchmark checkpoint separate from interactive Redis caching. | Benchmark repetitions must be independent provider calls. An interrupted run may resume its own completed tuples, while the interactive UI can reuse a validated response. |
 | Run the local Compose rehearsal on separate loopback ports. | The workspace may already have a service using the usual ports. Default quick-start ports remain configurable. |
+| Pre-register the dev prompts, distinct repetition seeds, score fusion, and selection rule in research/protocol.json. | The updated design keeps evidence-ablation comparability and fixes prompt variants before any live results. The held-out configuration will run once with an independent seed. |

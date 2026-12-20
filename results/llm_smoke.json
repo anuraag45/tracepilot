@@ -1,0 +1,6 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "status": "missing_private_key",
+  "latency_ms": null,
+  "schema_valid": null
+}

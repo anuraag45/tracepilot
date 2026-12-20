@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "model": "gemini-3.5-flash-lite",
+  "dev_seeds": [
+    42,
+    137,
+    2027
+  ],
+  "heldout_seed": 314159,
+  "prompts": {
+    "P1": "",
+    "P2": "Prioritize observations temporally aligned with the incident, and distinguish likely initiating services from propagated symptoms.",
+    "P3": "Compare each candidate against the others. Prefer convergent independent evidence; treat missing telemetry as unknown and avoid unsupported causal claims."
+  },
+  "configurations": {
+    "M1": {
+      "prompt": "P1",
+      "signals": [
+        "metrics"
+      ]
+    },
+    "M2": {
+      "prompt": "P1",
+      "signals": [
+        "metrics",
+        "logs"
+      ]
+    },
+    "M3": {
+      "prompt": "P1",
+      "signals": [
+        "metrics",
+        "logs",
+        "traces"
+      ]
+    },
+    "M3P2": {
+      "prompt": "P2",
+      "signals": [
+        "metrics",
+        "logs",
+        "traces"
+      ]
+    },
+    "M3P3": {
+      "prompt": "P3",
+      "signals": [
+        "metrics",
+        "logs",
+        "traces"
+      ]
+    }
+  },
+  "score_fusion": {
+    "baro_weight": 0.5,
+    "llm_rank_weight": 0.5,
+    "tie_break": "BARO order",
+    "missing_or_invalid": "BARO order"
+  },
+  "selection": "Full evidence M3/M3P2/M3P3, either raw ranking or score fusion. Highest mean dev Top-1, then Top-3, then Avg@5, then configuration identifier ascending.",
+  "held_out": "Frozen configuration plus B0 and B1 exactly once. A paused run resumes the same canonical ID and committed freeze."
+}
