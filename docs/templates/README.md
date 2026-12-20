@@ -51,6 +51,8 @@ On {{res.dev_deterministic.count}} dev cases, B1 changed Top-1 by {{res.dev_dete
 - Use `make gemini-smoke`, then `make bench-gemini`, after confirming Free Tier. Resume interrupted runs with the same run ID. After a complete dev run and freeze, `make bench-final FINAL=--final` starts the held-out workflow.
 - Use `make test`, `make render`, and `make check` for tests, documents, and consistency checks. Use `npm --prefix app/web run smoke` while the Compose stack is running for browser verification.
 
+The [clean-checkout audit](results/clean_checkout_audit.json) records the verified offline commands.
+
 ## Limitations
 
 The real results above apply to injected RCAEval incidents and a frozen dev split. Sock Shop lacks traces for this benchmark. Paired intervals reflect case variation within the dev split. The scholarly results, source provenance, threat boundaries, and UI evidence are in [PORTFOLIO_CONTEXT.md](PORTFOLIO_CONTEXT.md) and [SECURITY.md](SECURITY.md).

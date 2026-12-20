@@ -1,7 +1,7 @@
 # TracePilot status
 
-**Phase:** P6 offline audit with P2 live work pending
-**State:** Offline deliverables built. Held-out Gemini study blocked on project configuration.
+**Phase:** P6 offline audit completed with P2 live work pending
+**State:** Offline deliverables verified. Held-out Gemini study blocked on project configuration.
 
 ## Blocker
 
@@ -26,12 +26,12 @@ Gemini 3.5 Flash-Lite is the configured model. Its metadata was reachable during
 - [x] P3 application and offline replays verified in Compose and Playwright.
 - [x] P4 local lint, type-check, container builds, Python tests, coverage, and production npm dependency audit. GitHub Actions workflow configured.
 - [x] P5 render the academic package with measured reproduction and development values, pending live sections clearly labeled.
-- [ ] P6 complete the isolated checkout rehearsal and publish an audit record.
+- [x] P6 repeat setup, startup, baseline reproduction, tests, rendering, consistency and browser smoke from an isolated checkout. Exercise a valid ZIP upload through the real local stack. Record the checks in `results/clean_checkout_audit.json`.
 - [ ] Create the release tag only after the held-out evaluation and final academic results clear their gates.
 
 ## Gates
 
-G0 and G1 remain passed. G2 is pending live evidence. G3 passed with the offline app and report flow. G4 checks passed locally, with hosted CI still unverified. G5 rendered and verified against available results. Final held-out findings are pending. The release tag is withheld.
+G0 and G1 remain passed. G2 is pending live evidence. G3 passed with the offline app and report flow. G4 checks passed locally, with hosted CI still unverified. G5 rendered and verified against available results. The clean-checkout offline rehearsal passed. Final held-out findings and the release tag are pending.
 
-**Last command:** `python -m scripts.consistency_check` returned green, and Playwright passed the offline replay scenarios.
+**Last command:** `git status --short --branch` after recording the clean-checkout audit.
 **Resume:** Read this file and `docs/SPEC.md`. For live work, configure the verified Free Tier project privately, run `make gemini-smoke`, and resume the protected dev and held-out workflow documented in README. Research and engineering workspaces under `work/` are local helpers. The repository is self-contained for the offline demo.
