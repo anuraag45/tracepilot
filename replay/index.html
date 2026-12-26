@@ -31,11 +31,80 @@ line{stroke:#ffb674}
 .readout{color:#ffc388}
 :focus-visible{outline:3px solid #ffd39d;outline-offset:3px}
 @media(max-width:720px){body{padding:14px}header small{display:block;margin-top:6px}article,section{padding:15px}select{width:100%}#range small{font-size:11px}#range small:last-child{text-align:center}button{font-size:14px}h2{overflow-wrap:anywhere}}
+
+/* Replay instrument. Only the recorded points draw the waveform. */
+:root{color-scheme:dark;--signal:#ffac70;--grid:#33404c;--ice:#8edfff}
+body{max-width:1250px;background:#101317;color:#f3f5f7}
+header{border-color:#3c444e;gap:16px}
+header strong{display:flex;align-items:center;gap:10px;letter-spacing:-1px}
+header strong::before{display:none}
+header small{margin-right:auto;color:#c7d3dd}
+.scope-mark{width:38px;height:38px;color:var(--signal);background:none}
+.scope-title{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;margin:16px 0}
+.scope-title h1,.scope-title p{margin:0}
+h1{font-weight:600;letter-spacing:-.045em}
+section,article,select{background:#191e24;border:1px solid var(--grid);border-radius:6px}
+select{color:#fff;background:#202831}
+section{background:#11171c;padding:15px 20px;border-top:2px solid var(--signal)}
+#metric,#details small,small,a{color:var(--ice)}
+section .row:first-child small,.readout{color:var(--signal)}
+.signal{
+ display:block;margin:12px 0 5px;height:clamp(136px,21vh,220px);
+ background-color:#10161a;
+ background-image:linear-gradient(#34506280 1px,transparent 1px),linear-gradient(90deg,#34506280 1px,transparent 1px),radial-gradient(#465966 0.7px,transparent 1px);
+ background-size:5% 25%,5% 25%,10px 10px;
+ border:1px solid #334451;overflow:visible;
+}
+.signal polyline{stroke:url(#signal-ink);stroke-width:2.5;filter:drop-shadow(0 0 3px #ff8c4255)}
+.signal line{stroke:#9ce2ff;stroke-width:1.5}
+#cursor{fill:white;stroke:#ee712b;stroke-width:3;filter:drop-shadow(0 0 5px #ff9457)}
+#sample{accent-color:#ff995b!important;cursor:ew-resize;min-width:0;min-height:28px}
+.readout{font:600 15px Consolas,monospace;text-align:right;overflow-wrap:anywhere}
+#range small{color:#aac1d0}
+article{padding:18px}
+article:first-child{flex:.67}
+article h2{font-size:20px;letter-spacing:-.025em}
+#service{color:var(--signal);font-family:Consolas,monospace}
+#details{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(255px,100%),1fr))}
+#details div{padding:10px 0;border-top:1px solid #3b4854;line-height:1.55}
+#details small{letter-spacing:.02em}
+button{border:1px solid transparent;border-bottom-color:#35404a;margin:0;border-radius:3px;min-height:46px;font-family:Consolas,monospace}
+button span{color:#b8c6d2}
+button:hover{border-color:#8edfff}
+button[aria-pressed=true]{background:#382b24;color:#ffbe94;box-shadow:inset 3px 0 var(--signal);border-color:#805c40}
+@media(max-width:720px){
+ header{display:flex;flex-wrap:wrap;gap:4px 12px}
+ header small{margin:0}
+ section,article{padding:14px}
+ .scope-title p{font-size:14px}
+ #sample{display:block;width:100%;margin:0}
+ .readout{display:block;text-align:left}
+ #range{gap:5px}
+ #range small{white-space:nowrap}
+ #range small:last-child{white-space:normal}
+}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes scan{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+ @keyframes acquire{from{opacity:.5;transform:translateY(5px)}}
+ @keyframes lock-on{from{transform:rotate(-135deg)}}
+ .signal polyline{animation:scan 1s ease-out}
+ .scope-mark{animation:lock-on 1s cubic-bezier(.2,.7,.3,1)}
+ #details div{animation:acquire .21s ease-out}
+ button{transition:background-color .18s,border-color .18s}
+}
+
 </style>
-<header><strong>TracePilot</strong> <small>Recorded development cases</small><select aria-label="Incident"></select></header>
-<div role="region" aria-label="Incident timeline"><h1>Incident replay</h1><p>Compare the BARO shortlist with the order after telemetry rules.</p>
+<header><strong><svg class="scope-mark" aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2">
+  <circle cx="24" cy="24" r="20"/><circle cx="24" cy="24" r="12" opacity=".65"/>
+  <path d="M24 0V48M0 24H48" opacity=".55"/><path d="M24 24L37 10" stroke-width="3"/><circle cx="31" cy="17" r="3" fill="currentColor"/>
+</svg>TracePilot</strong> <small>Recorded development cases</small><select aria-label="Incident"></select></header>
+<div role="region" aria-label="Incident timeline"><div class="scope-title"><h1>Incident replay</h1><p>Compare BARO rankings with telemetry-based reranking.</p></div>
 <section><div class="row"><h2 id="metric"></h2><small>Fault injection · 0 s</small></div>
-<svg viewBox="0 0 900 155" preserveAspectRatio="none" role="img" aria-label="Recorded metric over time"><polyline fill="none" stroke="#00796e" stroke-width="3"/><line y1="0" y2="155" stroke="#ca5a1c" stroke-width="2" stroke-dasharray="6 4"/><circle id="cursor" r="5" fill="#fff" stroke="#0f766d" stroke-width="2"/></svg>
+<svg class="signal" viewBox="0 0 900 155" preserveAspectRatio="none" role="img" aria-label="Recorded metric over time"><defs>
+  <linearGradient id="signal-ink" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="155">
+    <stop stop-color="#ffeab0"/><stop offset=".37" stop-color="#ffb56e"/><stop offset="1" stop-color="#ff8147"/>
+  </linearGradient>
+</defs><polyline fill="none" stroke="#00796e" stroke-width="3"/><line y1="0" y2="155" stroke="#ca5a1c" stroke-width="2" stroke-dasharray="6 4"/><circle id="cursor" r="5" fill="#fff" stroke="#0f766d" stroke-width="2"/></svg>
 <div class="row" id="range"></div>
 <div class="row"><label for="sample">Inspect sample</label><input style="flex:1;accent-color:#7fe2d0;max-width:100%" type="range" id="sample" min="0"><output for="sample" class="readout"></output></div></section></div>
 <main><article><h2>Ranked services</h2><p>Select a service to inspect its evidence.</p><nav></nav></article>

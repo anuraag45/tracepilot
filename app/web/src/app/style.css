@@ -149,3 +149,21 @@ th:last-child, td:last-child { padding-right: 22px; }
 .rank-button.active .rank-delta{color:#075b4d}
 .plot-key{flex-wrap:wrap}
 @media(max-width:680px){.hero-cases{padding:22px 0}.rank-button{gap:6px}.section-header{flex-wrap:wrap}}
+
+/* Incident workspace */
+:root{--nav:#10151a;--river:#17617f;--incident:#ac491b;--paper:#f2f4f5}
+.rail .brand-mark{background:#382b24;border-color:#885d3a;color:#ffb67a;border-radius:50%}
+.rail nav a.selected{background:#332b28;box-shadow:inset 3px 0 #ff9759;color:#ffd2aa}
+.hero{border-top:3px solid #d7662a}
+.hero h1{letter-spacing:-.045em}
+.surface{border-radius:5px;box-shadow:none}
+.case-icon{background:#ffebdc;color:#a14418;border-radius:50%}
+.case-list tbody tr:hover{background:#fff5ec}
+.rank-button.active{background:#fff1e4;box-shadow:inset 3px 0 #d65a20;border-color:#d88959}
+.rank-button.active .rank-delta{color:#8a3915}
+.plot{background-image:radial-gradient(#ccd6dd .8px,transparent 1px);background-size:12px 12px}
+@media(prefers-reduced-motion:no-preference){
+ .rail nav a,.rank-button,.case-list tbody tr{transition:background-color .18s}
+ .case-icon svg{transition:transform .3s}
+ .case-list tr:hover .case-icon svg{transform:rotate(-15deg)}
+}
