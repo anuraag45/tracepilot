@@ -137,3 +137,15 @@ th:last-child, td:last-child { padding-right: 22px; }
   .section-header { padding: 15px; }
   .plot { height: 190px; }
 }
+/* Carry the replay palette into the local investigation workspace. */
+:root{--nav:#0b1521;--river:#096a62;--paper:#f2f6f8}
+.rail nav a.selected{background:#174c4a;box-shadow:inset 3px 0 #69e2c7}
+.rail .brand-mark{background:#16433f;border-color:#25645b;color:#95ffe5}
+.surface{box-shadow:0 3px 8px #12233508;border-radius:14px}
+.hero-cases{padding:32px 0 24px}
+.case-list tbody tr:hover{background:#eef8f5}
+.rank-button{padding:14px 10px}
+.rank-button.active{background:#e1f6ef;border-color:#65bcaa;box-shadow:inset 3px 0 #127462}
+.rank-button.active .rank-delta{color:#075b4d}
+.plot-key{flex-wrap:wrap}
+@media(max-width:680px){.hero-cases{padding:22px 0}.rank-button{gap:6px}.section-header{flex-wrap:wrap}}
