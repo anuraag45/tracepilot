@@ -179,7 +179,7 @@ def main():
         output = render(source.read_text(encoding="utf-8"), values)
         if args.check:
             if not target.is_file() or target.read_text(encoding="utf-8") != output:
-                raise SystemExit(f"Stale or missing document: {target}")
+                raise SystemExit(f"Stale or missing document: {target} (run `make render` first)")
         else:
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(output, encoding="utf-8", newline="\n")

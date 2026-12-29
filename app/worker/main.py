@@ -24,11 +24,19 @@ logger = logging.getLogger("tracepilot.worker")
 USER_FAILURES = {"no_rankable_metrics"}
 
 
+def provider():
+    value = os.environ.get("LLM_PROVIDER", "none")
+    if value not in {"none", "gemini"}:
+        logger.warning("LLM_PROVIDER=%r is not 'none' or 'gemini' (lowercase); using rule-based fusion", value[:40])
+        return "none"
+    return value
+
+
 def choose(case, evidence):
     order = evidence["ordering"]
     if case.source == "benchmark":
         return order, "Rule-based fusion (B1)", None, {}, None
-    if os.environ.get("LLM_PROVIDER", "none") != "gemini":
+    if provider() != "gemini":
         return order, "Rule-based fusion (B1)", None, {}, None
     baseline, packages = evidence["candidates"], evidence["packages"]
     ids = {pack["service"]: {entry["id"] for entry in pack["evidence"]} for pack in packages}

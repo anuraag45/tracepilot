@@ -248,3 +248,19 @@ def test_web_explains_every_upload_error_code():
     client_ts = Path("app/web/src/app/client.ts").read_text(encoding="utf-8")
     labelled = set(re.findall(r"^\s+([a-z_]+): \"", client_ts, flags=re.M))
     assert codes <= labelled, sorted(codes - labelled)
+
+
+@pytest.mark.parametrize("value", ["Gemini", "gemni", " gemini"])
+def test_unrecognised_llm_provider_is_logged_and_falls_back(monkeypatch, caplog, value):
+    monkeypatch.setenv("LLM_PROVIDER", value)
+    with caplog.at_level("WARNING", logger="tracepilot.worker"):
+        assert worker.provider() == "none"
+    assert "LLM_PROVIDER" in caplog.text
+
+
+@pytest.mark.parametrize("value", ["none", "gemini"])
+def test_recognised_llm_provider_is_silent(monkeypatch, caplog, value):
+    monkeypatch.setenv("LLM_PROVIDER", value)
+    with caplog.at_level("WARNING", logger="tracepilot.worker"):
+        assert worker.provider() == value
+    assert not caplog.text
