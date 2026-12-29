@@ -132,7 +132,7 @@ Branch `audit/tracepilot-fixes`, base `1067274`. Not pushed.
 | `fb32417` | fix: uniform routing errors, validate upload limit, explain upload and unrankable-case failures |
 | `0a8dd73` | fix: UI audit fixes for overflow, 404, error states, labels and focus; add e2e checks |
 | `6bb2473` | docs: before and after UI audit screenshots (20 screens x 375/768/1440) |
-| see `git log` | feat: warn on unrecognised LLM_PROVIDER, document Python 3.12 minimum and render-before-check |
-| see `git log` | docs: AUDIT.md |
+| `30c2654` | feat: warn on unrecognised LLM_PROVIDER, document Python 3.12 minimum and render-before-check |
+| `cb89feb` | docs: AUDIT.md |
 
 Final verification before the last commit: `make lint test` (63 passed), `make render check` (clean diff on generated files), `npm --prefix app/web run typecheck`, `run lint`, `run build`.
