@@ -18,6 +18,7 @@ from redis.exceptions import RedisError
 from rq import Queue
 from sqlalchemy import select, text
 from starlette.concurrency import run_in_threadpool
+from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.api.archive import InvalidArchive, load_archive
 from app.api.config import MAX_UPLOAD, ORIGIN, QUEUE, REDIS_URL, STORAGE
@@ -39,9 +40,17 @@ def error(request, code, status):
                         status_code=status)
 
 
-@app.exception_handler(HTTPException)
+ROUTING_ERRORS = {"Not Found": "not_found", "Method Not Allowed": "method_not_allowed"}
+
+
+@app.exception_handler(StarletteHTTPException)
 def http_error(request, exc):
-    return error(request, exc.detail if isinstance(exc.detail, str) else "request_rejected", exc.status_code)
+    # Starlette raises its own HTTPException for unknown paths and wrong methods,
+    # so handle the base class to keep one error shape for every response.
+    detail = exc.detail if isinstance(exc.detail, str) else "request_rejected"
+    response = error(request, ROUTING_ERRORS.get(detail, detail), exc.status_code)
+    response.headers.update(exc.headers or {})
+    return response
 
 
 @app.exception_handler(RequestValidationError)

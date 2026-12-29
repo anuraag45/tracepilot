@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { CartesianGrid, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { api, percent, type Evidence, type Result } from "../../client";
+import { api, labels, percent, type Evidence, type Result } from "../../client";
 
 const kinds = {metric: "Metric", logs: "Logs", traces: "Traces"};
 const number = new Intl.NumberFormat("en", {maximumFractionDigits: 3});
@@ -79,7 +79,7 @@ export default function InvestigationPage() {
       </div>}
     </section>
     {error && <p className="notice warning" role="alert">{error}</p>}
-    {result?.state === "failed" && <p className="notice warning" role="alert">The worker could not finish this case. Return to Cases and retry.</p>}
+    {result?.state === "failed" && <p className="notice warning" role="alert">{result.fallback === "no_rankable_metrics" ? labels.no_rankable_metrics : "The worker could not finish this case. Return to Cases and retry."}</p>}
     {result?.fallback && result.state === "completed" && <p className="notice warning" role="status">BARO fallback used. Gemini did not produce a usable ranking.</p>}
     {!error && (!result || result.state === "running" || result.state === "queued") && <div className="surface pending" role="status"><Activity size={25} /> {result?.state === "running" ? "Building evidence…" : "Waiting for the investigation worker…"}</div>}
     {result?.state === "completed" && <>

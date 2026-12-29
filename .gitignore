@@ -14,3 +14,4 @@ __pycache__/
 /app/web/playwright-report/
 /app/web/test-results/
 /.coverage
+/tracepilot-local.sqlite3
