@@ -40,6 +40,8 @@ export const labels: Record<string, string> = {
   invalid_traces_schema: "traces must have traceID, spanID, parentSpanID, serviceName, startTime, duration and statusCode columns.",
   parquet_expansion_limit: "A Parquet file in the ZIP is larger than the allowed expanded size.",
   invalid_case_name: "The case name must be 1 to 100 printable characters.",
+  investigation_not_found: "This investigation does not exist or has expired.",
+  case_not_found: "This case does not exist.",
   no_rankable_metrics: "No metric changed between the periods before and after the injection, so no service could be ranked.",
 };
 

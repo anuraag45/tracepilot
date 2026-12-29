@@ -50,15 +50,16 @@ export default function Cases() {
     </section>
     {error && <p role="alert" className="notice warning">{error}</p>}
     <section className="surface case-list" aria-labelledby="case-list-heading">
-      <div className="section-header"><div><h2 id="case-list-heading">Case library</h2><p>{loading ? "Loading cases…" : `${cases.length} ${cases.length === 1 ? "case" : "cases"} available`}</p></div>
+      <div className="section-header"><div><h2 id="case-list-heading">Case library</h2><p>{loading ? "Checking the workspace…" : `${cases.length} ${cases.length === 1 ? "case" : "cases"} available`}</p></div>
         <label className="search"><Search size={17} /><input aria-label="Filter cases" placeholder="Filter cases" value={filter} onChange={e => setFilter(e.target.value)} /></label>
       </div>
-      <div className="scroll-table"><table><thead><tr><th>Incident</th><th>Source</th><th>Telemetry</th><th><span className="sr-only">Actions</span></th></tr></thead><tbody>
+      <div className="scroll-table" tabIndex={0} role="region" aria-label="Case library table"><table><thead><tr><th>Incident</th><th>Source</th><th>Telemetry</th><th><span className="sr-only">Actions</span></th></tr></thead><tbody>
+      {loading && <tr><td colSpan={4} className="table-note" role="status">Loading cases…</td></tr>}
       {visible.map(row => <tr key={row.id}>
         <td><div className="case-name"><span className="case-icon">{row.source === "benchmark" ? <Radar size={19} /> : <FileArchive size={19} />}</span><div><strong>{row.name}</strong><small>{row.system}</small></div></div></td>
         <td><span className="source-label">{row.source === "benchmark" ? "Development replay" : "Uploaded archive"}</span></td>
         <td><div className="chips">{row.modality.map(signal => <span key={signal}>{signal}</span>)}</div></td>
-        <td className="action"><button className="button secondary" disabled={Boolean(pending)} onClick={() => void investigate(row.id)}>{pending === row.id ? "Queueing…" : "Investigate"}<ArrowRight size={16} /></button></td>
+        <td className="action"><button className="button secondary" aria-label={`Investigate ${row.name}`} disabled={Boolean(pending)} onClick={() => void investigate(row.id)}>{pending === row.id ? "Queueing…" : "Investigate"}<ArrowRight size={16} /></button></td>
       </tr>)}
       </tbody></table></div>
       {!visible.length && !loading && <p className="empty">{filter ? "No cases match this filter." : "Upload an RCAEval ZIP to start an investigation."}</p>}

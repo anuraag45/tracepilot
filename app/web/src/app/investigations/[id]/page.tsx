@@ -71,14 +71,14 @@ export default function InvestigationPage() {
     <header className="topline"><Link href="/"><ChevronLeft size={16} /> Cases</Link><span>Investigation</span></header>
     <section className="hero">
       <div><div className="incident-tag"><Waves size={15} /> {result?.case.source === "benchmark" ? "Development replay" : "Investigation"}</div>
-        <h1>{result?.case.name ?? "Incident investigation"}</h1>
-        <p>{result?.mode ?? (result?.state === "failed" ? "Investigation failed" : "Preparing incident evidence")}</p></div>
+        <h1>{result?.case.name ?? (error ? "Investigation unavailable" : "Incident investigation")}</h1>
+        <p>{result?.mode ?? (result?.state === "failed" ? "Investigation failed" : error ? "This investigation could not be loaded" : "Preparing incident evidence")}</p></div>
       {result?.report_ready && <div className="report-actions">
         <a className="button secondary" href={`/backend/investigations/${id}/report?format=html`} target="_blank" rel="noreferrer"><FileText size={17} />View report</a>
         <a className="button primary" href={`/backend/investigations/${id}/report`} download><Download size={17} />Download Markdown</a>
       </div>}
     </section>
-    {error && <p className="notice warning" role="alert">{error}</p>}
+    {error && <div className="notice warning" role="alert"><p>{error}</p><p><Link href="/" className="inline-link">Return to Cases</Link> and start a new investigation.</p></div>}
     {result?.state === "failed" && <p className="notice warning" role="alert">{result.fallback === "no_rankable_metrics" ? labels.no_rankable_metrics : "The worker could not finish this case. Return to Cases and retry."}</p>}
     {result?.fallback && result.state === "completed" && <p className="notice warning" role="status">BARO fallback used. Gemini did not produce a usable ranking.</p>}
     {!error && (!result || result.state === "running" || result.state === "queued") && <div className="surface pending" role="status"><Activity size={25} /> {result?.state === "running" ? "Building evidence…" : "Waiting for the investigation worker…"}</div>}
@@ -95,7 +95,7 @@ export default function InvestigationPage() {
             </button>)}
           </div>
         </section>
-        <section className="surface evidence-panel">
+        <section className="surface evidence-panel" aria-live="polite">
           <div className="section-header"><div><h2>Evidence</h2><p>{active?.service}</p></div>{active?.confidence != null && <span className="source-label">{percent(active.confidence)} model confidence</span>}</div>
           {active?.reason && <p className="reason">{active.reason}</p>}
           {related?.length ? <div className="observations">{related.map(item => <Observation key={item.id} item={item} />)}</div> :
