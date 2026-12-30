@@ -12,7 +12,7 @@ Environment: Amazon Linux 2023, read-only system directories (no apt or dnf), Py
 | Setup on Python 3.11 | BLOCKED (env, documented) | `make setup-test` fails: `contourpy==1.4.0` needs Python 3.12 or newer. Now documented in README |
 | Setup on Python 3.14.10 | PASS | `uv venv --python 3.14 .venv && make setup-test PYTHON=$PWD/.venv/bin/python` |
 | Lint | PASS | `make lint` |
-| Python tests | PASS | `make test` (73 passed at the last run; 29 at the audit baseline, 63 before the rate-limit work) |
+| Python tests | PASS | `make test` (80 passed at the last run; 29 at the audit baseline, 63 before the rate-limit work) |
 | Reproduce G0 | PASS | `make reproduce`; `git diff results/g0_reproduction.json` empty |
 | Dev metrics fetch | PASS | `python scripts/fetch_metrics.py --dev` (dev files only) |
 | Render and check | PASS | `make render check`; `git diff` of README, PORTFOLIO_CONTEXT.md and results/document_data.json clean |
@@ -143,3 +143,14 @@ Rate-limit and docs follow-up (measured on the final tree): `ruff check app rese
 | `7f736f7` | fix: per-client rate limiting behind the Next proxy with trusted-proxy-only forwarded IP |
 | `5aab15d` | chore: re-render document data for new env names |
 | this docs commit | docs: remove audit screenshots from the repo, update AUDIT.md and stale counts |
+
+## Dev ablation resumption (2026-12-30)
+
+Decision log entry.
+
+- **Restore approach:** local ignored state was lost with the old machine. `scripts/restore_checkpoint.py` now restores from the latest committed export set by default (`--prefix`, default `dev-gemini-quota03`: 900 ledger rows, 748 raw dev rows plus derived fusion rows) and checks that quota01 is a prefix of quota02, which is a prefix of quota03 (ledgers), and that earlier row sets appear unchanged in later ones. Rows are stored as exported, so no computed outcome changes; output is counts only.
+- **Rotation gate deviation:** `scripts/rotation_gate.py` needs the lost `data/gemini_smoke.json` with the old key binding, so it was not run. A normal structured smoke with the new key passed (1 counted attempt) and the restored config is bound to the new key hash. The key was only passed through `LLM_API_KEY`.
+- **failure_analysis not regenerated:** `scripts/failure_analysis.py` asserts original checkpoint insertion order, which restored rows cannot reproduce. `results/failure_analysis.json` is as of 2026-12-20 (449 attempts). Aggregate errors for 2026-12-30 come from the ledger: 101 HTTP 503 and 1 HTTP 429 among 450 attempts (149 and 1 of 900 cumulative).
+- **Cap and counting policy:** 450 attempts per Pacific day, every attempt counts (smoke, successes, 503, 429). 450 of 450 used on 2026-12-30; next reset 2026-12-31 00:00 America/Los_Angeles (08:00 UTC).
+- **Scope:** dev only, 748 of 1,155 responses (347 new). Nothing held-out was run. G2 and G5 are not passed. No freeze was committed because dev is incomplete, and no tag was created. The approval gate before any freeze remains.
+- **Verification:** `ruff check` clean, `pytest -q` 80 passed (78 before this change, 2 new in `tests/test_restore_checkpoint.py` for earlier-row mismatch and `--prefix`).

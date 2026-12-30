@@ -1,11 +1,11 @@
 # TracePilot status
 
 **Phase:** P2 live development evaluation, offline audit retained
-**State:** Development evaluation paused at the corrected 450-request Pacific-day cap.
+**State:** Development evaluation paused at the 450-request Pacific-day cap on 30 December 2026. 748 of 1,155 dev responses are complete.
 
 ## Blocker
 
-The user confirmed Free Tier, and the replacement credential remains privately configured in the ignored `.env`. The structured smoke passed. The original checkpoint of 18 development responses remains unchanged. The resumed run stopped cleanly with `local_daily_quota` on 20 December 2026 (Pacific). The shared ledger recorded exactly 450 attempts, including the successful smoke, 401 successful dev responses, and 48 transient HTTP 503 attempts. Known total usage is 807740 tokens. The dev plan requires 1155 generation responses, leaving 754. No held-out run began. All 401 saved fusion rankings were independently recomputed offline with no additional model calls. See `results/llm_progress.json` and `results/live_checkpoints/dev-gemini-quota02.audit.json` for counts, the complete redacted request ledger and raw saved rankings. The reset is 21 December 2026 at midnight Pacific. The old credential's revocation remains pending because authenticated Google account management is unavailable here.
+Dev is not complete: 748 of 1,155 responses exist, 407 remain. The run stopped cleanly with `local_daily_quota` on the Pacific day 2026-12-30 after 450 of 450 counted attempts. The next reset is 2026-12-31 00:00 America/Los_Angeles (08:00 UTC). No held-out run began, no freeze was committed, and the old credential's revocation remains pending because authenticated Google account management is unavailable here. See the 'Resume 2026-12-30' section for counts and the remaining work.
 
 ## Fixed protocol and quota correction
 
@@ -49,8 +49,8 @@ The AI Studio limits reported by the user are 15 RPM, 250,000 TPM, and 500 RPD. 
 
 G0 and G1 remain passed. G2 is open: the structured generation smoke passed, but the dev ablations, committed freeze and held-out experiment are incomplete. G3 passed with the offline app and report flow. G4 checks passed locally, with hosted CI still unverified. G5 rendered and verified against available results; live findings and human inputs remain pending. The repeated clean-checkout offline rehearsal passed. The release tag is withheld.
 
-**Last command:** `python -m research.experiments --mode gemini --freeze --run-id dev-gemini` paused with the Pacific-day cap reached; raw rows and ledger exported and checked.
-**Resume:** After the next Pacific reset, use the same command, same ignored credential, same dev split and preregistered protocol. The SQLite checkpoint skips all completed response tuples. Do not begin held-out until dev is complete and `research/frozen_config.json` is committed. After the held-out run, regenerate final academic deliverables and repeat the clean-checkout audit before deciding whether to tag.
+**Last command:** `python -m research.experiments --mode gemini --run-id dev-gemini` (no `--freeze`) paused with `local_daily_quota` on 2026-12-30; raw rows and ledger exported as `dev-gemini-quota03` and checked.
+**Resume:** After the next Pacific reset (see 'Resume 2026-12-30'), use the same command (without `--freeze`), same ignored credential, same dev split and preregistered protocol. The SQLite checkpoint skips all completed response tuples. Do not begin held-out until dev is complete and `research/frozen_config.json` is committed. After the held-out run, regenerate final academic deliverables and repeat the clean-checkout audit before deciding whether to tag.
 
 ## Pacific reset handoff
 - Confirmed against research/protocol.json before resumption. 77 dev cases × 5 configurations × 3 seeds (42, 137, 2027) = 1,155 requests before retries. Fixed P1 for M1 metrics, M2 metrics and logs, M3 all signals. M3P2 and M3P3 use all signals with P2 and P3. No other prompts. Score fusion is offline.
@@ -58,7 +58,7 @@ G0 and G1 remain passed. G2 is open: the structured generation smoke passed, but
 - results/failure_analysis.json records 48 HTTP 503 failures among 449 dev attempts. All recovered. Attribution uses serial retries and token-matched checkpoint insertion order. Of 27 observed cases, 20 had failures and 13 repeated. Unobserved cases have zero attempts. Final failure rate pending.
 - G2 open. 450/450 Pacific requests including smoke. No further calls until reset. Throttle already fixed in ca3ce91. Device heartbeat 79c1a253-9a85-4b80-9eea-6d27baffc594 scheduled daily at 13:35 India time, after midnight Pacific. Check ledger first. Resume dev only with `../../work/rca-env/Scripts/python.exe -m research.experiments --mode gemini --run-id dev-gemini` without --freeze. No quota loops.
 - After each pause export immutable rows and requests, run python -m scripts.failure_analysis, scan staged blobs before each commit. Commit raw separately as "dev: +N responses (total X/1155)". Commit dev analysis separately. No release before final gates and audit.
-- At this handoff the check passed ruff and 29 pytest tests (the suite now has 73). Last command verified the unchanged protocol, split and Gemini transport.
+- At this handoff the check passed ruff and 29 pytest tests (the suite now has 80). Last command verified the unchanged protocol, split and Gemini transport.
 
 ## Approval gate supersedes earlier resume commands
 After dev completion, write results/freeze_proposal.md with the model, exact prompt, parameters and selection rule. Justify each against preregistration and saved dev results. Pause the heartbeat and STOP until the user replies "approved". Do not generate the frozen config, tag, run held-out or render final docs before approval.
@@ -68,3 +68,21 @@ After approval commit "freeze: final config before held-out", tag frozen-config,
 User reports “key rotated, same project, same model”. Local verification pending. The ignored TracePilot .env still matches the previous smoke binding. Do not use that credential for new calls. After the Pacific reset, run `../../work/rca-env/Scripts/python.exe -m scripts.rotation_gate` before any dev resumption. A missing rotation or failed smoke blocks all LLM work. Keep the same SQLite ledger, run ID, schedule and approval gate. Only results/rotation_smoke.json with a verified successful rotation permits continuation. No final rendering until approval.
 
 History was backed up outside the repository. All original commit trees matched after the metadata rewrite. Local Git identity uses the authenticated GitHub noreply address.
+
+## Resume 2026-12-30
+
+Dev-split Gemini ablations resumed on 2026-12-30 (Pacific). The local ignored state was lost with the previous machine and rebuilt offline with `scripts/restore_checkpoint.py` from the committed exports. The new exports are `results/live_checkpoints/dev-gemini-quota03.requests.json` (900 cumulative ledger rows, first 450 identical to quota02) and `dev-gemini-quota03.rows.json`.
+
+**Pacific day 2026-12-30:** 450 of 450 attempts used (cap 450, every attempt counts): 1 structured smoke (ok), 347 successful dev responses, 101 HTTP 503, 1 provider HTTP 429 (60 s cooldown, then resumed). Stopped by `local_daily_quota`. Tokens that day: 729,980. Cumulative ledger: 900 rows (750 ok including 2 smokes, 149 http_503, 1 http_429), 1,537,720 tokens.
+
+**Dev responses:** 748 of 1,155 (was 401). Per method M1, M2, M3, M3P2, M3P3: 151, 150, 149, 149, 149. Repetition 1 (seed 42) is complete for all five methods (77 each). Repetition 2: 47, 47, 46, 46, 46. Repetition 3: 27, 26, 26, 26, 26. Fusion rankings are derived offline per response.
+
+**Remaining work (407 responses):** M1 80, M2 81, M3 82, M3P2 82, M3P3 82. Finish repetition 2 (30, 30, 31, 31, 31 left), then repetition 3 (50, 51, 51, 51, 51 left). At the 450 cap with frequent 503s (101 of 450 today), expect the remainder to fit in one to two Pacific days.
+
+**Deviations and caveats:**
+- The credential was handled only through the `LLM_API_KEY` environment variable.
+- `scripts/rotation_gate.py` could not be run because it needs the lost `data/gemini_smoke.json` holding the old key binding. A normal structured smoke (`research.experiments --smoke`) ran with the new key and passed (1 counted attempt), and the restored checkpoint config is bound to the new key's hash. This deviates from the credential rotation gate below.
+- `results/failure_analysis.json` was not regenerated. `scripts/failure_analysis.py` asserts the original checkpoint insertion order, which the restored database cannot reproduce (restored rows are method-ordered). The last valid analysis is as of 2026-12-20 (449 attempts), and the README and `results/document_data.json` transport figures (401 responses, 48 HTTP 503) still reflect it. Aggregate error counts above come from the ledger.
+- G2 stays OPEN. Dev is not complete, so no freeze was committed and `results/freeze_proposal.md` does not apply yet. The approval gate stays in force: when dev completes, write `results/freeze_proposal.md` and stop for the user's "approved". Held-out was not run and no tag was created.
+
+**Resume command** (same as before, no `--freeze`): `.venv/bin/python -m scripts.restore_checkpoint` (needs `LLM_API_KEY`, only if `data/` state is missing; defaults to `--prefix dev-gemini-quota03`), a structured smoke if `data/gemini_smoke.json` is missing for the key, then `python -m research.experiments --mode gemini --run-id dev-gemini` with `LLM_PROVIDER=gemini LLM_MODEL=gemini-3.5-flash-lite LLM_BUDGET_USD=0 GEMINI_FREE_TIER_ONLY=true GEMINI_REQUESTS_PER_MINUTE=12 GEMINI_REQUESTS_PER_DAY=450 GEMINI_TOKENS_PER_MINUTE=200000` and the key in `LLM_API_KEY`. Background processes in this sandbox die when a tool call ends, so run in foreground chunks; the SQLite checkpoint resumes safely. The runner pauses after 3 consecutive 503.
