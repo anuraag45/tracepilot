@@ -1,6 +1,7 @@
 """HTTP endpoints for local TracePilot investigation and benchmark replay."""
 
 from datetime import datetime, timezone
+import ipaddress
 import json
 import logging
 from pathlib import Path
@@ -21,7 +22,7 @@ from starlette.concurrency import run_in_threadpool
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.api.archive import InvalidArchive, load_archive
-from app.api.config import MAX_UPLOAD, ORIGIN, QUEUE, REDIS_URL, STORAGE
+from app.api.config import MAX_UPLOAD, ORIGIN, QUEUE, REDIS_URL, STORAGE, TRUSTED_PROXY_CIDRS
 from app.api.db import Candidate, Case, Evidence, Investigation, Report, Session
 
 logger = logging.getLogger("uvicorn.error")
@@ -58,6 +59,42 @@ def invalid_request(request, exc):
     return error(request, "invalid_request", 422)
 
 
+def parse_ip(value):
+    try:
+        return ipaddress.ip_address(value.strip())
+    except ValueError:
+        return None
+
+
+def trusted(address):
+    return any(address.version == network.version and address in network for network in TRUSTED_PROXY_CIDRS)
+
+
+def bucket(address):
+    if address.version == 6:
+        return f"{ipaddress.ip_network(f'{address}/64', strict=False).network_address}/64"
+    return str(address)
+
+
+def client_ip(request):
+    """Rate-limit identity. X-Forwarded-For is honoured only when the socket peer is a trusted proxy."""
+    peer = request.client.host if request.client else "unknown"
+    peer_ip = parse_ip(peer)
+    if peer_ip is None:
+        return peer
+    if not trusted(peer_ip):
+        return bucket(peer_ip)
+    forwarded = request.headers.get("x-forwarded-for", "")
+    if len(forwarded) <= 1024:
+        for entry in reversed(forwarded.split(",")):
+            address = parse_ip(entry)
+            if address is None:
+                break
+            if not trusted(address):
+                return bucket(address)
+    return bucket(peer_ip)
+
+
 @app.middleware("http")
 async def protections(request: Request, call_next):
     request.state.request_id = str(uuid4())
@@ -68,7 +105,7 @@ async def protections(request: Request, call_next):
             if origin and origin != ORIGIN:
                 response = error(request, "origin_not_allowed", 403)
             else:
-                source = request.client.host if request.client else "unknown"
+                source = client_ip(request)
                 minute = int(time.time() // 60)
                 key = f"tracepilot:write:{source}:{minute}"
                 count = await run_in_threadpool(redis.eval, RATE_SCRIPT, 1, key)

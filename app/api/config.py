@@ -1,3 +1,4 @@
+import ipaddress
 import os
 from pathlib import Path
 
@@ -19,4 +20,18 @@ def upload_limit(value):
 
 
 MAX_UPLOAD = upload_limit(os.environ.get("TRACEPILOT_UPLOAD_MB", "25"))
+def trusted_proxies(value):
+    networks = []
+    for item in value.split(","):
+        item = item.strip()
+        if not item:
+            continue
+        try:
+            networks.append(ipaddress.ip_network(item, strict=False))
+        except ValueError:
+            raise RuntimeError("TRACEPILOT_TRUSTED_PROXY_CIDRS must be comma separated CIDR ranges") from None
+    return tuple(networks)
+
+
+TRUSTED_PROXY_CIDRS = trusted_proxies(os.environ.get("TRACEPILOT_TRUSTED_PROXY_CIDRS", ""))
 QUEUE = "tracepilot"
