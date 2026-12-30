@@ -1,6 +1,6 @@
 # TracePilot audit
 
-Branch `audit/tracepilot-fixes` (not pushed). Scope: run the project end to end, fix real defects, review the UI, close small gaps, and check README/STATUS claims against code and results. The research position is unchanged: the LLM re-ranking study is unfinished, H1 is untested, no gate G0-G5 was newly marked passed, and the held-out split was never opened.
+Branch `audit/tracepilot-fixes`, pushed, PR #2. Scope: run the project end to end, fix real defects, review the UI, close small gaps, and check README/STATUS claims against code and results. The research position is unchanged: the LLM re-ranking study is unfinished, H1 is untested, no gate G0-G5 was newly marked passed, and the held-out split was never opened.
 
 Environment: Amazon Linux 2023, read-only system directories (no apt or dnf), Python 3.14.10 via `uv`, Node 24, Redis 7.2.4 built from source, SQLite database. Each tool call ran in a fresh PID namespace, so Redis, API, worker and web were started and used inside one call. No fakeredis. Python commands below take `PYTHON=$PWD/.venv/bin/python`.
 
@@ -12,7 +12,7 @@ Environment: Amazon Linux 2023, read-only system directories (no apt or dnf), Py
 | Setup on Python 3.11 | BLOCKED (env, documented) | `make setup-test` fails: `contourpy==1.4.0` needs Python 3.12 or newer. Now documented in README |
 | Setup on Python 3.14.10 | PASS | `uv venv --python 3.14 .venv && make setup-test PYTHON=$PWD/.venv/bin/python` |
 | Lint | PASS | `make lint` |
-| Python tests | PASS | `make test` (63 passed; 29 at baseline) |
+| Python tests | PASS | `make test` (73 passed at the last run; 29 at the audit baseline, 63 before the rate-limit work) |
 | Reproduce G0 | PASS | `make reproduce`; `git diff results/g0_reproduction.json` empty |
 | Dev metrics fetch | PASS | `python scripts/fetch_metrics.py --dev` (dev files only) |
 | Render and check | PASS | `make render check`; `git diff` of README, PORTFOLIO_CONTEXT.md and results/document_data.json clean |
@@ -21,7 +21,7 @@ Environment: Amazon Linux 2023, read-only system directories (no apt or dnf), Py
 | Redis | PASS | Built from source (`apt` and `dnf` unavailable); `redis-cli ping` returned PONG |
 | PostgreSQL | BLOCKED | `pgserver` binaries refuse to run as root and `useradd` fails on the read-only `/etc`. The SQLite default was tested, the Postgres path was not |
 | docker compose, `make up`, `make smoke` against compose | BLOCKED | No Docker daemon in the sandbox. API, worker and web were run directly against real Redis instead |
-| Hosted GitHub Actions CI | BLOCKED | Not runnable here and nothing was pushed. CI uses Python 3.14.11, this audit used 3.14.10 (3.14.11 not available from uv) |
+| Hosted GitHub Actions CI | BLOCKED | Not runnable in the sandbox. CI uses Python 3.14.11, this audit used 3.14.10 (3.14.11 not available from uv) |
 | Migrate and seed | PASS | `alembic -c app/api/alembic.ini upgrade head`; `python -m app.api.seed` |
 | Benchmark case investigation and report (md, html) | PASS | `POST /cases/{id}/investigate`, `GET .../report` |
 | Real ZIP upload end to end | PASS | Dev case `re2ob_checkoutservice_cpu_3` uploaded, completed, report downloaded |
@@ -53,7 +53,8 @@ Environment: Amazon Linux 2023, read-only system directories (no apt or dnf), Py
 - **`make check` and render.** Not made dependent on `make render`. CI runs `make render check` deliberately, and `check` should verify documents, not regenerate them. Improved the error message and documented the order.
 - **README is generated.** The change went into `docs/templates/README.md`, then `make render`. CI's `git diff --exit-code` on README stays clean.
 - **`LLM_PROVIDER` typo.** Warn and use rule-based fusion. Not auto-corrected, because `Gemini` silently starting live calls would be a surprising change, and `research/gemini.py` compares the value strictly.
-- **Shared rate-limit bucket (not changed).** The limiter keys on `request.client.host`. Behind the Next proxy every browser shares the proxy address, so 20 writes per minute is global for the UI. Fixing it needs `X-Forwarded-For` trust, which is only safe with a known proxy chain. Left as a deployment decision. Not exploitable for bypass; it limits throughput.
+- **Rate-limit keying (changed).** The limiter used `request.client.host`, so behind the Next proxy every browser shared one bucket. The key is now `client_ip(request)` in `app/api/main.py`. Trust model: `X-Forwarded-For` is ignored unless the socket peer is inside `TRACEPILOT_TRUSTED_PROXY_CIDRS` (default empty, trust nothing; an invalid CIDR stops startup). For a trusted peer the header is read right to left, trusted proxies are skipped, and the first untrusted valid IP is the client. A missing or invalid header falls back to the peer. Headers over 1024 characters are ignored. IPv6 clients collapse to /64. uvicorn runs with `--no-proxy-headers` in Compose so the server cannot rewrite the peer. Next forwards a client address only when `TRACEPILOT_WEB_PROXY_HOPS` is 1 or more (the entry that many positions from the right of the incoming header, valid IP only, sent as a single header); at the default 0 it forwards nothing and the UI shares one bucket as before. Known limit: Next cannot see the socket, so when it is exposed directly it cannot tell a real proxy header from a client-supplied one. Leave both settings at their defaults in that case. Tests: `tests/test_rate_limit.py`; reverting the key to `request.client.host` fails `test_buckets_are_per_forwarded_client`.
+- **Screenshots removed from the repo.** `docs/audit-screenshots/` (120 PNGs, 7.9 MB) was deleted from the tree and gitignored. Key images go on PR #2. The script `app/web/e2e/audit-shots.mjs` stays so the set can be regenerated. Earlier commit `6bb2473` still holds them in history.
 - **`GET /investigations/{id}` writes** on expiry. Left as is.
 - **Odd column names** in an upload (e.g. `[x](http://e.x)_mem`) fail with generic `investigation_failed`. Contrived, left.
 - **`requirements-rcd-windows.txt` pins `requests 2.32.4`.** Not bumped. It targets a Python 3.8 environment, and the audited fix (2.33.0) is not installable there. It is not used by the app or CI. `results/backend_installed_packages.json` is a historical image snapshot and still lists 2.32.5.
@@ -69,21 +70,21 @@ Environment: Amazon Linux 2023, read-only system directories (no apt or dnf), Py
 
 ## UI/UX
 
-Screenshots are in `docs/audit-screenshots/before` and `docs/audit-screenshots/after`, 20 screens at 375, 768 and 1440 px (60 each). Captured by `app/web/e2e/audit-shots.mjs`. Complete investigations are real runs (`LLM_PROVIDER=none`, real Redis and worker). Empty, error, running and failed states come from intercepted `/backend` responses.
+Before and after screenshots (20 screens at 375, 768 and 1440 px, 60 per set) were captured by `app/web/e2e/audit-shots.mjs`. Key images are attached to the PR #2 description and comments. The full set is not stored in the repo (`docs/audit-screenshots/` is gitignored); rerun the script to regenerate it. Complete investigations are real runs (`LLM_PROVIDER=none`, real Redis and worker). Empty, error, running and failed states come from intercepted `/backend` responses.
 
-| Finding (before) | Fix | Before | After |
-|---|---|---|---|
-| Cases page overflowed horizontally (254 px at 375, 43 px at 768): the `sr-only` Actions header escaped the scroll wrapper | `.scroll-table{position:relative}` | [375](docs/audit-screenshots/before/cases-375.png) · [768](docs/audit-screenshots/before/cases-768.png) | [375](docs/audit-screenshots/after/cases-375.png) · [768](docs/audit-screenshots/after/cases-768.png) |
-| Default unstyled 404 | `not-found.tsx` with a way back | [1440](docs/audit-screenshots/before/not-found-1440.png) | [1440](docs/audit-screenshots/after/not-found-1440.png) |
-| Unknown or failed investigation had no way out and a misleading title | "Investigation unavailable", alert linking to Cases | [375](docs/audit-screenshots/before/investigation-not-found-375.png) | [375](docs/audit-screenshots/after/investigation-not-found-375.png) |
-| Failed unrankable upload gave only "retry" | Specific explanation | [1440](docs/audit-screenshots/before/investigation-failed-unrankable-1440.png) | [1440](docs/audit-screenshots/after/investigation-failed-unrankable-1440.png) |
-| Upload errors unexplained | Message per API code | [375](docs/audit-screenshots/before/upload-error-375.png) | [375](docs/audit-screenshots/after/upload-error-375.png) |
-| Dependency graph names broke mid-word at 375 | Stacked layout below 700 px | [375](docs/audit-screenshots/before/investigation-complete-375.png) | [375](docs/audit-screenshots/after/investigation-complete-375.png) |
-| Loading state showed an empty table | Status row | [768](docs/audit-screenshots/before/cases-loading-768.png) | [768](docs/audit-screenshots/after/cases-loading-768.png) |
-| Focus ring about 3:1 on white | `#0b6fa4`, light ring on the dark rail | [1440](docs/audit-screenshots/before/cases-keyboard-focus-1440.png) | [1440](docs/audit-screenshots/after/cases-keyboard-focus-1440.png) |
-| Scrollable tables not keyboard reachable, ambiguous "Investigate" buttons, silent evidence panel | `tabIndex`, `role=region`, `aria-label`, `aria-live=polite` | | [evidence](docs/audit-screenshots/after/investigation-evidence-selected-1440.png) |
+| Finding (before) | Fix |
+|---|---|
+| Cases page overflowed horizontally (254 px at 375, 43 px at 768): the `sr-only` Actions header escaped the scroll wrapper | `.scroll-table{position:relative}` |
+| Default unstyled 404 | `not-found.tsx` with a way back |
+| Unknown or failed investigation had no way out and a misleading title | "Investigation unavailable", alert linking to Cases |
+| Failed unrankable upload gave only "retry" | Specific explanation |
+| Upload errors unexplained | Message per API code |
+| Dependency graph names broke mid-word at 375 | Stacked layout below 700 px |
+| Loading state showed an empty table | Status row |
+| Focus ring about 3:1 on white | `#0b6fa4`, light ring on the dark rail |
+| Scrollable tables not keyboard reachable, ambiguous "Investigate" buttons, silent evidence panel | `tabIndex`, `role=region`, `aria-label`, `aria-live=polite` |
 
-Unchanged: the static replay page ([after](docs/audit-screenshots/after/static-replay-1440.png)), which had no layout break at any width. Benchmark page: [after](docs/audit-screenshots/after/benchmark-1440.png).
+Unchanged: the static replay page and the benchmark page had no layout break at any width.
 
 E2E checks added in `app/web/e2e/replay.spec.ts`: no overflow at 375, every button named, keyboard-operable ranking, filter label and empty state, 404 and unknown-investigation recovery.
 
@@ -93,8 +94,8 @@ README numbers are rendered from `results/*.json` and `make check` (consistency_
 
 | Claim | Where | Finding |
 |---|---|---|
-| "recorded 26 Python tests and 2 browser tests" | README, from `results/clean_checkout_audit.json` | Historical count for commit `da58431`. The suite now has 63 Python tests (58 before the provider tests) and 8 Playwright tests. The sentence says it describes the audited revision, so it is accurate but stale. The JSON is a record of a past audit and was not edited |
-| "Last check passed ruff and 29 pytest tests" | STATUS.md | Stale. 63 tests now |
+| "recorded 26 Python tests and 2 browser tests" | README, from `results/clean_checkout_audit.json` | Historical count for commit `da58431`. The suite now has 73 Python tests (63 before the rate-limit tests) and 8 Playwright tests. The sentence says it describes the audited revision, so it is accurate but stale. The JSON is a record of a past audit and was not edited |
+| "Last check passed ruff and 29 pytest tests" | STATUS.md | Stale. 73 tests now. STATUS.md now marks the 29 as the count at that handoff |
 | Quick start `make up` then open localhost:3000 | README | Not verifiable here (no Docker daemon). The same stack ran without Docker (uvicorn, RQ worker, `next start`, Redis) and the flow works. The Compose files and images were not built |
 | "P3 application and offline replays verified in Compose and Playwright", "Compose startup ... passed" | STATUS.md | Compose part not reproduced here. Playwright part reproduced against a non-Docker stack |
 | "G4 checks passed locally, with hosted CI still unverified" | STATUS.md | Local checks reproduced. Hosted CI still unverified. CI pins Python 3.14.11, this audit used 3.14.10 |
@@ -124,7 +125,7 @@ Note: benchmark-source cases (Online Boutique etc.) always use rule-based fusion
 
 ## Branch and commits
 
-Branch `audit/tracepilot-fixes`, base `1067274`. Not pushed.
+Branch `audit/tracepilot-fixes`, base `1067274`. Pushed; PR #2.
 
 | Commit | Summary |
 |---|---|
@@ -135,4 +136,10 @@ Branch `audit/tracepilot-fixes`, base `1067274`. Not pushed.
 | `30c2654` | feat: warn on unrecognised LLM_PROVIDER, document Python 3.12 minimum and render-before-check |
 | `cb89feb` | docs: AUDIT.md |
 
-Final verification before the last commit: `make lint test` (63 passed), `make render check` (clean diff on generated files), `npm --prefix app/web run typecheck`, `run lint`, `run build`.
+Rate-limit and docs follow-up (measured on the final tree): `ruff check app research scripts tests` clean, `pytest -q` 73 passed (63 before, 10 new in `tests/test_rate_limit.py`), `render_docs` then `consistency_check`, `dev_effects --check` and `secret_gate` pass with no generated-file diff, `npm --prefix app/web run typecheck`, `run lint` and `run build` pass, Playwright smoke 8 passed against a non-Docker stack (Redis, uvicorn, RQ worker, `next start`, `LLM_PROVIDER=none`). Docker was not available, so Compose changes (`--no-proxy-headers`, new env vars) were not built.
+
+| Commit | Summary |
+|---|---|
+| `7f736f7` | fix: per-client rate limiting behind the Next proxy with trusted-proxy-only forwarded IP |
+| `5aab15d` | chore: re-render document data for new env names |
+| this docs commit | docs: remove audit screenshots from the repo, update AUDIT.md and stale counts |

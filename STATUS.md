@@ -58,7 +58,7 @@ G0 and G1 remain passed. G2 is open: the structured generation smoke passed, but
 - results/failure_analysis.json records 48 HTTP 503 failures among 449 dev attempts. All recovered. Attribution uses serial retries and token-matched checkpoint insertion order. Of 27 observed cases, 20 had failures and 13 repeated. Unobserved cases have zero attempts. Final failure rate pending.
 - G2 open. 450/450 Pacific requests including smoke. No further calls until reset. Throttle already fixed in ca3ce91. Device heartbeat 79c1a253-9a85-4b80-9eea-6d27baffc594 scheduled daily at 13:35 India time, after midnight Pacific. Check ledger first. Resume dev only with `../../work/rca-env/Scripts/python.exe -m research.experiments --mode gemini --run-id dev-gemini` without --freeze. No quota loops.
 - After each pause export immutable rows and requests, run python -m scripts.failure_analysis, scan staged blobs before each commit. Commit raw separately as "dev: +N responses (total X/1155)". Commit dev analysis separately. No release before final gates and audit.
-- Last check passed ruff and 29 pytest tests. Last command verified the unchanged protocol, split and Gemini transport.
+- At this handoff the check passed ruff and 29 pytest tests (the suite now has 73). Last command verified the unchanged protocol, split and Gemini transport.
 
 ## Approval gate supersedes earlier resume commands
 After dev completion, write results/freeze_proposal.md with the model, exact prompt, parameters and selection rule. Justify each against preregistration and saved dev results. Pause the heartbeat and STOP until the user replies "approved". Do not generate the frozen config, tag, run held-out or render final docs before approval.
