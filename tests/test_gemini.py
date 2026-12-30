@@ -5,6 +5,7 @@ from urllib.error import HTTPError
 
 import pytest
 
+from research.experiments import smoke
 from research.gemini import Gemini, MODEL, PACIFIC, ProviderError
 from research.ranking import validate_response
 
@@ -26,9 +27,10 @@ class Clock:
 
 
 class Fixture:
-    def __init__(self):
+    def __init__(self, service="api"):
         self.calls = []
         self.limited = False
+        self.service = service
 
     def open(self, request, timeout):
         self.calls.append(request)
@@ -36,12 +38,23 @@ class Fixture:
             raise HTTPError(request.full_url, 429, "fixture", {"Retry-After": "90"}, BytesIO())
         if request.data is None:
             return BytesIO(b'{"supportedGenerationMethods":["generateContent"]}')
-        value = {"ranking": [{"service": "api", "confidence": 0.6, "reason": "Metric shifted",
-                              "evidence_refs": ["E-api-1"]}]}
+        value = {"ranking": [{"service": self.service, "confidence": 0.6, "reason": "Metric shifted",
+                              "evidence_refs": [f"E-{self.service}-1"]}]}
         return BytesIO(json.dumps({
             "candidates": [{"content": {"parts": [{"text": json.dumps(value)}]}}],
             "usageMetadata": {"promptTokenCount": 12, "candidatesTokenCount": 8},
         }).encode())
+
+
+def test_structured_smoke_uses_one_metered_request_and_reuses_proof(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    clock, fixture = Clock(), Fixture("gateway")
+    client = Gemini(tmp_path / "quota", configuration(), clock=clock, sleep=clock.sleep,
+                    opener=fixture, run_id="smoke")
+    smoke(client, tmp_path)
+    smoke(client, tmp_path)
+    assert len(fixture.calls) == client.usage()["generation_requests"] == 1
+    assert fixture.calls[0].data is not None
 
 
 def test_free_tier_guard(tmp_path):

@@ -1,5 +1,5 @@
 from io import BytesIO
-from zipfile import ZIP_DEFLATED, ZipFile
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 import pytest
 from fastapi.testclient import TestClient
@@ -90,7 +90,10 @@ def zip_body(files):
     body = BytesIO()
     with ZipFile(body, "w", ZIP_DEFLATED) as archive:
         for name, content in files.items():
-            archive.writestr(name, content)
+            member = ZipInfo(name)
+            # Keep the ZIP member exactly as provided, including literal backslashes on Windows.
+            member.filename = name
+            archive.writestr(member, content, compress_type=ZIP_DEFLATED)
     return body.getvalue()
 
 

@@ -51,7 +51,7 @@ def load_archive(source, compressed_limit):
             parents = set()
             for member in entries:
                 path = PurePosixPath(member.filename)
-                if (path.is_absolute() or ":" in member.filename or "\\" in member.filename
+                if (path.is_absolute() or ":" in member.filename or "\\" in member.orig_filename
                         or ".." in path.parts or stat.S_ISLNK(member.external_attr >> 16)
                         or member.flag_bits & 1):
                     raise InvalidArchive("unsafe_archive_path")
