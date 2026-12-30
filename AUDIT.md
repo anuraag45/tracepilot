@@ -165,3 +165,10 @@ Decision log entry.
 - **Not tested:** the Next `clientAddress` function has no TypeScript unit test (the web app has Playwright only, and route files cannot export helpers). `--no-proxy-headers` effect is not tested without Docker.
 - **Redundant shortlist loop:** removed from `restore_experiment`; behavior is unchanged because the first pass covers every case with a raw row.
 - **Verification (this commit):** `ruff check` clean, `pytest -q` 84 passed (80 before, 4 new: 3 in `test_rate_limit.py`, 1 in `test_restore_checkpoint.py`), `render_docs --check`, `consistency_check`, `dev_effects --check` and `secret_gate` pass. No `app/web` change, so web checks were not rerun.
+
+## Deployment: Vercel replay served the raw template (2026-12-31)
+
+- **Bug:** the live page at `https://tracepilot-replay.vercel.app` was byte-identical to `replay/index.html` and still contained the unfilled placeholder `const cases=/*REPLAYS*/[]`. The incident picker was empty and the console threw `Cannot read properties of undefined (reading 'payload')`.
+- **Root cause:** `vercel.json` had an empty `buildCommand` and `outputDirectory` set to `replay`, so Vercel served the template directly. The real page is produced by `scripts/static_replay.py` (`make static-replay`) into `dist/tracepilot-replay/`, which is gitignored.
+- **Fix:** `buildCommand` is now `python3 -m scripts.static_replay` (standard library only) and `outputDirectory` is `dist/tracepilot-replay`; `installCommand` stays empty. `replay/index.html` now shows an empty-state message when no cases are embedded instead of throwing. `tests/test_static_replay.py` runs the build and checks that the placeholder is gone, that every case in `app/demo/replays.json` is embedded, and that `vercel.json` matches the script's output.
+- **Not verified:** the redeployed live URL. It needs a Vercel deploy of this change after merge.
