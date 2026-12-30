@@ -1,6 +1,6 @@
 # TracePilot audit
 
-Branch `audit/tracepilot-fixes`, pushed, PR #2. Scope: run the project end to end, fix real defects, review the UI, close small gaps, and check README/STATUS claims against code and results. The research position is unchanged: the LLM re-ranking study is unfinished, H1 is untested, no gate G0-G5 was newly marked passed, and the held-out split was never opened.
+Branch `audit/tracepilot-fixes`, merged to `main` by PR #2 (squash merge, `7a3fc59`). Hosted CI was green on the branch and on `main`. Scope: run the project end to end, fix real defects, review the UI, close small gaps, and check README/STATUS claims against code and results. The research position is unchanged: the LLM re-ranking study is unfinished, H1 is untested, no gate G0-G5 was newly marked passed, and the held-out split was never opened.
 
 Environment: Amazon Linux 2023, read-only system directories (no apt or dnf), Python 3.14.10 via `uv`, Node 24, Redis 7.2.4 built from source, SQLite database. Each tool call ran in a fresh PID namespace, so Redis, API, worker and web were started and used inside one call. No fakeredis. Python commands below take `PYTHON=$PWD/.venv/bin/python`.
 
@@ -54,7 +54,7 @@ Environment: Amazon Linux 2023, read-only system directories (no apt or dnf), Py
 - **README is generated.** The change went into `docs/templates/README.md`, then `make render`. CI's `git diff --exit-code` on README stays clean.
 - **`LLM_PROVIDER` typo.** Warn and use rule-based fusion. Not auto-corrected, because `Gemini` silently starting live calls would be a surprising change, and `research/gemini.py` compares the value strictly.
 - **Rate-limit keying (changed).** The limiter used `request.client.host`, so behind the Next proxy every browser shared one bucket. The key is now `client_ip(request)` in `app/api/main.py`. Trust model: `X-Forwarded-For` is ignored unless the socket peer is inside `TRACEPILOT_TRUSTED_PROXY_CIDRS` (default empty, trust nothing; an invalid CIDR stops startup). For a trusted peer the header is read right to left, trusted proxies are skipped, and the first untrusted valid IP is the client. A missing or invalid header falls back to the peer. Headers over 1024 characters are ignored. IPv6 clients collapse to /64. IPv4-mapped IPv6 addresses (`::ffff:a.b.c.d`) are converted to IPv4 before the CIDR check and bucketing. uvicorn runs with `--no-proxy-headers` in Compose so the server cannot rewrite the peer. Next forwards a client address only when `TRACEPILOT_WEB_PROXY_HOPS` is 1 or more (the entry that many positions from the right of the incoming header, valid IP only, sent as a single header); at the default 0 it forwards nothing and the UI shares one bucket as before. Known limit: Next cannot see the socket, so when it is exposed directly it cannot tell a real proxy header from a client-supplied one. Next must be unreachable except through the configured proxies (SECURITY.md); leave both settings at their defaults otherwise. Outside Compose, uvicorn needs `--no-proxy-headers` too, otherwise its default would rewrite the peer for a loopback caller. Tests: `tests/test_rate_limit.py`; reverting the key to `request.client.host` fails `test_buckets_are_per_forwarded_client`.
-- **Screenshots removed from the repo.** `docs/audit-screenshots/` (120 PNGs, 7.9 MB) was deleted from the tree and gitignored. Key images will be attached to PR #2 by the orchestrator. The script `app/web/e2e/audit-shots.mjs` stays so the set can be regenerated. Earlier commit `6bb2473` still holds them in history.
+- **Screenshots removed from the repo.** `docs/audit-screenshots/` (120 PNGs, 7.9 MB) was deleted from the tree and gitignored. The images were captured, then removed from the repo to keep history small. They are not attached anywhere (PR attachments could not be created: GitHub's REST API cannot upload images to PR comments). The script `app/web/e2e/audit-shots.mjs` stays so the set can be regenerated. Earlier commit `6bb2473` still holds them in history.
 - **`GET /investigations/{id}` writes** on expiry. Left as is.
 - **Odd column names** in an upload (e.g. `[x](http://e.x)_mem`) fail with generic `investigation_failed`. Contrived, left.
 - **`requirements-rcd-windows.txt` pins `requests 2.32.4`.** Not bumped. It targets a Python 3.8 environment, and the audited fix (2.33.0) is not installable there. It is not used by the app or CI. `results/backend_installed_packages.json` is a historical image snapshot and still lists 2.32.5.
@@ -70,7 +70,7 @@ Environment: Amazon Linux 2023, read-only system directories (no apt or dnf), Py
 
 ## UI/UX
 
-Before and after screenshots (20 screens at 375, 768 and 1440 px, 60 per set) were captured by `app/web/e2e/audit-shots.mjs`. Key images will be attached to PR #2 by the orchestrator (not verifiable from the repo). The full set is not stored in the repo (`docs/audit-screenshots/` is gitignored); rerun the script to regenerate it. Complete investigations are real runs (`LLM_PROVIDER=none`, real Redis and worker). Empty, error, running and failed states come from intercepted `/backend` responses.
+Before and after screenshots (20 screens at 375, 768 and 1440 px, 60 per set) were captured by `app/web/e2e/audit-shots.mjs`. The images were captured, then removed from the repo to keep history small. They are not attached to the PR or stored anywhere else. Regenerate them with `app/web/e2e/audit-shots.mjs <out-dir>` (needs `make static-replay` for the replay page, and the API, worker and web app running); write to a path outside `docs/audit-screenshots/`, which is gitignored. Complete investigations are real runs (`LLM_PROVIDER=none`, real Redis and worker). Empty, error, running and failed states come from intercepted `/backend` responses.
 
 | Finding (before) | Fix |
 |---|---|
@@ -125,7 +125,7 @@ Note: benchmark-source cases (Online Boutique etc.) always use rule-based fusion
 
 ## Branch and commits
 
-Branch `audit/tracepilot-fixes`, base `1067274`. Pushed; PR #2.
+Branch `audit/tracepilot-fixes`, base `1067274`. Merged by PR #2 as squash commit `7a3fc59`. The commits below are the branch history before the squash.
 
 | Commit | Summary |
 |---|---|
@@ -171,4 +171,5 @@ Decision log entry.
 - **Bug:** the live page at `https://tracepilot-replay.vercel.app` was byte-identical to `replay/index.html` and still contained the unfilled placeholder `const cases=/*REPLAYS*/[]`. The incident picker was empty and the console threw `Cannot read properties of undefined (reading 'payload')`.
 - **Root cause:** `vercel.json` had an empty `buildCommand` and `outputDirectory` set to `replay`, so Vercel served the template directly. The real page is produced by `scripts/static_replay.py` (`make static-replay`) into `dist/tracepilot-replay/`, which is gitignored.
 - **Fix:** `buildCommand` is now `python3 -m scripts.static_replay` (standard library only) and `outputDirectory` is `dist/tracepilot-replay`; `installCommand` stays empty. `replay/index.html` now shows an empty-state message when no cases are embedded instead of throwing. `tests/test_static_replay.py` runs the build and checks that the placeholder is gone, that every case in `app/demo/replays.json` is embedded, and that `vercel.json` matches the script's output.
-- **Not verified:** the redeployed live URL. It needs a Vercel deploy of this change after merge.
+- **Merged:** PR #3 (`a836eb6`) fixed the Vercel replay build. Hosted CI was green.
+- **Live verification (after the deploy):** `https://tracepilot-replay.vercel.app` was checked with headless Playwright at 375 px and 1440 px. All 3 incidents were checked, each with the slider at start, middle and end and all 5 ranked services clicked. Result: 0 console errors, 0 failed requests, no horizontal overflow.
