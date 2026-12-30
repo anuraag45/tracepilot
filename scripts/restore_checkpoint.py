@@ -3,15 +3,17 @@
 Restores data/gemini_quota.sqlite3 and data/experiments/dev-gemini.sqlite3 from
 results/live_checkpoints/. No network or LLM calls are made.
 
-Ledger choice: dev-gemini-quota01.requests.json (20 rows) is an exact prefix of
-dev-gemini-quota02.requests.json (450 rows, equal to the daily cap and to
-audit.all_attempts_today). The same holds for the rows files. Only the quota02
-files are used, so nothing is counted twice.
+Export choice: by default the latest committed set is used (--prefix, default
+dev-gemini-quota03: 900 ledger rows, 748 raw dev rows plus derived fusion rows).
+Earlier sets (dev-gemini-quota01, quota02) are checked to be prefixes of the chosen
+ledger (quota01 prefix of quota02 prefix of quota03) and their rows to be present
+unchanged in later row sets. Nothing is counted twice and no outcome is recomputed:
+rows are stored exactly as exported.
 
 The API key is read only from LLM_API_KEY, hashed, and never printed or stored.
 data/gemini_smoke.json is not written; run the real smoke separately.
 
-Usage: LLM_API_KEY=... python -m scripts.restore_checkpoint [--data data] [--checkpoints DIR]
+Usage: LLM_API_KEY=... python -m scripts.restore_checkpoint [--data data] [--checkpoints DIR] [--prefix NAME]
 Existing non-empty state is never modified: identical state is a no-op, anything else
 exits non-zero.
 """
@@ -27,12 +29,36 @@ import sys
 from research.experiments import encoded, source_digest
 from research.gemini import MODEL
 
-RUN = "dev-gemini-quota02"
+PREFIX = "dev-gemini-quota03"
+EARLIER = ("dev-gemini-quota01", "dev-gemini-quota02")
 COLUMNS = ("at", "run_id", "reserved_tokens", "input_tokens", "output_tokens", "total_tokens", "status")
 
 
-def load(directory, kind):
-    return json.loads((directory / f"{RUN}.{kind}.json").read_text(encoding="utf-8"))
+def load(directory, prefix, kind):
+    return json.loads((directory / f"{prefix}.{kind}.json").read_text(encoding="utf-8"))
+
+
+def keyed(rows):
+    return {(method, row["repetition"], row["case"]): encoded(row)
+            for method, items in rows.items() for row in items}
+
+
+def check_earlier(directory, prefix, requests, rows):
+    """Earlier exports must be prefixes (ledger) and subsets (rows) of the chosen one."""
+    chosen = keyed(rows)
+    for name in EARLIER:
+        if name == prefix:
+            break
+        path = directory / f"{name}.requests.json"
+        if path.exists():
+            earlier = json.loads(path.read_text(encoding="utf-8"))
+            if requests[:len(earlier)] != earlier:
+                raise SystemExit(f"refusing: {name} requests are not a prefix of the {prefix} ledger")
+        path = directory / f"{name}.rows.json"
+        if path.exists():
+            earlier = keyed(json.loads(path.read_text(encoding="utf-8")))
+            if any(chosen.get(key) != value for key, value in earlier.items()):
+                raise SystemExit(f"refusing: {name} rows differ from the {prefix} rows")
 
 
 def restore_quota(path, requests):
@@ -90,14 +116,14 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--data", type=Path, default=Path("data"))
     parser.add_argument("--checkpoints", type=Path, default=Path("results/live_checkpoints"))
+    parser.add_argument("--prefix", default=PREFIX)
     args = parser.parse_args(argv)
     key = os.environ.get("LLM_API_KEY")
     if not key:
         raise SystemExit("LLM_API_KEY is not set")
-    requests, rows = load(args.checkpoints, "requests"), load(args.checkpoints, "rows")
-    earlier = load_prefix(args.checkpoints)
-    if earlier is not None and requests[:len(earlier)] != earlier:
-        raise SystemExit("refusing: quota01 requests are not a prefix of the quota02 ledger")
+    requests = load(args.checkpoints, args.prefix, "requests")
+    rows = load(args.checkpoints, args.prefix, "rows")
+    check_earlier(args.checkpoints, args.prefix, requests, rows)
     config = encoded({"source": source_digest(args.data), "split": "dev", "model": MODEL,
                       "key_binding": hashlib.sha256(key.encode()).hexdigest()})
     status, count = restore_quota(args.data / "gemini_quota.sqlite3", requests)
@@ -107,11 +133,6 @@ def main(argv=None):
     for method, items in rows.items():
         print(f"  {method}: {len(items)}")
     return 0
-
-
-def load_prefix(directory):
-    path = directory / "dev-gemini-quota01.requests.json"
-    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
 
 
 if __name__ == "__main__":

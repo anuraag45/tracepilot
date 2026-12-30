@@ -29,9 +29,12 @@ def setup(tmp_path, monkeypatch):
     requests = [request(i) for i in range(5)]
     rows = {"M1": [row("c1", 1, "M1"), row("c2", 1, "M1"), row("c3", 1, "M1")],
             "M1_fusion": [row("c1", 1, "f")]}
-    (checkpoints / "dev-gemini-quota01.requests.json").write_text(json.dumps(requests[:2]), encoding="utf-8")
-    (checkpoints / "dev-gemini-quota02.requests.json").write_text(json.dumps(requests), encoding="utf-8")
-    (checkpoints / "dev-gemini-quota02.rows.json").write_text(json.dumps(rows), encoding="utf-8")
+    early = {"M1": rows["M1"][:1]}
+    middle = {"M1": rows["M1"][:2]}
+    for name, part, part_rows in (("quota01", requests[:2], early), ("quota02", requests[:4], middle),
+                                  ("quota03", requests, rows)):
+        (checkpoints / f"dev-gemini-{name}.requests.json").write_text(json.dumps(part), encoding="utf-8")
+        (checkpoints / f"dev-gemini-{name}.rows.json").write_text(json.dumps(part_rows), encoding="utf-8")
     monkeypatch.setenv("LLM_API_KEY", "fixture-key")
     return ["--data", str(data), "--checkpoints", str(checkpoints)], data, requests, rows
 
@@ -91,7 +94,24 @@ def test_requires_key(setup, monkeypatch):
 
 def test_rejects_non_prefix_earlier_ledger(setup):
     argv, data, _, _ = setup
-    path = next(p for p in (data.parent / "cp").glob("*quota01.requests.json"))
+    path = data.parent / "cp" / "dev-gemini-quota02.requests.json"
     path.write_text(json.dumps([request(9)]), encoding="utf-8")
     with pytest.raises(SystemExit, match="prefix"):
         restore.main(argv)
+    assert not data.joinpath("gemini_quota.sqlite3").exists()
+
+
+def test_rejects_earlier_rows_that_differ(setup):
+    argv, data, _, _ = setup
+    path = data.parent / "cp" / "dev-gemini-quota01.rows.json"
+    path.write_text(json.dumps({"M1": [row("c1", 1, "other")]}), encoding="utf-8")
+    with pytest.raises(SystemExit, match="rows differ"):
+        restore.main(argv)
+
+
+def test_prefix_option_selects_older_set(setup, capsys):
+    argv, data, _, _ = setup
+    assert restore.main(argv + ["--prefix", "dev-gemini-quota02"]) == 0
+    assert "attempts: restored, 4 rows" in capsys.readouterr().out
+    with closing(sqlite3.connect(data / "experiments" / "dev-gemini.sqlite3")) as db:
+        assert db.execute("SELECT COUNT(*) FROM rows").fetchone() == (2,)
