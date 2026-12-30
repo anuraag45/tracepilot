@@ -71,6 +71,8 @@ History was backed up outside the repository. All original commit trees matched 
 
 ## Resume 2026-12-30
 
+Completion follow-up confirmed the committed ledger is still at the 450-attempt cap for the current Pacific day. `LLM_API_KEY` was absent from the process environment. The next run needs the Pacific reset and that environment variable. See [AUDIT.md](AUDIT.md) for the local Compose and proxy verification.
+
 Dev-split Gemini ablations resumed on 2026-12-30 (Pacific). The local ignored state was lost with the previous machine and rebuilt offline with `scripts/restore_checkpoint.py` from the committed exports. The new exports are `results/live_checkpoints/dev-gemini-quota03.requests.json` (900 cumulative ledger rows, first 450 identical to quota02) and `dev-gemini-quota03.rows.json`.
 
 **Pacific day 2026-12-30:** 450 of 450 attempts used (cap 450, every attempt counts): 1 structured smoke (ok), 347 successful dev responses, 101 HTTP 503, 1 provider HTTP 429 (60 s cooldown, then resumed). Stopped by `local_daily_quota`. Tokens that day: 729,980. Cumulative ledger: 900 rows (750 ok including 2 smokes, 149 http_503, 1 http_429), 1,537,720 tokens.

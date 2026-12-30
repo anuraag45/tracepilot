@@ -173,3 +173,17 @@ Decision log entry.
 - **Fix:** `buildCommand` is now `python3 -m scripts.static_replay` (standard library only) and `outputDirectory` is `dist/tracepilot-replay`; `installCommand` stays empty. `replay/index.html` now shows an empty-state message when no cases are embedded instead of throwing. `tests/test_static_replay.py` runs the build and checks that the placeholder is gone, that every case in `app/demo/replays.json` is embedded, and that `vercel.json` matches the script's output.
 - **Merged:** PR #3 (`a836eb6`) fixed the Vercel replay build. Hosted CI was green.
 - **Live verification (after the deploy):** `https://tracepilot-replay.vercel.app` was checked with headless Playwright at 375 px and 1440 px. All 3 incidents were checked, each with the slider at start, middle and end and all 5 ranked services clicked. Result: 0 console errors, 0 failed requests, no horizontal overflow.
+
+## Completion follow-up (2026-12-30 Pacific)
+
+Local verification used Docker Desktop Engine 29.10.2 in an isolated Compose project, with WSL GNU Make invoking the Windows Docker and Node CLIs.
+
+| Item | Result | Evidence |
+|---|---|---|
+| Compose and browser smoke | PASS | `COMPOSE_PROJECT_NAME=tracepilot-codex-audit-20261230 API_PORT=18186 WEB_PORT=13186 LLM_PROVIDER=none make up` brought all five services to healthy. `TRACEPILOT_WEB_URL=http://localhost:13186 make smoke` passed all 8 Chromium tests against that stack, including the worker-to-report flow. |
+| Compose trusted proxies | PASS | The default configuration counted an invalid `POST /backend/cases` under the web container's IP. With `TRACEPILOT_WEB_PROXY_HOPS=1` and `TRACEPILOT_TRUSTED_PROXY_CIDRS` set to the web container's /32, `docker compose up -d --wait api web` enabled attribution through nginx 1.31.11. Two container clients behind nginx created separate `tracepilot:write:*` Redis counters for their socket IPs, and changing the caller-supplied forwarding value kept the same client bucket. `docker compose exec -T api` confirmed `--no-proxy-headers` in the running API command line. |
+| Dev-only Gemini ablations | BLOCKED | The committed `dev-gemini-quota03.requests.json` counts 450 of 450 attempts on 2026-12-30 Pacific. The 348 successes include one smoke, and the 102 other attempts include 101 HTTP 503s and one HTTP 429. The next reset is 2026-12-31 00:00 Pacific (08:00 UTC). `LLM_API_KEY` was absent from this process environment. Zero new requests or retries were made. `results/llm_progress.json` records 748 of 1,155 responses, with M1 80, M2 81, M3 82, M3P2 82 and M3P3 82 remaining. |
+| Failure analysis, generated docs, and freeze proposal | BLOCKED | Dev is incomplete. After resumption, failure analysis must account for the method-ordered restored rows because the current script assumes original SQLite insertion order. Regeneration and the proposal depend on completed dev results. The freeze then waits for the owner's explicit approval. |
+| Hosted replay viewport check | Conditional | This follow-up has no changes under `replay/` or to `vercel.json`. |
+
+The held-out evaluation, experiment freeze, release tag and gate changes remain outside this follow-up.
