@@ -7,6 +7,7 @@ import pytest
 
 from research.experiments import encoded, source_digest
 from research.gemini import Gemini, MODEL
+from scripts.export_dev_checkpoint import export
 from scripts import restore_checkpoint as restore
 
 
@@ -73,6 +74,19 @@ def test_rerun_is_idempotent(setup):
         assert db.execute("SELECT COUNT(*) FROM attempts").fetchone() == (5,)
 
 
+def test_smoke_only_digest_migration_preserves_checkpoint(setup, monkeypatch, capsys):
+    argv, data, _, _ = setup
+    monkeypatch.setattr(restore, "source_digest", lambda _: restore.PREVIOUS_SOURCE)
+    restore.main(argv)
+    monkeypatch.setattr(restore, "source_digest", lambda _: restore.SMOKE_ONLY_SOURCE)
+    restore.main(argv)
+    assert "attempts: unchanged, 5 rows" in capsys.readouterr().out
+    with closing(sqlite3.connect(data / "experiments" / "dev-gemini.sqlite3")) as db:
+        stored = json.loads(db.execute("SELECT content FROM config").fetchone()[0])
+        assert stored["source"] == restore.SMOKE_ONLY_SOURCE
+        assert db.execute("SELECT COUNT(*) FROM rows").fetchone() == (4,)
+
+
 def test_refuses_different_existing_state(setup):
     argv, data, _, _ = setup
     restore.main(argv)
@@ -124,3 +138,18 @@ def test_refuses_same_count_different_ledger_content(setup):
         db.execute("UPDATE attempts SET status='error' WHERE rowid=3")
     with pytest.raises(SystemExit, match="differ"):
         restore.main(argv)
+
+
+def test_export_keeps_failed_attempts_and_immutable_prior_archives(setup):
+    argv, data, requests, rows = setup
+    restore.main(argv)
+    with closing(sqlite3.connect(data / "gemini_quota.sqlite3")) as db, db:
+        db.execute("INSERT INTO attempts (at,run_id,status) VALUES (1005,'r','gemini_http_503')")
+    directory = data.parent / "cp"
+    export(data, directory, "dev-gemini-quota04")
+    export(data, directory, "dev-gemini-quota04")
+    ledger = restore.load(directory, "dev-gemini-quota04", "requests")
+    assert ledger[:-1] == requests and ledger[-1]["status"] == "gemini_http_503"
+    assert restore.load(directory, "dev-gemini-quota04", "rows") == rows
+    with pytest.raises(ValueError, match="different data"):
+        export(data, directory, "dev-gemini-quota03")

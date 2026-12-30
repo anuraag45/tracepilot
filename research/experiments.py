@@ -85,7 +85,6 @@ def smoke(client, data):
     else:
         print("Structured smoke already verified for the configured credential.")
         return
-    client.available()
     packages = [{"service": "gateway", "evidence": [
         {"id": "E-gateway-1", "kind": "metric", "anomaly_score": 10}
     ]}]
