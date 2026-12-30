@@ -96,3 +96,18 @@ def test_spoofed_header_from_untrusted_peer_cannot_change_bucket(client, trustin
     keys = post_keys(monkeypatch, "203.0.113.9", [{"X-Forwarded-For": "198.51.100.1"},
                                                  {"X-Forwarded-For": "198.51.100.2"}])
     assert keys == ["203.0.113.9", "203.0.113.9"]
+
+
+def test_ipv4_mapped_peer_matches_ipv4_cidr_and_buckets_as_ipv4(trusting):
+    assert main.client_ip(request("::ffff:10.0.0.2", "203.0.113.9")) == "203.0.113.9"
+    assert main.client_ip(request("::ffff:203.0.113.9")) == "203.0.113.9"
+    assert main.client_ip(request("::ffff:203.0.113.9")) != main.client_ip(request("::ffff:203.0.113.10"))
+
+
+def test_ipv4_mapped_forwarded_entries_are_normalized(trusting):
+    assert main.client_ip(request("10.0.0.2", "::ffff:198.51.100.7")) == "198.51.100.7"
+    assert main.client_ip(request("10.0.0.2", "198.51.100.7, ::ffff:10.0.0.3")) == "198.51.100.7"
+
+
+def test_all_trusted_chain_falls_back_to_peer(trusting):
+    assert main.client_ip(request("10.0.0.2", "10.0.0.5, fd00::1, 10.0.0.3")) == "10.0.0.2"

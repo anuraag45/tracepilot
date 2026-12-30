@@ -71,8 +71,10 @@ def restore_quota(path, requests):
         db.execute("CREATE INDEX IF NOT EXISTS attempts_at ON attempts(at)")
         existing = db.execute("SELECT COUNT(*) FROM attempts").fetchone()[0]
         if existing:
-            if existing != len(requests):
-                raise SystemExit(f"refusing: {path} has {existing} attempts, expected {len(requests)}")
+            stored = db.execute(f"SELECT {','.join(COLUMNS)} FROM attempts ORDER BY rowid").fetchall()
+            if stored != [tuple(row[name] for name in COLUMNS) for row in requests]:
+                raise SystemExit(f"refusing: {path} has {existing} attempts that differ from the checkpoint "
+                                 f"({len(requests)} rows)")
             return "unchanged", existing
         db.executemany(f"INSERT INTO attempts ({','.join(COLUMNS)}) VALUES ({','.join('?' * len(COLUMNS))})",
                        [tuple(row[name] for name in COLUMNS) for row in requests])
@@ -90,9 +92,6 @@ def restore_experiment(path, rows, config):
         for row in items:
             if not method.endswith("_fusion"):
                 shortlist.setdefault(row["case"], encoded([row["candidates"], row["baro_scores"]]))
-    for method, items in rows.items():
-        for row in items:
-            shortlist.setdefault(row["case"], encoded([row["candidates"], row["baro_scores"]]))
     with closing(sqlite3.connect(path, timeout=15)) as db, db:
         db.execute("CREATE TABLE IF NOT EXISTS config (content TEXT)")
         db.execute("CREATE TABLE IF NOT EXISTS rows (method TEXT, repetition INT, case_id TEXT, "

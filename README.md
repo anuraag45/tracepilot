@@ -83,7 +83,7 @@ The [offline clean-checkout audit](results/clean_checkout_audit.json) recorded 2
 
 The free-tier runner reserves quota before each attempt, including retries. It resets the daily counter at Pacific midnight, backs off on transient failures and persists completed work by run, case, configuration and repetition.
 
-The dev checkpoint contains 401 of 1,155 planned responses. HTTP 503 affected 48 requests (10.69%, n=449 dev attempts). Retries recovered 48 failed attempts across all error types. This is a request-level snapshot. Failed requests do not count as incorrect rankings. [Failure ledger](results/failure_analysis.json)
+The dev checkpoint contains 401 of 1,155 planned responses. HTTP 503 affected 48 requests (10.69%, n=449 dev attempts). Retries recovered 48 failed attempts across all error types. This is a request-level snapshot. Failed requests do not count as incorrect rankings. These figures are stale: results/llm_progress.json later records 748 of 1,155 responses, and the failure ledger was not regenerated because it needs the original checkpoint insertion order. [Failure ledger](results/failure_analysis.json)
 
 ## Quick start
 

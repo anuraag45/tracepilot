@@ -61,9 +61,11 @@ def invalid_request(request, exc):
 
 def parse_ip(value):
     try:
-        return ipaddress.ip_address(value.strip())
+        address = ipaddress.ip_address(value.strip())
     except ValueError:
         return None
+    # A dual-stack socket reports IPv4 clients as ::ffff:a.b.c.d. Treat them as IPv4.
+    return getattr(address, "ipv4_mapped", None) or address
 
 
 def trusted(address):

@@ -115,3 +115,12 @@ def test_prefix_option_selects_older_set(setup, capsys):
     assert "attempts: restored, 4 rows" in capsys.readouterr().out
     with closing(sqlite3.connect(data / "experiments" / "dev-gemini.sqlite3")) as db:
         assert db.execute("SELECT COUNT(*) FROM rows").fetchone() == (2,)
+
+
+def test_refuses_same_count_different_ledger_content(setup):
+    argv, data, _, _ = setup
+    restore.main(argv)
+    with closing(sqlite3.connect(data / "gemini_quota.sqlite3")) as db, db:
+        db.execute("UPDATE attempts SET status='error' WHERE rowid=3")
+    with pytest.raises(SystemExit, match="differ"):
+        restore.main(argv)
