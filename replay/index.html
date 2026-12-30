@@ -114,6 +114,13 @@ button[aria-pressed=true]{background:#382b24;color:#ffbe94;box-shadow:inset 3px 
 const cases=/*REPLAYS*/[], $=s=>document.querySelector(s), picker=$('select');
 const node=(tag,text)=>Object.assign(document.createElement(tag),{textContent:text});
 cases.forEach(c=>picker.add(new Option(c.name)));
+function empty(){
+ picker.disabled=true;
+ document.querySelectorAll('body>div,body>main').forEach(el=>el.hidden=true);
+ const note=node('p','No recorded cases are available in this build, so there is nothing to replay.');
+ note.setAttribute('role','status');note.style.padding='18px';
+ document.querySelector('header').after(note);
+}
 function show(){
  const {timeline:t,candidates,packages,ordering}=cases[picker.selectedIndex].payload;
  const pts=t.points, vs=pts.map(p=>p.value), low=Math.min(...vs),high=Math.max(...vs);
@@ -150,5 +157,5 @@ function show(){
   };$('nav').append(b);
  });$('button').click();
 }
-picker.onchange=show;show();
+picker.onchange=show;cases.length?show():empty();
 </script></html>

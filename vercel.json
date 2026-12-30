@@ -1,1 +1,1 @@
-{"framework":null,"installCommand":"","buildCommand":"","outputDirectory":"replay"}
+{"framework":null,"installCommand":"","buildCommand":"python3 -m scripts.static_replay","outputDirectory":"dist/tracepilot-replay"}
