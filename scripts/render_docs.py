@@ -82,6 +82,12 @@ def context():
         f"Retries recovered {failures['recovered_attempts']} failed attempts across all error types. "
         "This is a request-level snapshot. Failed requests do not count as incorrect rankings."
     )
+    later = values.get("llm_progress", {}).get("quota", {}).get("requests_with_token_usage", 0)
+    if later > failures["responses"]:
+        canonical["transport"] += (
+            f" These figures are stale: results/llm_progress.json later records {later:,} of "
+            f"{failures['planned']:,} responses, and the failure ledger was not regenerated because it "
+            "needs the original checkpoint insertion order.")
     current = values.get("test_ablations")
     canonical["evaluation_state"] = ("The frozen held-out Gemini experiment is complete."
                                      if current and current.get("complete") else
@@ -179,7 +185,7 @@ def main():
         output = render(source.read_text(encoding="utf-8"), values)
         if args.check:
             if not target.is_file() or target.read_text(encoding="utf-8") != output:
-                raise SystemExit(f"Stale or missing document: {target}")
+                raise SystemExit(f"Stale or missing document: {target} (run `make render` first)")
         else:
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(output, encoding="utf-8", newline="\n")

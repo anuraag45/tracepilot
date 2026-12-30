@@ -41,3 +41,50 @@ test("Sock Shop replay states trace availability", async ({page}) => {
     .getByRole("button", {name: "Investigate"}).click();
   await expect(page.getByText("No traces were recorded for this case.")).toBeVisible({timeout: 25_000});
 });
+
+for (const route of ["/", "/benchmark"]) {
+  test(`no horizontal overflow at 375px on ${route}`, async ({page}) => {
+    await page.setViewportSize({width: 375, height: 800});
+    await page.goto(route);
+    await page.getByRole("heading", {level: 2}).first().waitFor();
+    await page.waitForLoadState("networkidle");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  });
+}
+
+test("investigation page has no overflow at 375px and controls are labelled", async ({page}) => {
+  await page.setViewportSize({width: 375, height: 800});
+  await page.goto("/");
+  await page.getByRole("button", {name: "Investigate Online Boutique: cpu pressure"}).click();
+  await expect(page.getByRole("heading", {name: "Ranked services"})).toBeVisible({timeout: 25_000});
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  for (const button of await page.getByRole("button").all()) {
+    expect((await button.innerText()).trim() || (await button.getAttribute("aria-label"))).toBeTruthy();
+  }
+});
+
+test("service ranking is operable by keyboard", async ({page}) => {
+  await page.goto("/");
+  await page.getByRole("button", {name: /Investigate Online Boutique/}).focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("heading", {name: "Ranked services"})).toBeVisible({timeout: 25_000});
+  const second = page.getByRole("button", {name: /^2/});
+  await second.focus();
+  await page.keyboard.press("Enter");
+  await expect(second).toHaveAttribute("aria-pressed", "true");
+});
+
+test("filter input is labelled and an empty filter says so", async ({page}) => {
+  await page.goto("/");
+  await page.getByLabel("Filter cases").fill("no such case");
+  await expect(page.getByText("No cases match this filter.")).toBeVisible();
+});
+
+test("unknown pages and unknown investigations show a way back", async ({page}) => {
+  await page.goto("/no-such-page");
+  await expect(page.getByRole("heading", {name: "Page not found"})).toBeVisible();
+  await page.getByRole("link", {name: "Back to Cases"}).click();
+  await expect(page.getByRole("heading", {name: "Incident cases"})).toBeVisible();
+  await page.goto("/investigations/does-not-exist");
+  await expect(page.locator(".notice[role=alert]")).toContainText("Return to Cases");
+});

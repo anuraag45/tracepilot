@@ -1,6 +1,6 @@
 {
   "model": "gemini-3.5-flash-lite",
   "status": "passed",
-  "latency_ms": 1807,
+  "latency_ms": 12295,
   "schema_valid": true
 }

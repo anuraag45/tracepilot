@@ -1,3 +1,4 @@
+import { isIP } from "node:net";
 import type { NextRequest } from "next/server";
 
 export const runtime = "nodejs";
@@ -7,6 +8,19 @@ type Context = { params: Promise<{ path: string[] }> };
 const uuid = "[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}";
 const getPaths = new RegExp(`^(health|cases|benchmark/results|investigations/${uuid}(?:/report)?)$`, "i");
 const postPaths = new RegExp(`^(cases|cases/${uuid}/investigate)$`, "i");
+
+// Next cannot see the socket peer, so a client-supplied X-Forwarded-For is only
+// meaningful when TRACEPILOT_WEB_PROXY_HOPS trusted proxies sit in front of it.
+// With 0 hops (default) nothing is forwarded. The raw client header is never passed on.
+function clientAddress(request: NextRequest): string | null {
+  const hops = Number.parseInt(process.env.TRACEPILOT_WEB_PROXY_HOPS ?? "0", 10);
+  if (!Number.isInteger(hops) || hops < 1) return null;
+  const header = request.headers.get("x-forwarded-for") ?? "";
+  if (header.length > 1024) return null;
+  const entries = header.split(",").map((entry) => entry.trim());
+  const candidate = entries[entries.length - hops];
+  return candidate && isIP(candidate) ? candidate : null;
+}
 
 async function proxy(request: NextRequest, context: Context) {
   const { path } = await context.params;
@@ -38,6 +52,8 @@ async function proxy(request: NextRequest, context: Context) {
     const value = request.headers.get(key);
     if (value) headers.set(key, value);
   }
+  const client = clientAddress(request);
+  if (client) headers.set("x-forwarded-for", client);
   const init: RequestInit & { duplex?: "half" } = {method: request.method, headers, cache: "no-store",
                                                  redirect: "error", signal: AbortSignal.timeout(45_000)};
   if (write && request.body) { init.body = request.body; init.duplex = "half"; }

@@ -21,13 +21,22 @@ from research.ranking import validate_response
 
 redis = Redis.from_url(REDIS_URL, socket_connect_timeout=2)
 logger = logging.getLogger("tracepilot.worker")
+USER_FAILURES = {"no_rankable_metrics"}
+
+
+def provider():
+    value = os.environ.get("LLM_PROVIDER", "none")
+    if value not in {"none", "gemini"}:
+        logger.warning("LLM_PROVIDER=%r is not 'none' or 'gemini' (lowercase); using rule-based fusion", value[:40])
+        return "none"
+    return value
 
 
 def choose(case, evidence):
     order = evidence["ordering"]
     if case.source == "benchmark":
         return order, "Rule-based fusion (B1)", None, {}, None
-    if os.environ.get("LLM_PROVIDER", "none") != "gemini":
+    if provider() != "gemini":
         return order, "Rule-based fusion (B1)", None, {}, None
     baseline, packages = evidence["candidates"], evidence["packages"]
     ids = {pack["service"]: {entry["id"] for entry in pack["evidence"]} for pack in packages}
@@ -70,11 +79,11 @@ def mark_failed(job, connection, exc_type, value, traceback):
     mark_error(job.args[0])
 
 
-def mark_error(investigation_id):
+def mark_error(investigation_id, code="investigation_failed"):
     with Session.begin() as db:
         db.execute(update(Investigation).where(
             Investigation.id == investigation_id, Investigation.state.in_(["queued", "running"])
-        ).values(state="failed", fallback="investigation_failed"))
+        ).values(state="failed", fallback=code))
 
 
 def run_investigation(investigation_id):
@@ -122,7 +131,7 @@ def run_investigation(investigation_id):
     except Exception as exc:
         logger.error(json.dumps({"event": "investigation_failed", "investigation_id": investigation_id,
                                  "error_type": type(exc).__name__}))
-        mark_error(investigation_id)
+        mark_error(investigation_id, str(exc) if str(exc) in USER_FAILURES else "investigation_failed")
 
 
 def main():

@@ -38,20 +38,20 @@ export default function BenchmarkPage() {
         </article>)}</div>
       </section>
       <section className="surface baseline-table"><div className="section-header"><div><h2>Development Top-1 by fault</h2><p>Each row uses the same cases for both methods.</p></div></div>
-        <div className="scroll-table"><table><thead><tr><th>Fault</th><th>Cases</th><th>BARO</th><th>Rule-based fusion</th></tr></thead>
+        <div className="scroll-table" tabIndex={0} role="region" aria-label="Development Top-1 by fault"><table><thead><tr><th>Fault</th><th>Cases</th><th>BARO</th><th>Rule-based fusion</th></tr></thead>
           <tbody>{Object.entries(dev.methods.B0.breakdown.fault).map(([fault, values]) => <tr key={fault}>
             <td>{fault}</td><td>{values.n}</td><td>{percent(values.top1)}</td><td>{percent(dev.methods.B1.breakdown.fault[fault]?.top1)}</td>
           </tr>)}</tbody></table></div>
       </section>
     </>}
     {data?.test_ablations && <section className="surface baseline-table"><div className="section-header"><div><h2>Held-out ablations</h2><p>{data.test_ablations.count} cases</p></div></div>
-      <div className="scroll-table"><table><thead><tr><th>Method</th><th>Mean Top-1</th><th>Mean Top-3</th><th>Mean Avg@5</th></tr></thead>
+      <div className="scroll-table" tabIndex={0} role="region" aria-label="Held-out ablations"><table><thead><tr><th>Method</th><th>Mean Top-1</th><th>Mean Top-3</th><th>Mean Avg@5</th></tr></thead>
         <tbody>{Object.entries(data.test_ablations.methods).map(([method, value]) => <tr key={method}><td>{method}</td>
           <td>{percent(value.aggregate?.top1?.mean ?? value.top1)}</td><td>{percent(value.aggregate?.top3?.mean ?? value.top3)}</td><td>{percent(value.aggregate?.avg5?.mean ?? value.avg5)}</td>
         </tr>)}</tbody></table></div></section>}
     {baseline && <section className="surface baseline-table">
       <div className="section-header"><div><h2>Baseline availability</h2><p>Every attempted method, including timeouts and unavailable implementations.</p></div></div>
-      <div className="scroll-table"><table><thead><tr><th>Method</th><th>Outcome</th><th>Scored cases</th><th>Top-1</th></tr></thead><tbody>
+      <div className="scroll-table" tabIndex={0} role="region" aria-label="Baseline availability"><table><thead><tr><th>Method</th><th>Outcome</th><th>Scored cases</th><th>Top-1</th></tr></thead><tbody>
         {Object.entries(baseline.methods).map(([name, value]) => <tr key={name}><td>{name}{name === baseline.b0 && <span className="choice">B0</span>}</td>
           <td>{value.outcomes.unavailable ? "Unavailable" : value.process}</td><td>{value.coverage} / {baseline.count}</td><td>{percent(value.scores.top1)}</td>
         </tr>)}

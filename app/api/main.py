@@ -1,6 +1,7 @@
 """HTTP endpoints for local TracePilot investigation and benchmark replay."""
 
 from datetime import datetime, timezone
+import ipaddress
 import json
 import logging
 from pathlib import Path
@@ -18,9 +19,10 @@ from redis.exceptions import RedisError
 from rq import Queue
 from sqlalchemy import select, text
 from starlette.concurrency import run_in_threadpool
+from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.api.archive import InvalidArchive, load_archive
-from app.api.config import MAX_UPLOAD, ORIGIN, QUEUE, REDIS_URL, STORAGE
+from app.api.config import MAX_UPLOAD, ORIGIN, QUEUE, REDIS_URL, STORAGE, TRUSTED_PROXY_CIDRS
 from app.api.db import Candidate, Case, Evidence, Investigation, Report, Session
 
 logger = logging.getLogger("uvicorn.error")
@@ -39,14 +41,60 @@ def error(request, code, status):
                         status_code=status)
 
 
-@app.exception_handler(HTTPException)
+ROUTING_ERRORS = {"Not Found": "not_found", "Method Not Allowed": "method_not_allowed"}
+
+
+@app.exception_handler(StarletteHTTPException)
 def http_error(request, exc):
-    return error(request, exc.detail if isinstance(exc.detail, str) else "request_rejected", exc.status_code)
+    # Starlette raises its own HTTPException for unknown paths and wrong methods,
+    # so handle the base class to keep one error shape for every response.
+    detail = exc.detail if isinstance(exc.detail, str) else "request_rejected"
+    response = error(request, ROUTING_ERRORS.get(detail, detail), exc.status_code)
+    response.headers.update(exc.headers or {})
+    return response
 
 
 @app.exception_handler(RequestValidationError)
 def invalid_request(request, exc):
     return error(request, "invalid_request", 422)
+
+
+def parse_ip(value):
+    try:
+        address = ipaddress.ip_address(value.strip())
+    except ValueError:
+        return None
+    # A dual-stack socket reports IPv4 clients as ::ffff:a.b.c.d. Treat them as IPv4.
+    return getattr(address, "ipv4_mapped", None) or address
+
+
+def trusted(address):
+    return any(address.version == network.version and address in network for network in TRUSTED_PROXY_CIDRS)
+
+
+def bucket(address):
+    if address.version == 6:
+        return f"{ipaddress.ip_network(f'{address}/64', strict=False).network_address}/64"
+    return str(address)
+
+
+def client_ip(request):
+    """Rate-limit identity. X-Forwarded-For is honoured only when the socket peer is a trusted proxy."""
+    peer = request.client.host if request.client else "unknown"
+    peer_ip = parse_ip(peer)
+    if peer_ip is None:
+        return peer
+    if not trusted(peer_ip):
+        return bucket(peer_ip)
+    forwarded = request.headers.get("x-forwarded-for", "")
+    if len(forwarded) <= 1024:
+        for entry in reversed(forwarded.split(",")):
+            address = parse_ip(entry)
+            if address is None:
+                break
+            if not trusted(address):
+                return bucket(address)
+    return bucket(peer_ip)
 
 
 @app.middleware("http")
@@ -59,7 +107,7 @@ async def protections(request: Request, call_next):
             if origin and origin != ORIGIN:
                 response = error(request, "origin_not_allowed", 403)
             else:
-                source = request.client.host if request.client else "unknown"
+                source = client_ip(request)
                 minute = int(time.time() // 60)
                 key = f"tracepilot:write:{source}:{minute}"
                 count = await run_in_threadpool(redis.eval, RATE_SCRIPT, 1, key)

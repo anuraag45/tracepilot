@@ -14,3 +14,7 @@ __pycache__/
 /app/web/playwright-report/
 /app/web/test-results/
 /.coverage
+/tracepilot-local.sqlite3
+
+# Audit screenshots are kept out of the repo; see AUDIT.md
+docs/audit-screenshots/

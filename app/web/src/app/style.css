@@ -15,7 +15,7 @@ body { color: var(--ink); background: var(--paper); font: 15px/1.5 "DM Sans Vari
 button, input { font: inherit; }
 a { color: inherit; text-decoration: none; }
 button, a { -webkit-tap-highlight-color: transparent; }
-:focus-visible { outline: 3px solid #3d9dd2; outline-offset: 3px; }
+:focus-visible { outline: 3px solid #0b6fa4; outline-offset: 3px; }
 h1, h2, h3, p { margin: 0; }
 code, .position { font-family: "IBM Plex Mono", monospace; }
 .shell { min-height: 100vh; display: grid; grid-template-columns: 222px minmax(0, 1fr); }
@@ -166,4 +166,25 @@ th:last-child, td:last-child { padding-right: 22px; }
  .rail nav a,.rank-button,.case-list tbody tr{transition:background-color .18s}
  .case-icon svg{transition:transform .3s}
  .case-list tr:hover .case-icon svg{transform:rotate(-15deg)}
+}
+
+/* Audit fixes: screen-reader-only text inside scroll containers must not widen the page. */
+.scroll-table{position:relative}
+.scroll-table:focus-visible{outline-offset:-3px}
+.search input::placeholder{color:var(--muted);opacity:1}
+.table-note{color:var(--muted)}
+.inline-link{text-decoration:underline;font-weight:700}
+.notice p+p{margin-top:4px}
+.rail nav a:focus-visible,.brand:focus-visible{outline-color:#ffd2aa}
+.rank-button:focus-visible{position:relative}
+.not-found{display:grid;gap:10px;justify-items:start;padding:70px 0}
+.not-found h1{font-size:clamp(30px,4vw,49px);letter-spacing:-.045em}
+.not-found p{color:var(--muted)}
+@media(max-width:700px){
+  .dependency-graph{grid-template-columns:1fr}
+  .dependency-graph > span[aria-hidden]{transform:rotate(90deg);justify-self:center}
+  .dependency-graph > div{grid-auto-flow:row}
+  .method-grid article{padding:17px 15px}
+  .search input{width:100%;min-width:0}
+  .search{flex:1 1 150px}
 }

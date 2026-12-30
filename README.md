@@ -83,7 +83,7 @@ The [offline clean-checkout audit](results/clean_checkout_audit.json) recorded 2
 
 The free-tier runner reserves quota before each attempt, including retries. It resets the daily counter at Pacific midnight, backs off on transient failures and persists completed work by run, case, configuration and repetition.
 
-The dev checkpoint contains 401 of 1,155 planned responses. HTTP 503 affected 48 requests (10.69%, n=449 dev attempts). Retries recovered 48 failed attempts across all error types. This is a request-level snapshot. Failed requests do not count as incorrect rankings. [Failure ledger](results/failure_analysis.json)
+The dev checkpoint contains 401 of 1,155 planned responses. HTTP 503 affected 48 requests (10.69%, n=449 dev attempts). Retries recovered 48 failed attempts across all error types. This is a request-level snapshot. Failed requests do not count as incorrect rankings. These figures are stale: results/llm_progress.json later records 748 of 1,155 responses, and the failure ledger was not regenerated because it needs the original checkpoint insertion order. [Failure ledger](results/failure_analysis.json)
 
 ## Quick start
 
@@ -98,11 +98,11 @@ Leave credentials blank for offline use. With the test environment installed, ru
 
 ## Reproduce
 
-- Create a Python virtual environment and pass its interpreter path as `PYTHON` to Make. Use `make setup-test`, then `make reproduce` for the paper comparison. The application and the portable replay assets use the pinned upstream package.
+- Use Python 3.12 or newer (CI runs 3.14.11; `contourpy==1.4.0` in `requirements-figures.txt` does not install on 3.11). Create a virtual environment and pass its interpreter path as `PYTHON` to Make. Use `make setup-test`, then `make reproduce` for the paper comparison. The application and the portable replay assets use the pinned upstream package.
 - Use `make setup-extended-windows` and `make setup-rcd` with the pinned modern and legacy Python interpreters for the baseline inventory, then `make bench`. See [runtime details](docs/REPRODUCTION.md).
 - Use `make bench-offline` for the deterministic development table and `make figures` for charts. Use a fresh named checkpoint when the experiment code changes.
 - The [live evaluation procedure](docs/REPRODUCTION.md) is separate from offline reproduction and requires an approved free-tier project.
-- Use `make test`, `make render`, and `make check` for tests, documents, and consistency checks. Use `npm --prefix app/web run smoke` while the Compose stack is running for browser verification.
+- Use `make test`, `make render`, and `make check` (run `make render` first, because `make check` reads the documents it writes to `dist/`) for tests, documents, and consistency checks. Use `npm --prefix app/web run smoke` while the Compose stack is running for browser verification.
 
 The [clean-checkout audit](results/clean_checkout_audit.json) records the verified offline commands.
 
