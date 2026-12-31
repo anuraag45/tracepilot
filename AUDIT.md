@@ -196,3 +196,9 @@ The held-out evaluation, experiment freeze, release tag and gate changes remain 
 - **FIXED:** The Windows ZIP archive guard now checks the original member name because Python normalizes its parsed filename on Windows. The existing regression sends the literal member name on both Windows and Linux and still requires the same rejection.
 - **Verified:** `python -m ruff check app research scripts tests` passed. `python -m pytest -q` passed all 89 tests on Windows, with one Starlette TestClient deprecation warning.
 - **BLOCKED:** At the follow-up check the Pacific day was still December 30, the ledger had used 450 of 450 attempts, and `LLM_API_KEY` was absent from both the process and the Windows user/machine environment. The next device check is five minutes after the Pacific reset. The remaining 407 responses, updated reports, and freeze proposal await live resumption.
+
+## Dev checkpoint, 31 December 2026 Pacific
+
+**BLOCKED** — On 2026-12-31 Pacific, the runner reached `local_daily_quota` after 450 attempts (one successful smoke, 353 dev successes and 96 HTTP 503s). The next reset is 2027-01-01 00:00 Pacific (08:00 UTC). M1 needs 10 more responses and M2, M3, M3P2 and M3P3 each need 11, for 54 total. Analysis, generated docs and the freeze proposal await complete dev results.
+
+Ran `python -m research.experiments --mode gemini --run-id dev-gemini` in foreground chunks. The cumulative `results/live_checkpoints/dev-gemini-quota11` exports at `e73ab21` contain 1,350 attempts and 1,101 raw responses with 1,101 fusion rows. Verified the first 900 attempts match quota03. No held-out evaluation or freeze.
