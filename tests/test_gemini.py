@@ -150,3 +150,26 @@ def test_limit_above_safety_margin_fails(tmp_path):
     config["GEMINI_REQUESTS_PER_DAY"] = "451"
     with pytest.raises(ProviderError, match="exceeds_safety_cap"):
         Gemini(tmp_path / "quota", config)
+
+
+def test_rotation_requires_process_key(monkeypatch, tmp_path):
+    from scripts import rotation_gate
+
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.delenv("LLM_API_KEY", raising=False)
+    with pytest.raises(SystemExit, match="LLM_API_KEY"):
+        rotation_gate.main()
+
+
+def test_rotation_preserves_process_key(monkeypatch):
+    from scripts import rotation_gate
+    import os
+
+    def check_environment(*args, **kwargs):
+        assert os.environ.get("LLM_API_KEY") == "fixture-key"
+        raise SystemExit("checked before transport")
+
+    monkeypatch.setenv("LLM_API_KEY", "fixture-key")
+    monkeypatch.setattr(rotation_gate, "Gemini", check_environment)
+    with pytest.raises(SystemExit, match="checked before transport"):
+        rotation_gate.main()
