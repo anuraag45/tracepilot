@@ -21,21 +21,21 @@ On 77 dev cases, rule-based fusion showed no measurable benefit. Top-1 changed b
 
 | Method | Run outcome | Scored / dev cases | Other recorded outcomes |
 | --- | --- | ---: | --- |
-| baro | completed | 77 / 77 | — |
-| causalrca | timeout | 0 / 77 | — |
-| circa | timeout | 2 / 77 | — |
-| e_diagnosis | timeout | 18 / 77 | — |
-| easyrca | timeout | 0 / 77 | — |
-| microcause | timeout | 0 / 77 | — |
-| mscred | timeout | 0 / 77 | — |
-| rcd | timeout | 1 / 77 | — |
-| run | timeout | 0 / 77 | — |
-| microrank | timeout | 0 / 77 | — |
+| baro | completed | 77 / 77 | â€” |
+| causalrca | timeout | 0 / 77 | â€” |
+| circa | timeout | 2 / 77 | â€” |
+| e_diagnosis | timeout | 18 / 77 | â€” |
+| easyrca | timeout | 0 / 77 | â€” |
+| microcause | timeout | 0 / 77 | â€” |
+| mscred | timeout | 0 / 77 | â€” |
+| rcd | timeout | 1 / 77 | â€” |
+| run | timeout | 0 / 77 | â€” |
+| microrank | timeout | 0 / 77 | â€” |
 | tracerca | timeout | 27 / 77 | missing_modality: 29 |
 | pdiagnose | unavailable | 0 / 77 | unavailable: 1 |
-| mmbaro | timeout | 11 / 77 | — |
-| mmcirca | timeout | 6 / 77 | — |
-| mmrcd | timeout | 0 / 77 | — |
+| mmbaro | timeout | 11 / 77 | â€” |
+| mmcirca | timeout | 6 / 77 | â€” |
+| mmrcd | timeout | 0 / 77 | â€” |
 
 Earlier run outcomes with recorded errors or unavailability:
 - Run `20261220T132058503640Z`: rcd: error (77), pdiagnose: unavailable (1), mmbaro: error (8), mmcirca: error (11), mmrcd: error (21).
@@ -43,7 +43,25 @@ Earlier run outcomes with recorded errors or unavailability:
 
 The dev checkpoint contains 1,155 of 1,155 planned responses. HTTP 503 affected 246 requests (17.53%, n=1403 dev attempts). Retries recovered 248 failed attempts across all error types. This is a request-level snapshot. Failed requests do not count as incorrect rankings.
 
-Held-out evaluation has not started. H1 remains untested. No live conclusions about cost, latency, citation validity, or evidence ablations follow from the deterministic results.
+Across 178 held-out cases, M3P3 ranked the true service first in 69.10% of cases versus 26.97% for BARO. The preregistered hypothesis of improved Top-1 accuracy was supported.
+
+| Method | Top-1 | Top-3 | Avg@5 |
+| --- | ---: | ---: | ---: |
+| BARO | 26.97% | 87.08% | 76.18% |
+| Rule-based fusion | 25.84% | 88.20% | 74.27% |
+| M3P3 | 69.10% | 88.76% | 85.17% |
+
+Paired differences for M3P3 versus BARO across 178 cases (95% intervals from 10,000 case bootstrap samples)
+
+- Top-1 +42.13 percentage points [+34.27, +50.00].
+- Top-3 +1.69 percentage points [-0.56, +4.49].
+- Avg@5 +8.99 percentage points [+6.97, +10.90].
+
+M3P3 corrected 78 BARO Top-1 misses and lost 3 previously correct cases (exact two-sided McNemar p = 7.33229e-20).
+
+The free-tier run used 179 attempts for 178 responses at $0.00 per case. Mean generation time including waits was 3.09 s. Invalid output rate was 0.00% and citation validity was 100.00% (n=178). Citation checks verify references. They cannot establish causality.
+
+The true service appeared in 165 of 178 shortlists (92.70%). Within those shortlists, M3P3 achieved 74.55% Top-1 and 95.76% Top-3.
 
 ## Screenshots
 

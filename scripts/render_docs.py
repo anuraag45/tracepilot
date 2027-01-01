@@ -36,6 +36,67 @@ def spec_values():
     return {"title": title, "version": version, "schedule": schedule}
 
 
+def final_results(report, rankings):
+    name = report["selected"]
+    methods = report["methods"]
+    live = methods[name]
+    n = report["count"]
+    decision = "supported" if report["h1"]["supported"] else "not supported"
+    state = (f"Across {n} held-out cases, {name} ranked the true service first in "
+             f"{live['aggregate']['top1']['mean']:.2%} of cases versus {methods['B0']['top1']:.2%} for BARO. "
+             f"The preregistered hypothesis of improved Top-1 accuracy was {decision}.")
+    rows = ["| Method | Top-1 | Top-3 | Avg@5 |",
+            "| --- | ---: | ---: | ---: |"]
+    for key, label in (("B0", "BARO"), ("B1", "Rule-based fusion"), (name, name)):
+        record = methods[key]
+        scores = [record["aggregate"][m]["mean"] if key == name else record[m]
+                  for m in ("top1", "top3", "avg5")]
+        rows.append(f"| {label} | " + " | ".join(f"{s:.2%}" for s in scores) + " |")
+    rows.extend(["", f"Paired differences for {name} versus BARO across {n} cases "
+                 "(95% intervals from 10,000 case bootstrap samples)", ""])
+    for m, label in (("top1", "Top-1"), ("top3", "Top-3"), ("avg5", "Avg@5")):
+        delta = live["paired_vs_b0"][m + "_delta"]
+        lo, hi = delta["ci95"]
+        rows.append(f"- {label} {delta['estimate'] * 100:+.2f} percentage points "
+                    f"[{lo * 100:+.2f}, {hi * 100:+.2f}].")
+    test = report["mcnemar"]
+    quota = report["quota"]
+    rows.extend(["", f"{name} corrected {test['wins']} BARO Top-1 misses and lost {test['losses']} "
+                 f"previously correct cases (exact two-sided McNemar p = {test['exact_p_two_sided']:.6g}).",
+                 "", f"The free-tier run used {quota['generation_requests']} attempts for {n} responses "
+                 f"at ${live['cost_per_case_usd']:.2f} per case. Mean generation time including waits was "
+                 f"{live['mean_latency_ms'] / 1000:.2f} s. Invalid output rate was "
+                 f"{live['invalid_output_rate']:.2%} and citation validity was "
+                 f"{live['citation_validity_rate']:.2%} (n={n}). Citation checks verify references. "
+                 "They cannot establish causality."])
+    eligible = live["per_repetition"][0]
+    rows.extend(["", f"The true service appeared in {eligible['conditional_n']} of {n} shortlists "
+                 f"({eligible['candidate_recall_at5']:.2%}). Within those shortlists, {name} achieved "
+                 f"{eligible['conditional_top1']:.2%} Top-1 and {eligible['conditional_top3']:.2%} Top-3."])
+    groups = ["### Top-1 by subgroup", "",
+              "| Group | Cases | BARO | Rule-based | " + name + " |",
+              "| --- | ---: | ---: | ---: | ---: |"]
+    for field in ("system", "fault", "trace_available"):
+        for group, info in live["breakdown"][field].items():
+            label = group if field != "trace_available" else ("With traces" if group == "True" else "Without traces")
+            scores = [methods[k]["breakdown"][field][group]["top1"] for k in ("B0", "B1", name)]
+            groups.append(f"| {label} | {info['n']} | " + " | ".join(f"{s:.2%}" for s in scores) + " |")
+    groups.extend(["", "These overlapping subgroups describe the same cases. Trace availability varies by "
+                   "system, so these differences cannot isolate the effect of traces.",
+                   "", f"Recorded usage was {quota['input_tokens']:,} input and {quota['output_tokens']:,} "
+                   "output tokens. Failed requests may lack token metadata."])
+    misses = [r for r in rankings[name] if r["truth"] not in r["ranking"][:1]]
+    absent = sum(r["truth"] not in r["candidates"] for r in misses)
+    fallback = sum(bool(r["fallback"]) and r["truth"] in r["candidates"] for r in misses)
+    failure = (f"Across {n} cases, {len(misses)} missed Top-1. Of these, {absent} lacked the true service "
+               f"in the shortlist, {fallback} used fallback with the truth present, and "
+               f"{len(misses) - absent - fallback} ranked another service first. "
+               f"The review sample contains {min(30, len(misses))} cases.")
+    return {"evaluation_state": state, "test_summary": "\n".join(rows), "test_groups": "\n".join(groups),
+            "failure_summary": failure}
+
+
+
 def context():
     values = {path.stem: read_json(path) for path in Path("results").glob("*.json")}
     canonical = spec_values()
@@ -60,7 +121,7 @@ def context():
     for name, info in baseline["methods"].items():
         other = ", ".join(f"{key}: {count}" for key, count in info["outcomes"].items() if key != "ok")
         state = "unavailable" if info["outcomes"].get("unavailable") else info["process"]
-        table.append(f"| {name} | {state} | {info['coverage']} / {baseline['count']} | {other or '—'} |")
+        table.append(f"| {name} | {state} | {info['coverage']} / {baseline['count']} | {other or 'â€”'} |")
     table.append("")
     table.append("Earlier run outcomes with recorded errors or unavailability:")
     for path in sorted(Path("results/baseline_runs").glob("*.json")):
@@ -96,26 +157,15 @@ def context():
                                      "Held-out evaluation has not started. H1 remains untested.")
     canonical["test_summary"] = "Held-out metrics are pending."
     if current and current.get("complete"):
-        rows = []
-        for name, item in current["methods"].items():
-            metrics = item.get("aggregate", {})
-            first = metrics.get("top1", {}).get("mean", item.get("top1"))
-            third = metrics.get("top3", {}).get("mean", item.get("top3"))
-            n = current["count"]
-            fifth = metrics.get("avg5", {}).get("mean", item.get("avg5"))
-            rows.append(f"- {name}: Top-1 {format_value(first, 'pct')} (n={n}), "
-                        f"Top-3 {format_value(third, 'pct')} (n={n}), "
-                        f"Avg@5 {format_value(fifth, 'pct')} (n={n}).")
-        paired = current["methods"][current["selected"]]["paired_vs_b0"]
-        for metric in ("top1", "top3", "avg5"):
-            delta = paired[metric + "_delta"]
-            rows.append(f"- Paired {metric} effect (n={current['count']}): "
-                        f"{format_value(delta['estimate'], 'pp')}, "
-                        f"95% CI {format_value(delta['ci95'], 'ci')}.")
-        test = current["mcnemar"]
-        rows.append(f"- Exact McNemar (n={test['n']}): p={test['exact_p_two_sided']:.6g}, "
-                    f"wins={test['wins']}, losses={test['losses']}.")
-        canonical["test_summary"] = "\n".join(rows)
+        canonical.update(final_results(current, values["test_live_rows"]))
+        table = ["| Development method | Top-1 | Top-3 | Avg@5 |", "| --- | ---: | ---: | ---: |"]
+        for method, summary in sorted(values["dev_ablations"]["methods"].items()):
+            if not method.startswith("M"):
+                continue
+            scores = [summary["aggregate"][m] for m in ("top1", "top3", "avg5")]
+            table.append(f"| {method} | " + " | ".join(
+                f"{v['mean']:.2%} ± {v['std']:.2%}" for v in scores) + " |")
+        canonical["dev_live_table"] = "\n".join(table)
     values["document_data"] = canonical
     return values
 

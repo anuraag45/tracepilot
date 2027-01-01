@@ -58,6 +58,38 @@ def main():
     value = json.loads(final.read_text(encoding="utf-8"))
     if not value.get("complete"):
         return
+    name = value["selected"]
+    methods = value["methods"]
+    live = methods[name]
+    fig, (left, right) = plt.subplots(1, 2, figsize=(10.2, 4.4), layout="constrained")
+    metrics = ("top1", "top3", "avg5")
+    labels = ("Top-1", "Top-3", "Avg@5")
+    for offset, key, label, color in ((-.24, "B0", "BARO", "#334a64"), (0, "B1", "Rule-based", "#869eb5"),
+                                     (.24, name, name, "#087f78")):
+        vals = [live["aggregate"][m]["mean"] if key == name else methods[key][m] for m in metrics]
+        bars = left.barh([2 - i - offset for i in range(3)], vals, height=.21, color=color, label=label)
+        left.bar_label(bars, labels=[f"{v:.1%}" for v in vals], padding=3, fontsize=8)
+    left.set(xlim=(0, 1.14), title="Service ranking accuracy", yticks=[2, 1, 0], yticklabels=labels)
+    left.xaxis.set_major_formatter(PercentFormatter(1, decimals=0))
+    left.legend(loc="upper center", bbox_to_anchor=(.5, -.09), ncol=3, frameon=False, fontsize=9)
+    right.axvline(0, color="#869eb5", ls="--", lw=1)
+    for i, m in enumerate(metrics):
+        delta = live["paired_vs_b0"][m + "_delta"]
+        lo, hi = [v * 100 for v in delta["ci95"]]
+        mid = delta["estimate"] * 100
+        right.plot([lo, hi], [2-i, 2-i], color="#087f78", lw=3)
+        right.scatter(mid, 2-i, color="#173756", s=48, zorder=3)
+        right.text(mid, 2.16-i, f"{mid:+.2f} pp", ha="center", fontsize=9)
+    right.set(yticks=[2, 1, 0], yticklabels=labels, ylim=left.get_ylim(), title=f"{name} minus BARO",
+              xlabel="Percentage points with paired 95% bootstrap intervals")
+    for ax in (left, right):
+        ax.spines[["top", "right", "left"]].set_visible(False)
+        ax.tick_params(axis="y", length=0)
+        ax.grid(axis="x", alpha=.16)
+        ax.set_axisbelow(True)
+    fig.suptitle(f"Held-out comparison across {value['count']} incidents", fontweight="bold", fontsize=15)
+    write(fig, "held_out_comparison")
+
     runs = [(key, entry) for key, entry in value["methods"].items() if key.startswith("M")]
     fig, axis = plt.subplots(figsize=(6.5, 4.1))
     centers = [entry["case_bootstrap"]["top1"]["estimate"] for _, entry in runs]
@@ -66,7 +98,7 @@ def main():
         [max(0, middle - bounds[0]) for middle, bounds in zip(centers, intervals)],
         [max(0, bounds[1] - middle) for middle, bounds in zip(centers, intervals)],
     ], color="#287e9a", capsize=5)
-    axis.set(ylabel="Mean Top-1", title="Held-out evidence ablations with case-bootstrap intervals")
+    axis.set(ylabel="Mean Top-1", title="Frozen Top-1 with case-bootstrap interval")
     axis.yaxis.set_major_formatter(PercentFormatter(1))
     write(fig, "held_out_ablation")
 

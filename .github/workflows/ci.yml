@@ -24,6 +24,8 @@ jobs:
       - run: make setup-test lint test reproduce
       - run: git diff --exit-code -- results/g0_reproduction.json
       - run: python scripts/fetch_metrics.py --dev
+      - run: python scripts/fetch_metrics.py --test
+      - run: python -m scripts.verify_final
       - run: make render check
       - run: git diff --exit-code -- README.md PORTFOLIO_CONTEXT.md results/document_data.json
       - run: npm --prefix app/web ci

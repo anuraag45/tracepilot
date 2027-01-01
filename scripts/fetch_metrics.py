@@ -33,6 +33,7 @@ def main() -> None:
     selection = parser.add_mutually_exclusive_group(required=True)
     selection.add_argument("--g0", action="store_true")
     selection.add_argument("--dev", action="store_true")
+    selection.add_argument("--test", action="store_true", help="Fetch only metrics for the frozen test split")
     args = parser.parse_args()
     fetch(args.data, "cases.parquet")
     index = pd.read_parquet(args.data / "cases.parquet")
@@ -41,7 +42,7 @@ def main() -> None:
         selected = selected[(selected.dataset == "RE2-TT") & (selected.fault == "cpu")]
     else:
         splits = json.loads((args.data / "splits.json").read_text(encoding="utf-8"))
-        selected = selected[selected.case.isin(splits["dev"])]
+        selected = selected[selected.case.isin(splits["test" if args.test else "dev"])]
     files = [f"{case}/metrics.parquet" for case in sorted(selected.case)]
     with ThreadPoolExecutor(max_workers=8) as pool:
         list(pool.map(lambda name: fetch(args.data, name), files))
