@@ -202,3 +202,9 @@ The held-out evaluation, experiment freeze, release tag and gate changes remain 
 **BLOCKED** — On 2026-12-31 Pacific, the runner reached `local_daily_quota` after 450 attempts (one successful smoke, 353 dev successes and 96 HTTP 503s). The next reset is 2027-01-01 00:00 Pacific (08:00 UTC). M1 needs 10 more responses and M2, M3, M3P2 and M3P3 each need 11, for 54 total. Analysis, generated docs and the freeze proposal await complete dev results.
 
 Ran `python -m research.experiments --mode gemini --run-id dev-gemini` in foreground chunks. The cumulative `results/live_checkpoints/dev-gemini-quota11` exports at `e73ab21` contain 1,350 attempts and 1,101 raw responses with 1,101 fusion rows. Verified the first 900 attempts match quota03. No held-out evaluation or freeze.
+
+## Dev checkpoint, 1 January 2027 Pacific
+
+**BLOCKED** on 2027-01-01 Pacific. The first dev request returned HTTP 401 (`gemini_http_401`) despite `LLM_API_KEY` being present. Stopped after one counted attempt out of 450. Replace the credential with a working Gemini free-tier key in the environment and restart Codex before resuming. The 54 remaining responses comprise 10 for M1 and 11 each for M2, M3, M3P2 and M3P3.
+
+The foreground run of `python -m research.experiments --mode gemini --run-id dev-gemini` added no responses. Checkpoint `dev-gemini-quota12` at `bf91bd2` preserves 1,351 cumulative attempts. `scripts.failure_analysis.audit()` verified 1,101 fusion rankings and found one pending failed attempt. Analysis publication, generated docs and the proposal await dev completion.

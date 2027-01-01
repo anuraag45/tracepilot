@@ -1,11 +1,11 @@
 # TracePilot status
 
 **Phase:** P2 live development evaluation, offline audit retained
-**State:** 1,101 of 1,155 dev responses saved. The runner paused at the Pacific daily cap on 31 December 2026.
+**State:** 1,101 of 1,155 dev responses saved. Gemini rejected authentication after the Pacific reset.
 
 ## Blocker
 
-**BLOCKED** — On 2026-12-31 Pacific, the runner reached `local_daily_quota` after 450 attempts (one successful smoke, 353 dev successes and 96 HTTP 503s). The next reset is 2027-01-01 00:00 Pacific (08:00 UTC). M1 needs 10 more responses and M2, M3, M3P2 and M3P3 each need 11, for 54 total. Analysis, generated docs and the freeze proposal await complete dev results. Revocation of the exposed credential still requires the owner’s Google account access.
+**BLOCKED** on 2027-01-01 Pacific. The first dev request returned HTTP 401 (`gemini_http_401`) despite `LLM_API_KEY` being present. Stopped after one counted attempt out of 450. Replace the credential with a working Gemini free-tier key in the environment and restart Codex before resuming. The 54 remaining responses comprise 10 for M1 and 11 each for M2, M3, M3P2 and M3P3.
 
 ## Fixed protocol and quota correction
 
@@ -49,7 +49,7 @@ The AI Studio limits reported by the user are 15 RPM, 250,000 TPM, and 500 RPD. 
 
 G0 and G1 remain passed. G2 is open: the structured generation smoke passed, but the dev ablations, committed freeze and held-out experiment are incomplete. G3 passed with the offline app and report flow. G4 checks passed locally, with hosted CI still unverified. G5 rendered and verified against available results; live findings and human inputs remain pending. The repeated clean-checkout offline rehearsal passed. The release tag is withheld.
 
-**Latest checkpoint** — Resume `python -m research.experiments --mode gemini --run-id dev-gemini` from the existing SQLite state after reset. Only if state is missing, restore with `python -m scripts.restore_checkpoint --prefix dev-gemini-quota11` first. Earlier dated instructions below describe historical checkpoints.
+**Latest checkpoint** — Resume `python -m research.experiments --mode gemini --run-id dev-gemini` from the existing SQLite state after authentication is restored. Only if state is missing, restore with `python -m scripts.restore_checkpoint --prefix dev-gemini-quota12` first. Earlier dated instructions below describe historical checkpoints.
 **Resume:** After the next Pacific reset (see 'Resume 2026-12-30'), use the same command (without `--freeze`), same ignored credential, same dev split and preregistered protocol. The SQLite checkpoint skips all completed response tuples. Do not begin held-out until dev is complete and `research/frozen_config.json` is committed. After the held-out run, regenerate final academic deliverables and repeat the clean-checkout audit before deciding whether to tag.
 
 ## Pacific reset handoff
