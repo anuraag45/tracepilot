@@ -196,3 +196,25 @@ The held-out evaluation, experiment freeze, release tag and gate changes remain 
 - **FIXED:** The Windows ZIP archive guard now checks the original member name because Python normalizes its parsed filename on Windows. The existing regression sends the literal member name on both Windows and Linux and still requires the same rejection.
 - **Verified:** `python -m ruff check app research scripts tests` passed. `python -m pytest -q` passed all 89 tests on Windows, with one Starlette TestClient deprecation warning.
 - **BLOCKED:** At the follow-up check the Pacific day was still December 30, the ledger had used 450 of 450 attempts, and `LLM_API_KEY` was absent from both the process and the Windows user/machine environment. The next device check is five minutes after the Pacific reset. The remaining 407 responses, updated reports, and freeze proposal await live resumption.
+
+## Dev checkpoint, 31 December 2026 Pacific
+
+**BLOCKED** — On 2026-12-31 Pacific, the runner reached `local_daily_quota` after 450 attempts (one successful smoke, 353 dev successes and 96 HTTP 503s). The next reset is 2027-01-01 00:00 Pacific (08:00 UTC). M1 needs 10 more responses and M2, M3, M3P2 and M3P3 each need 11, for 54 total. Analysis, generated docs and the freeze proposal await complete dev results.
+
+Ran `python -m research.experiments --mode gemini --run-id dev-gemini` in foreground chunks. The cumulative `results/live_checkpoints/dev-gemini-quota11` exports at `e73ab21` contain 1,350 attempts and 1,101 raw responses with 1,101 fusion rows. Verified the first 900 attempts match quota03. No held-out evaluation or freeze.
+
+## Dev checkpoint, 1 January 2027 Pacific
+
+**BLOCKED** on 2027-01-01 Pacific. The first dev request returned HTTP 401 (`gemini_http_401`) despite `LLM_API_KEY` being present. Stopped after one counted attempt out of 450. Replace the credential with a working Gemini free-tier key in the environment and restart Codex before resuming. The 54 remaining responses comprise 10 for M1 and 11 each for M2, M3, M3P2 and M3P3.
+
+The foreground run of `python -m research.experiments --mode gemini --run-id dev-gemini` added no responses. Checkpoint `dev-gemini-quota12` at `bf91bd2` preserves 1,351 cumulative attempts. `scripts.failure_analysis.audit()` verified 1,101 fusion rankings and found one pending failed attempt. Analysis publication, generated docs and the proposal await dev completion.
+
+## Development complete on 1 January 2027 Pacific
+
+The HTTP 401 blocker was resolved by credential rotation. The gate now keeps the process credential and refuses to run without it. The metered structured smoke passed at quota13. The foreground dev runner saved the last 54 responses at quota14 (`d382609`). The daily total was 57 attempts including the 401, one smoke and one HTTP 503.
+
+`python -m scripts.failure_analysis` verified 1,155 fusion rankings across three repetitions. All 248 failed dev attempts were recovered. The four smoke attempts are excluded from the 1,403 dev attempts. The generated reports and [proposal](results/freeze_proposal.md) use dev results only. Automation paused pending explicit approval. No freeze, held-out run, gate advancement or tag.
+
+## Owner-approved development freeze
+
+The owner approved M3P3 after reviewing the development proposal. Used `freeze_dev` with the completed report and the source digest from the dev checkpoint. Verified the exact prompt, model, parameters, selection rule and report digest against the proposal. `load_freeze` accepted the committed configuration. No new provider requests, held-out evaluation, gate changes or tags.

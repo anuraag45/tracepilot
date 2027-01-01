@@ -11,7 +11,8 @@ from research.gemini import Gemini, ProviderError
 
 
 def main():
-    os.environ.pop("LLM_API_KEY", None)
+    if not os.environ.get("LLM_API_KEY"):
+        raise SystemExit("Set LLM_API_KEY in the process environment")
     data = Path("data")
     result = Path("results/rotation_smoke.json")
     client = Gemini(data / "gemini_quota.sqlite3", run_id="rotation-smoke")

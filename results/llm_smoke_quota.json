@@ -1,8 +1,8 @@
 {
-  "generation_requests": 2,
-  "requests_with_token_usage": 2,
-  "input_tokens": 184,
-  "output_tokens": 106,
-  "total_tokens": 290,
-  "requests_with_total_token_usage": 2
+  "generation_requests": 3,
+  "requests_with_token_usage": 3,
+  "input_tokens": 276,
+  "output_tokens": 152,
+  "total_tokens": 428,
+  "requests_with_total_token_usage": 3
 }

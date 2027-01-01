@@ -1,11 +1,11 @@
 # TracePilot status
 
 **Phase:** P2 live development evaluation, offline audit retained
-**State:** Development evaluation paused at the 450-request Pacific-day cap on 30 December 2026. 748 of 1,155 dev responses are complete.
+**State:** All 1,155 dev responses are saved. The scheduled runner is paused.
 
-## Blocker
+## Approved experiment freeze
 
-Dev is not complete: 748 of 1,155 responses exist, 407 remain. The run stopped cleanly with `local_daily_quota` on the Pacific day 2026-12-30 after 450 of 450 counted attempts. The next reset is 2026-12-31 00:00 America/Los_Angeles (08:00 UTC). No held-out run began, no freeze was committed, and the old credential's revocation remains pending because authenticated Google account management is unavailable here. See the 'Resume 2026-12-30' section for counts and the remaining work.
+The owner approved the [M3P3 proposal](results/freeze_proposal.md). The [configuration](research/frozen_config.json) is frozen. The held-out experiment has not started. The following historical handoffs are superseded by this status.
 
 ## Fixed protocol and quota correction
 
@@ -37,7 +37,8 @@ The AI Studio limits reported by the user are 15 RPM, 250,000 TPM, and 500 RPD. 
 - [x] Verify the ignored credential path and scan historical Git objects and outputs. The scan found no Gemini-shaped strings or history matches; six key-like matches occur in installed dependencies and are documented in the redacted scan report.
 - [x] Complete the live structured-output smoke.
 - [x] Correct the Pacific-day quota, preserve the initial checkpoint, and verify saved raw/fusion rankings through the first corrected daily cap. The complete local suite passes with the quota tests.
-- [ ] Complete the live development ablations and commit the experiment freeze.
+- [x] Complete the live development ablations.
+- [x] Obtain approval before committing the experiment freeze.
 - [ ] Run the selected frozen held-out configuration and baselines once per case, with paired comparisons, subgroup analyses and failure taxonomy.
 - [x] P3 application and offline replays verified in Compose and Playwright.
 - [x] P4 local lint, type-check, container builds, Python tests, coverage, and production npm dependency audit. GitHub Actions workflow configured.
@@ -47,10 +48,11 @@ The AI Studio limits reported by the user are 15 RPM, 250,000 TPM, and 500 RPD. 
 
 ## Gates
 
-G0 and G1 remain passed. G2 is open: the structured generation smoke passed, but the dev ablations, committed freeze and held-out experiment are incomplete. G3 passed with the offline app and report flow. G4 checks passed locally, with hosted CI still unverified. G5 rendered and verified against available results; live findings and human inputs remain pending. The repeated clean-checkout offline rehearsal passed. The release tag is withheld.
+G0 and G1 remain passed. G2 is open: the structured generation smoke passed, and dev is complete. M3P3 is frozen. Held-out evaluation remains pending. G3 passed with the offline app and report flow. G4 checks passed locally, with hosted CI still unverified. G5 rendered and verified against available results; live findings and human inputs remain pending. The repeated clean-checkout offline rehearsal passed. The release tag is withheld.
 
-**Last command:** `python -m research.experiments --mode gemini --run-id dev-gemini` (no `--freeze`) paused with `local_daily_quota` on 2026-12-30; raw rows and ledger exported as `dev-gemini-quota03` and checked.
-**Resume:** After the next Pacific reset (see 'Resume 2026-12-30'), use the same command (without `--freeze`), same ignored credential, same dev split and preregistered protocol. The SQLite checkpoint skips all completed response tuples. Do not begin held-out until dev is complete and `research/frozen_config.json` is committed. After the held-out run, regenerate final academic deliverables and repeat the clean-checkout audit before deciding whether to tag.
+**Latest checkpoint** — `dev-gemini-quota14` preserves all 1,407 attempts including four smoke requests. The [failure analysis](results/failure_analysis.json) covers 1,403 dev attempts.
+
+## Historical handoffs (superseded)
 
 ## Pacific reset handoff
 - Confirmed against research/protocol.json before resumption. 77 dev cases × 5 configurations × 3 seeds (42, 137, 2027) = 1,155 requests before retries. Fixed P1 for M1 metrics, M2 metrics and logs, M3 all signals. M3P2 and M3P3 use all signals with P2 and P3. No other prompts. Score fusion is offline.
