@@ -3,7 +3,7 @@
     "app",
     "research"
   ],
-  "line_rate": 0.6822,
-  "lines_covered": 1056,
-  "lines_valid": 1548
+  "line_rate": 0.7263,
+  "lines_covered": 1170,
+  "lines_valid": 1611
 }

@@ -29,4 +29,4 @@
 27. **Why use a queue?** It separates slow analysis from the HTTP request and lets a case expose an investigation state during work.
 28. **Can the demo work offline?** Yes. Compose starts from portable development replay snapshots and renders reports without model calls.
 29. **Can you deploy publicly as-is?** The current deployment is a loopback workspace with one trust boundary. Public use requires authentication and operational controls.
-30. **What is the strongest conclusion available?** The baseline reproduction and deterministic dev comparison are measured. A claim about held-out LLM improvement awaits live evidence.
+30. **What is the strongest conclusion available?** {{res.document_data.evaluation_state}} The Top-3 interval included zero. The results apply to the evaluated benchmark and model.

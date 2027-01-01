@@ -13,11 +13,27 @@ On the reserved reproduction subset of {{res.g0_reproduction.count}} cases, BARO
 
 {{res.document_data.baseline_inventory}}
 
+### Gemini development results
+
+Each cell gives the mean and sample standard deviation over three seeds on the same {{res.dev_ablations.count}} cases. Fusion reuses each raw response. Only the three full-evidence variants and their fused rankings were eligible for selection.
+
+{{res.document_data.dev_live_table}}
+
 {{res.document_data.transport}}
+
+### Frozen comparison
 
 {{res.document_data.evaluation_state}}
 
 {{res.document_data.test_summary}}
+
+![Held-out accuracy and paired effects](../figures/held_out_comparison.png)
+
+{{res.document_data.test_groups}}
+
+The Top-1 gain came from Online Boutique (ob) and Sock Shop (ss). Train Ticket (tt) showed no net change. The paired Top-3 interval includes zero, so these results leave the direction of the Top-3 effect uncertain. The positive Avg@5 difference is consistent with moving the correct candidate closer to the front.
+
+{{res.document_data.failure_summary}} The stratified review sample is agent-proposed, human review pending.
 
 ![Development ranking comparison](../figures/development_comparison.png)
 

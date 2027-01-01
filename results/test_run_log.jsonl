@@ -1,0 +1,2 @@
+{"at": "2027-01-01T10:59:42.290472+00:00", "event": "start", "run_id": "test-gemini"}
+{"at": "2027-01-01T11:20:09.995488+00:00", "event": "complete", "pause": null, "run_id": "test-gemini", "staged": {"B0": 178, "B1": 178, "M3P3": 178, "M3P3_fusion": 178}}

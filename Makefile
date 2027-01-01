@@ -70,6 +70,10 @@ render: figures
 	"$(PYTHON)" -m scripts.render_docs
 
 check:
+ifneq ($(wildcard results/test_ablations.json),)
+	"$(PYTHON)" scripts/fetch_metrics.py --test
+	"$(PYTHON)" -m scripts.verify_final
+endif
 	"$(PYTHON)" -m scripts.consistency_check
 	"$(PYTHON)" -m scripts.dev_effects --check
 	"$(PYTHON)" -m scripts.secret_gate

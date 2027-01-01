@@ -12,4 +12,4 @@ The relational schema holds cases, investigations, candidates, evidence, reports
 
 ### Reproduction
 
-`make reproduce` runs the published baseline reproduction. `make bench` operates on dev. `make bench-offline` builds the deterministic comparison. `make bench-final FINAL=--final` requires a complete dev freeze and configured live access. `make figures` and `make render` build measured figures and academic files. The machine-readable results remain under `results/`.
+`make reproduce` runs the published baseline reproduction. `make bench` operates on dev. `make bench-offline` builds the deterministic comparison. The authorized run used the frozen configuration. Verify the published results offline with `python -m scripts.verify_final`. `make figures` and `make render` build measured figures and academic files. The machine-readable results remain under `results/`.

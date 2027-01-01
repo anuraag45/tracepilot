@@ -9,4 +9,4 @@ Exhibition window: {{res.document_data.schedule.ese}}.
 - **Interpretation.** Rule-based fusion showed no measurable benefit on the dev comparison.
 - **Limits.** {{res.document_data.evaluation_state}} Applicability is restricted to the observed benchmark.
 
-![Measured development comparison](figures/development_comparison.png)
+![Held-out comparison](figures/held_out_comparison.png)

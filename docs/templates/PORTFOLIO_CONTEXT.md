@@ -23,7 +23,9 @@ The held-out split stays frozen. The published reproduction uses a reserved RE2-
 
 {{res.document_data.transport}}
 
-{{res.document_data.evaluation_state}} No live conclusions about cost, latency, citation validity, or evidence ablations follow from the deterministic results.
+{{res.document_data.evaluation_state}}
+
+{{res.document_data.test_summary}}
 
 ## Screenshots
 

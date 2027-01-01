@@ -38,9 +38,17 @@ flowchart LR
 
 ## Research design
 
-The [split](data/splits.json) is fixed. Configuration selection uses development data only. The [registered protocol](research/protocol.json) varies metrics, logs, traces and prompt wording across independent seeds. Score fusion reuses the corresponding saved ranking without another request. A proposed configuration requires approval before freezing. The plan is one held-out evaluation with paired bootstrap intervals for Top-1, Top-3 and Avg@5 and an exact McNemar test for Top-1 against BARO.
+The [split](data/splits.json) is fixed. Configuration selection uses development data only. The [registered protocol](research/protocol.json) varies metrics, logs, traces and prompt wording across independent seeds. Score fusion reuses the corresponding saved ranking without another request. The approved configuration was evaluated once per case against both baselines.
 
-## Measured results
+## Held-out results
+
+{{res.document_data.test_summary}}
+
+The Top-3 interval includes zero. The Top-1 gain came from Online Boutique and Sock Shop. M3P3 and BARO tied on Train Ticket. These are injected benchmark faults, and the results do not establish production performance.
+
+[Full statistics and subgroups](results/test_ablations.json) · [Paired rankings](results/test_live_rows.json) · [Failure sample](results/failure_sample.json)
+
+## Reproduction and development results
 
 The reserved RE2-TT CPU stratum reproduced the paper's rounded BARO scores on {{res.g0_reproduction.count}} cases. Measured Top-1 was {{res.g0_reproduction.measured.top1|pct}}, Top-3 was {{res.g0_reproduction.measured.top3|pct}}, and Avg@5 was {{res.g0_reproduction.measured.avg5|pct}}. Published values and differences are in [G0 JSON](results/g0_reproduction.json).
 
@@ -81,11 +89,11 @@ Leave credentials blank for offline use. With the test environment installed, ru
 - Use Python 3.12 or newer (CI runs 3.14.11; `contourpy==1.4.0` in `requirements-figures.txt` does not install on 3.11). Create a virtual environment and pass its interpreter path as `PYTHON` to Make. Use `make setup-test`, then `make reproduce` for the paper comparison. The application and the portable replay assets use the pinned upstream package.
 - Use `make setup-extended-windows` and `make setup-rcd` with the pinned modern and legacy Python interpreters for the baseline inventory, then `make bench`. See [runtime details](docs/REPRODUCTION.md).
 - Use `make bench-offline` for the deterministic development table and `make figures` for charts. Use a fresh named checkpoint when the experiment code changes.
-- The [live evaluation procedure](docs/REPRODUCTION.md) is separate from offline reproduction and requires an approved free-tier project.
+- Follow the [offline verification steps](docs/REPRODUCTION.md) to check the published numbers without a Gemini key. The frozen evaluation is complete. Do not rerun it.
 - Use `make test`, `make render`, and `make check` (run `make render` first, because `make check` reads the documents it writes to `dist/`) for tests, documents, and consistency checks. Use `npm --prefix app/web run smoke` while the Compose stack is running for browser verification.
 
 The [clean-checkout audit](results/clean_checkout_audit.json) records the verified offline commands.
 
 ## Limitations
 
-The small development set, injected RCAEval incidents, and missing Sock Shop traces limit generalization. The planned live study uses a single free-tier LLM. Paired intervals reflect case variation within the dev split. The scholarly results, source provenance, threat boundaries, and UI evidence are in [PORTFOLIO_CONTEXT.md](PORTFOLIO_CONTEXT.md) and [SECURITY.md](SECURITY.md).
+The small development set, injected RCAEval incidents, and missing Sock Shop traces limit generalization. The study used one free-tier LLM. Paired intervals reflect case variation within each split. The scholarly results, source provenance, threat boundaries, and UI evidence are in [PORTFOLIO_CONTEXT.md](PORTFOLIO_CONTEXT.md) and [SECURITY.md](SECURITY.md).

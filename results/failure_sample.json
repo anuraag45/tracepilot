@@ -1,0 +1,337 @@
+{
+  "status": "agent-proposed, human review pending",
+  "seed": 42,
+  "eligible_cases": 55,
+  "sample": [
+    {
+      "case": "re2ob_currencyservice_cpu_1",
+      "outcomes": [
+        {
+          "repetition": 1,
+          "category": "shortlist_miss",
+          "system": "ob",
+          "fault": "cpu"
+        }
+      ]
+    },
+    {
+      "case": "re2ob_checkoutservice_delay_2",
+      "outcomes": [
+        {
+          "repetition": 1,
+          "category": "rank_miss",
+          "system": "ob",
+          "fault": "delay"
+        }
+      ]
+    },
+    {
+      "case": "re2ob_checkoutservice_loss_2",
+      "outcomes": [
+        {
+          "repetition": 1,
+          "category": "rank_miss",
+          "system": "ob",
+          "fault": "loss"
+        }
+      ]
+    },
+    {
+      "case": "re2ob_currencyservice_mem_3",
+      "outcomes": [
+        {
+          "repetition": 1,
+          "category": "rank_miss",
+          "system": "ob",
+          "fault": "mem"
+        }
+      ]
+    },
+    {
+      "case": "re2ob_currencyservice_socket_1",
+      "outcomes": [
+        {
+          "repetition": 1,
+          "category": "rank_miss",
+          "system": "ob",
+          "fault": "socket"
+        }
+      ]
+    },
+    {
+      "case": "re2ss_user_delay_1",
+      "outcomes": [
+        {
+          "repetition": 1,
+          "category": "rank_miss",
+          "system": "ss",
+          "fault": "delay"
+        }
+      ]
+    },
+    {
+      "case": "re2ss_user_loss_1",
+      "outcomes": [
+        {
+          "repetition": 1,
+          "category": "rank_miss",
+          "system": "ss",
+          "fault": "loss"
+        }
+      ]
+    },
+    {
+      "case": "re2ss_user_mem_2",
+      "outcomes": [
+        {
+          "repetition": 1,
+          "category": "rank_miss",
+          "system": "ss",
+          "fault": "mem"
+        }
+      ]
+    },
+    {
+      "case": "re2ss_carts_socket_1",
+      "outcomes": [
+        {
+          "repetition": 1,
+          "category": "rank_miss",
+          "system": "ss",
+          "fault": "socket"
+        }
+      ]
+    },
+    {
+      "case": "re2tt_ts-auth-service_delay_2",
+      "outcomes": [
+        {
+          "repetition": 1,
+          "category": "shortlist_miss",
+          "system": "tt",
+          "fault": "delay"
+        }
+      ]
+    },
+    {
+      "case": "re2tt_ts-order-service_disk_1",
+      "outcomes": [
+        {
+          "repetition": 1,
+          "category": "rank_miss",
+          "system": "tt",
+          "fault": "disk"
+        }
+      ]
+    },
+    {
+      "case": "re2tt_ts-auth-service_loss_3",
+      "outcomes": [
+        {
+          "repetition": 1,
+          "category": "shortlist_miss",
+          "system": "tt",
+          "fault": "loss"
+        }
+      ]
+    },
+    {
+      "case": "re2tt_ts-travel-service_mem_2",
+      "outcomes": [
+        {
+          "repetition": 1,
+          "category": "rank_miss",
+          "system": "tt",
+          "fault": "mem"
+        }
+      ]
+    },
+    {
+      "case": "re2tt_ts-auth-service_socket_2",
+      "outcomes": [
+        {
+          "repetition": 1,
+          "category": "rank_miss",
+          "system": "tt",
+          "fault": "socket"
+        }
+      ]
+    },
+    {
+      "case": "re2ob_productcatalogservice_cpu_1",
+      "outcomes": [
+        {
+          "repetition": 1,
+          "category": "rank_miss",
+          "system": "ob",
+          "fault": "cpu"
+        }
+      ]
+    },
+    {
+      "case": "re2ob_checkoutservice_delay_1",
+      "outcomes": [
+        {
+          "repetition": 1,
+          "category": "rank_miss",
+          "system": "ob",
+          "fault": "delay"
+        }
+      ]
+    },
+    {
+      "case": "re2ob_currencyservice_loss_2",
+      "outcomes": [
+        {
+          "repetition": 1,
+          "category": "rank_miss",
+          "system": "ob",
+          "fault": "loss"
+        }
+      ]
+    },
+    {
+      "case": "re2ob_emailservice_socket_3",
+      "outcomes": [
+        {
+          "repetition": 1,
+          "category": "rank_miss",
+          "system": "ob",
+          "fault": "socket"
+        }
+      ]
+    },
+    {
+      "case": "re2ss_user_delay_2",
+      "outcomes": [
+        {
+          "repetition": 1,
+          "category": "rank_miss",
+          "system": "ss",
+          "fault": "delay"
+        }
+      ]
+    },
+    {
+      "case": "re2ss_user_loss_3",
+      "outcomes": [
+        {
+          "repetition": 1,
+          "category": "rank_miss",
+          "system": "ss",
+          "fault": "loss"
+        }
+      ]
+    },
+    {
+      "case": "re2ss_carts_mem_3",
+      "outcomes": [
+        {
+          "repetition": 1,
+          "category": "rank_miss",
+          "system": "ss",
+          "fault": "mem"
+        }
+      ]
+    },
+    {
+      "case": "re2tt_ts-auth-service_delay_3",
+      "outcomes": [
+        {
+          "repetition": 1,
+          "category": "shortlist_miss",
+          "system": "tt",
+          "fault": "delay"
+        }
+      ]
+    },
+    {
+      "case": "re2tt_ts-travel-service_loss_2",
+      "outcomes": [
+        {
+          "repetition": 1,
+          "category": "shortlist_miss",
+          "system": "tt",
+          "fault": "loss"
+        }
+      ]
+    },
+    {
+      "case": "re2tt_ts-travel-service_socket_2",
+      "outcomes": [
+        {
+          "repetition": 1,
+          "category": "shortlist_miss",
+          "system": "tt",
+          "fault": "socket"
+        }
+      ]
+    },
+    {
+      "case": "re2ob_currencyservice_cpu_2",
+      "outcomes": [
+        {
+          "repetition": 1,
+          "category": "rank_miss",
+          "system": "ob",
+          "fault": "cpu"
+        }
+      ]
+    },
+    {
+      "case": "re2ob_currencyservice_delay_3",
+      "outcomes": [
+        {
+          "repetition": 1,
+          "category": "rank_miss",
+          "system": "ob",
+          "fault": "delay"
+        }
+      ]
+    },
+    {
+      "case": "re2ob_currencyservice_loss_1",
+      "outcomes": [
+        {
+          "repetition": 1,
+          "category": "rank_miss",
+          "system": "ob",
+          "fault": "loss"
+        }
+      ]
+    },
+    {
+      "case": "re2ob_currencyservice_socket_3",
+      "outcomes": [
+        {
+          "repetition": 1,
+          "category": "shortlist_miss",
+          "system": "ob",
+          "fault": "socket"
+        }
+      ]
+    },
+    {
+      "case": "re2ss_carts_delay_3",
+      "outcomes": [
+        {
+          "repetition": 1,
+          "category": "rank_miss",
+          "system": "ss",
+          "fault": "delay"
+        }
+      ]
+    },
+    {
+      "case": "re2ss_payment_loss_3",
+      "outcomes": [
+        {
+          "repetition": 1,
+          "category": "rank_miss",
+          "system": "ss",
+          "fault": "loss"
+        }
+      ]
+    }
+  ]
+}
