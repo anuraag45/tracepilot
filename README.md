@@ -4,7 +4,7 @@ TracePilot turns microservice telemetry into a ranked shortlist of suspect servi
 
 - **Problem.** A slow request can leave symptoms in several services. Which service should an investigator examine first?
 - **Approach.** BARO proposes candidates. A deterministic rule or an evidence-constrained Gemini prompt reorders the same shortlist.
-- **Status.** The LLM reranking study is unfinished. Rule-based fusion showed no measurable gain on dev (n=77). Held-out evaluation has not started. H1 remains untested.
+- **Status.** The [dev ablations](results/dev_ablations.json) are complete. The [M3P3 proposal](results/freeze_proposal.md) awaits approval. Rule-based fusion showed no measurable gain on dev (n=77). Held-out evaluation has not started. H1 remains untested.
 
 ## [Explore the incident replay](https://tracepilot-replay.vercel.app)
 
@@ -83,7 +83,7 @@ The [offline clean-checkout audit](results/clean_checkout_audit.json) recorded 2
 
 The free-tier runner reserves quota before each attempt, including retries. It resets the daily counter at Pacific midnight, backs off on transient failures and persists completed work by run, case, configuration and repetition.
 
-The dev checkpoint contains 401 of 1,155 planned responses. HTTP 503 affected 48 requests (10.69%, n=449 dev attempts). Retries recovered 48 failed attempts across all error types. This is a request-level snapshot. Failed requests do not count as incorrect rankings. These figures are stale: results/llm_progress.json later records 748 of 1,155 responses, and the failure ledger was not regenerated because it needs the original checkpoint insertion order. [Failure ledger](results/failure_analysis.json)
+The dev checkpoint contains 1,155 of 1,155 planned responses. HTTP 503 affected 246 requests (17.53%, n=1403 dev attempts). Retries recovered 248 failed attempts across all error types. This is a request-level snapshot. Failed requests do not count as incorrect rankings. [Failure ledger](results/failure_analysis.json)
 
 ## Quick start
 

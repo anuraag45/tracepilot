@@ -208,3 +208,9 @@ Ran `python -m research.experiments --mode gemini --run-id dev-gemini` in foregr
 **BLOCKED** on 2027-01-01 Pacific. The first dev request returned HTTP 401 (`gemini_http_401`) despite `LLM_API_KEY` being present. Stopped after one counted attempt out of 450. Replace the credential with a working Gemini free-tier key in the environment and restart Codex before resuming. The 54 remaining responses comprise 10 for M1 and 11 each for M2, M3, M3P2 and M3P3.
 
 The foreground run of `python -m research.experiments --mode gemini --run-id dev-gemini` added no responses. Checkpoint `dev-gemini-quota12` at `bf91bd2` preserves 1,351 cumulative attempts. `scripts.failure_analysis.audit()` verified 1,101 fusion rankings and found one pending failed attempt. Analysis publication, generated docs and the proposal await dev completion.
+
+## Development complete on 1 January 2027 Pacific
+
+The HTTP 401 blocker was resolved by credential rotation. The gate now keeps the process credential and refuses to run without it. The metered structured smoke passed at quota13. The foreground dev runner saved the last 54 responses at quota14 (`d382609`). The daily total was 57 attempts including the 401, one smoke and one HTTP 503.
+
+`python -m scripts.failure_analysis` verified 1,155 fusion rankings across three repetitions. All 248 failed dev attempts were recovered. The four smoke attempts are excluded from the 1,403 dev attempts. The generated reports and [proposal](results/freeze_proposal.md) use dev results only. Automation paused pending explicit approval. No freeze, held-out run, gate advancement or tag.

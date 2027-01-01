@@ -41,7 +41,7 @@ Earlier run outcomes with recorded errors or unavailability:
 - Run `20261220T132058503640Z`: rcd: error (77), pdiagnose: unavailable (1), mmbaro: error (8), mmcirca: error (11), mmrcd: error (21).
 - Run `20261220T132648255548Z`: pdiagnose: unavailable (1).
 
-The dev checkpoint contains 401 of 1,155 planned responses. HTTP 503 affected 48 requests (10.69%, n=449 dev attempts). Retries recovered 48 failed attempts across all error types. This is a request-level snapshot. Failed requests do not count as incorrect rankings. These figures are stale: results/llm_progress.json later records 748 of 1,155 responses, and the failure ledger was not regenerated because it needs the original checkpoint insertion order.
+The dev checkpoint contains 1,155 of 1,155 planned responses. HTTP 503 affected 246 requests (17.53%, n=1403 dev attempts). Retries recovered 248 failed attempts across all error types. This is a request-level snapshot. Failed requests do not count as incorrect rankings.
 
 Held-out evaluation has not started. H1 remains untested. No live conclusions about cost, latency, citation validity, or evidence ablations follow from the deterministic results.
 

@@ -4,7 +4,7 @@ TracePilot turns microservice telemetry into a ranked shortlist of suspect servi
 
 - **Problem.** A slow request can leave symptoms in several services. Which service should an investigator examine first?
 - **Approach.** BARO proposes candidates. A deterministic rule or an evidence-constrained Gemini prompt reorders the same shortlist.
-- **Status.** The LLM reranking study is unfinished. Rule-based fusion showed no measurable gain on dev (n={{res.dev_effects.n}}). {{res.document_data.evaluation_state}}
+- **Status.** The [dev ablations](results/dev_ablations.json) are complete. The [M3P3 proposal](results/freeze_proposal.md) awaits approval. Rule-based fusion showed no measurable gain on dev (n={{res.dev_effects.n}}). {{res.document_data.evaluation_state}}
 
 ## [Explore the incident replay](https://tracepilot-replay.vercel.app)
 
