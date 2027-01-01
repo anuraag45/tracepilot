@@ -3,9 +3,9 @@
 **Phase:** P2 live development evaluation, offline audit retained
 **State:** All 1,155 dev responses are saved. The scheduled runner is paused.
 
-## Awaiting owner approval
+## Approved experiment freeze
 
-Review the [M3P3 proposal](results/freeze_proposal.md). No freeze has been committed. The held-out experiment has not started. The following historical handoffs are superseded by this status.
+The owner approved the [M3P3 proposal](results/freeze_proposal.md). The [configuration](research/frozen_config.json) is frozen. The held-out experiment has not started. The following historical handoffs are superseded by this status.
 
 ## Fixed protocol and quota correction
 
@@ -38,7 +38,7 @@ The AI Studio limits reported by the user are 15 RPM, 250,000 TPM, and 500 RPD. 
 - [x] Complete the live structured-output smoke.
 - [x] Correct the Pacific-day quota, preserve the initial checkpoint, and verify saved raw/fusion rankings through the first corrected daily cap. The complete local suite passes with the quota tests.
 - [x] Complete the live development ablations.
-- [ ] Obtain approval before committing the experiment freeze.
+- [x] Obtain approval before committing the experiment freeze.
 - [ ] Run the selected frozen held-out configuration and baselines once per case, with paired comparisons, subgroup analyses and failure taxonomy.
 - [x] P3 application and offline replays verified in Compose and Playwright.
 - [x] P4 local lint, type-check, container builds, Python tests, coverage, and production npm dependency audit. GitHub Actions workflow configured.
@@ -48,7 +48,7 @@ The AI Studio limits reported by the user are 15 RPM, 250,000 TPM, and 500 RPD. 
 
 ## Gates
 
-G0 and G1 remain passed. G2 is open: the structured generation smoke passed, and dev is complete. The freeze and held-out experiment remain pending. G3 passed with the offline app and report flow. G4 checks passed locally, with hosted CI still unverified. G5 rendered and verified against available results; live findings and human inputs remain pending. The repeated clean-checkout offline rehearsal passed. The release tag is withheld.
+G0 and G1 remain passed. G2 is open: the structured generation smoke passed, and dev is complete. M3P3 is frozen. Held-out evaluation remains pending. G3 passed with the offline app and report flow. G4 checks passed locally, with hosted CI still unverified. G5 rendered and verified against available results; live findings and human inputs remain pending. The repeated clean-checkout offline rehearsal passed. The release tag is withheld.
 
 **Latest checkpoint** — `dev-gemini-quota14` preserves all 1,407 attempts including four smoke requests. The [failure analysis](results/failure_analysis.json) covers 1,403 dev attempts.
 

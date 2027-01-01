@@ -214,3 +214,7 @@ The foreground run of `python -m research.experiments --mode gemini --run-id dev
 The HTTP 401 blocker was resolved by credential rotation. The gate now keeps the process credential and refuses to run without it. The metered structured smoke passed at quota13. The foreground dev runner saved the last 54 responses at quota14 (`d382609`). The daily total was 57 attempts including the 401, one smoke and one HTTP 503.
 
 `python -m scripts.failure_analysis` verified 1,155 fusion rankings across three repetitions. All 248 failed dev attempts were recovered. The four smoke attempts are excluded from the 1,403 dev attempts. The generated reports and [proposal](results/freeze_proposal.md) use dev results only. Automation paused pending explicit approval. No freeze, held-out run, gate advancement or tag.
+
+## Owner-approved development freeze
+
+The owner approved M3P3 after reviewing the development proposal. Used `freeze_dev` with the completed report and the source digest from the dev checkpoint. Verified the exact prompt, model, parameters, selection rule and report digest against the proposal. `load_freeze` accepted the committed configuration. No new provider requests, held-out evaluation, gate changes or tags.

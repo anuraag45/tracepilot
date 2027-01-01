@@ -1,6 +1,6 @@
 # TracePilot freeze proposal
 
-Awaiting the owner's explicit approval.
+Approved by the owner. See the [frozen configuration](../research/frozen_config.json).
 
 The three preregistered seeds (42, 137, 2027) produced 1,155 development responses across 77 cases and five configurations. Each eligible method has 231 evaluations.
 
