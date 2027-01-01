@@ -1,11 +1,10 @@
 # TracePilot status
 
-**Phase:** P2 live development evaluation, offline audit retained
-**State:** All 1,155 dev responses are saved. The scheduled runner is paused.
+## v1.0.0 release status
 
-## Approved experiment freeze
+The owner approved the [M3P3 configuration](research/frozen_config.json) and subsequently authorized the single held-out evaluation. The run is complete. Keep the runner paused. Recompute published scores offline with `make render check` after staging the pinned metrics as described in [REPRODUCTION.md](docs/REPRODUCTION.md).
 
-The owner approved the [M3P3 proposal](results/freeze_proposal.md). The [configuration](research/frozen_config.json) is frozen. The held-out experiment has not started. The following historical handoffs are superseded by this status.
+M3P3 ranked the correct service first in 123 of 178 cases, compared with 48 for BARO. The paired Top-1 gain was 42.13 percentage points (95% bootstrap interval +34.27 to +50.00). This supports H1 under the preregistered rule. The Top-3 interval included zero. See the [final statistics](results/test_ablations.json) and [audit](AUDIT.md).
 
 ## Fixed protocol and quota correction
 
@@ -39,18 +38,27 @@ The AI Studio limits reported by the user are 15 RPM, 250,000 TPM, and 500 RPD. 
 - [x] Correct the Pacific-day quota, preserve the initial checkpoint, and verify saved raw/fusion rankings through the first corrected daily cap. The complete local suite passes with the quota tests.
 - [x] Complete the live development ablations.
 - [x] Obtain approval before committing the experiment freeze.
-- [ ] Run the selected frozen held-out configuration and baselines once per case, with paired comparisons, subgroup analyses and failure taxonomy.
+- [x] Run the selected frozen held-out configuration and baselines once per case, with paired comparisons, subgroup analyses and failure taxonomy.
 - [x] P3 application and offline replays verified in Compose and Playwright.
 - [x] P4 local lint, type-check, container builds, Python tests, coverage, and production npm dependency audit. GitHub Actions workflow configured.
 - [x] P5 render the academic package with measured reproduction and development values, pending live sections clearly labeled.
 - [x] Repeat the isolated-checkout audit after the latest protocol and document changes. Setup, Compose startup, baseline reproduction, tests, figures, rendering, consistency, browser smokes and real ZIP upload to report passed. The previous offline audit is preserved under `results/audit_history/`.
-- [ ] Create the release tag only after the held-out evaluation and final academic results clear their gates.
+- Publish the v1.0.0 tag on the squash commit only after release CI passes. The GitHub release records the shipped revision.
 
 ## Gates
 
-G0 and G1 remain passed. G2 is open: the structured generation smoke passed, and dev is complete. M3P3 is frozen. Held-out evaluation remains pending. G3 passed with the offline app and report flow. G4 checks passed locally, with hosted CI still unverified. G5 rendered and verified against available results; live findings and human inputs remain pending. The repeated clean-checkout offline rehearsal passed. The release tag is withheld.
+| Gate | Release evidence | Decision |
+| --- | --- | --- |
+| G0 | BARO reproduction on 15 reserved cases matched the committed JSON. | Pass |
+| G1 | Pinned split verified against the index. The inventory retains timeouts and partial methods. BARO covered all 77 dev cases. | Pass |
+| G2 | 1,155 dev responses, approved freeze, one complete 178-case comparison. Offline results and request ledger reconciled. | Pass |
+| G3 | Five healthy Compose services, eight Chromium tests, real ZIP investigation and both report formats. | Pass |
+| G4 | 91 Python tests, 72.63% line coverage, lint, web type-check and build, production npm audit and credential scan. See [release CI](https://github.com/anuraag45/tracepilot/pull/8/checks). | Pass |
+| G5 | Generated reports, figures, milestone files and 30 sampled failures verified against saved results. | Technical deliverables passed. Human review pending. |
 
-**Latest checkpoint** — `dev-gemini-quota14` preserves all 1,407 attempts including four smoke requests. The [failure analysis](results/failure_analysis.json) covers 1,403 dev attempts.
+The [human checklist](docs/HUMAN_TODO.md) covers taxonomy review and university submission materials. The software release does not certify signatures, personal details or human validation of proposed labels.
+
+The cumulative [ledger](results/test_requests.json) contains 1,586 attempts including four smoke requests. The [final run log](results/test_run_log.jsonl) records one start and one completion. Earlier handoffs below are historical and do not authorize another run.
 
 ## Historical handoffs (superseded)
 

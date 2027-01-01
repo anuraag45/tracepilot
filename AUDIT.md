@@ -1,5 +1,20 @@
 # TracePilot audit
 
+## v1.0.0 release verification, 1 January 2027
+
+The owner authorized the held-out run after the M3P3 freeze merged in [PR #7](https://github.com/anuraag45/tracepilot/pull/7) at `988bb6f`. The release branch leaves the research code, protocol, split, and frozen configuration unchanged. Historical blockers and dates below describe earlier checkouts.
+
+- Verified the frozen source and dev report digests and staged 473 pinned Parquet files for 178 test cases. Used the new environment credential only in the runner process, with the same smoke binding and SQLite ledger. Generation used the free tier with zero paid budget.
+- Ran `python -m research.experiments --mode gemini --require-final --final --run-id test-gemini` once. The [log](results/test_run_log.jsonl) records a single start and completion. Each method has 178 paired rankings. The runner also caches an offline fusion ranking internally. Only the frozen M3P3 ranking and the two specified baselines enter the comparison.
+- The [ledger](results/test_requests.json) extends quota14. The test run used 179 attempts including one recovered 503. Pacific-day usage was 236 of 450 including earlier dev calls, credential failure and smoke. No paid requests. Run time was about 20 minutes 28 seconds.
+- `python -m scripts.verify_final` reproduced the method summaries, paired bootstrap intervals, exact McNemar result, H1 decision and failure sample from saved rows. The progress snapshot precedes the final report's three extra fields (`selected`, `mcnemar`, `h1`). All shared fields match. M3P3 corrected 78 baseline misses and lost 3 prior hits. Of 55 Top-1 misses, 13 were shortlist misses and 42 were rank misses. The [30-case sample](results/failure_sample.json) awaits human review.
+- Clean local clone of `9d043d0` with cached pinned metrics and Python 3.14.11 ran `make lint test reproduce render check` without credentials. All 91 tests passed with one Starlette TestClient deprecation warning. Git found no content changes after normalizing Windows line endings. Installed pinned figure dependencies in an isolated directory. Coverage was 1,170 of 1,611 lines.
+- `npm --prefix app/web run typecheck`, `run lint`, `run build` and `audit --omit=dev` passed with zero reported production vulnerabilities. On the isolated offline Compose project `tracepilot-release-20270101`, `make up` produced five healthy services and `make smoke` passed 8 Chromium tests. Uploaded real metrics from `re2ob_checkoutservice_cpu_3` via the web proxy. The worker finished and returned both Markdown and HTML reports.
+- GitHub denied a workflow edit due to OAuth scope. The existing workflow is unchanged. Its `make check` now fetches the pinned test metrics and verifies the final study offline. See [PR #8 checks](https://github.com/anuraag45/tracepilot/pull/8/checks) for hosted verification.
+- University formatting, personal materials, signatures and human taxonomy review remain with the owner. Revocation of the earlier exposed key cannot be verified here. See [human inputs](docs/HUMAN_TODO.md).
+
+## Earlier audit history
+
 Branch `audit/tracepilot-fixes`, merged to `main` by PR #2 (squash merge, `7a3fc59`). Hosted CI was green on the branch and on `main`. Scope: run the project end to end, fix real defects, review the UI, close small gaps, and check README/STATUS claims against code and results. The research position is unchanged: the LLM re-ranking study is unfinished, H1 is untested, no gate G0-G5 was newly marked passed, and the held-out split was never opened.
 
 Environment: Amazon Linux 2023, read-only system directories (no apt or dnf), Python 3.14.10 via `uv`, Node 24, Redis 7.2.4 built from source, SQLite database. Each tool call ran in a fresh PID namespace, so Redis, API, worker and web were started and used inside one call. No fakeredis. Python commands below take `PYTHON=$PWD/.venv/bin/python`.
